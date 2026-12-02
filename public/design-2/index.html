@@ -175,11 +175,17 @@
   .stats { background: var(--navy); color: #fff; overflow: hidden; padding: 90px 0; }
   .stats__pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 22px); }
   .stats__grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .stat { padding: 10px 30px; border-left: 1px solid rgba(255,255,255,.18); }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat strong { display: block; font-size: clamp(44px, 5.6vw, 76px); font-weight: 900; line-height: 1; letter-spacing: -.04em; }
-  .stat strong sup { font-size: .45em; color: var(--yellow); vertical-align: top; margin-left: 2px; }
-  .stat span { display: block; margin-top: 12px; font-size: 15px; color: #c5d4ea; }
+  .stats__grid { gap: 20px; }
+  .stat { position: relative; padding: 30px 28px 28px; border-radius: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); overflow: hidden; transition: background .4s, transform .5s var(--ease); }
+  .stat:hover { background: rgba(255,255,255,.1); transform: translateY(-6px); }
+  .stat__ic { width: 52px; height: 52px; border-radius: 16px; background: var(--yellow); color: var(--deep); display: grid; place-items: center; margin-bottom: 26px; }
+  .stat__ic svg { width: 24px; height: 24px; }
+  .stat__num { display: flex; align-items: flex-start; gap: 4px; font-size: clamp(46px, 5vw, 68px); font-weight: 900; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+  .stat__num em { font-style: normal; font-size: .5em; color: var(--yellow); margin-top: .12em; }
+  .stat__lbl { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; color: #c5d4ea; }
+  .stat__bar { position: absolute; left: 28px; right: 28px; bottom: 0; height: 3px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+  .stat__bar i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease) .3s; }
+  .stat.in .stat__bar i { transform: scaleX(1); }
 
   /* ---------- services (pinned horizontal) ---------- */
   .svc { background: var(--soft); }
@@ -302,11 +308,49 @@
   /* ---------- cta ---------- */
   .cta { padding: 0 0 clamp(90px, 11vw, 150px); }
   .cta__box { position: relative; overflow: hidden; background: var(--navy); color: #fff; border-radius: 40px; padding: clamp(60px, 8vw, 110px) clamp(28px, 6vw, 90px); text-align: center; isolation: isolate; }
-  .cta__box .bubbles { z-index: -1; }
   .cta__box h2 { color: #fff; font-size: clamp(36px, 5.6vw, 72px); max-width: 900px; margin: 0 auto 22px; }
   .cta__box h2 em { color: var(--yellow); }
   .cta__box p { color: #c5d4ea; max-width: 560px; margin: 0 auto 38px; font-size: 17px; }
   .cta__actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+
+  /* ---------- film (videos) ---------- */
+  .film { background: var(--soft); overflow: hidden; }
+  .film::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(5,57,126,.09) 1.2px, transparent 1.6px); background-size: 22px 22px; mask-image: linear-gradient(90deg, transparent, #000 60%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); }
+  .film__grid { position: relative; display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 70px; align-items: center; }
+  .film__list { list-style: none; padding: 0; margin: 30px 0 36px; display: grid; gap: 14px; }
+  .film__list li { display: flex; gap: 14px; align-items: center; font-weight: 600; color: var(--deep); }
+  .film__list i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--yellow); display: grid; place-items: center; }
+  .film__list i svg { width: 16px; height: 16px; }
+  .film__stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .reel { position: relative; margin: 0; border-radius: 30px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--deep); box-shadow: 0 50px 80px -50px rgba(7,28,58,.8); will-change: transform; }
+  .reel video { width: 100%; height: 100%; object-fit: cover; }
+  .reel--b { margin-top: 90px; }
+  .reel__chip { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; background: rgba(7,28,58,.75); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .reel__chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .reel__cap { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 12px 12px 12px 16px; }
+  .reel__cap b { font-size: 14px; color: var(--deep); line-height: 1.3; }
+  .reel__btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; background: var(--yellow); color: var(--deep); display: grid; place-items: center; transition: transform .3s var(--ease); }
+  .reel__btn:hover { transform: scale(1.08); }
+  .reel__btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .reel__btn svg { width: 16px; height: 16px; }
+  .reel__btn .i-play { display: none; }
+  .reel.is-paused .reel__btn .i-play { display: block; }
+  .reel.is-paused .reel__btn .i-pause { display: none; }
+  .film__ring { position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 2px dashed rgba(1,154,234,.35); animation: spin 30s linear infinite; z-index: -1; }
+
+  /* ---------- cta tools (motion graphic) ---------- */
+  .tools { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .tool { position: absolute; display: grid; place-items: center; border-radius: 20px; animation: float var(--d, 9s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+  .tool > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform .8s var(--ease); }
+  .tool svg { width: 52%; height: 52%; }
+  .tool--o > span { border: 1.5px solid rgba(255,255,255,.22); color: rgba(255,255,255,.75); background: rgba(255,255,255,.04); }
+  .tool--y > span { background: var(--yellow); color: var(--deep); box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+  .tool--b > span { background: var(--blue); color: #fff; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-18px) rotate(calc(var(--r, 0deg) + 8deg)); } }
+  .cta__box .sparkle { position: absolute; width: 10px; height: 10px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 3s ease-in-out infinite; z-index: -1; }
+  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
 
   /* ---------- contact ---------- */
   .contact { background: var(--soft); }
@@ -375,8 +419,7 @@
     .hero__media { max-width: 460px; }
     .chip--a { left: -8px; } .chip--b { right: -8px; }
     .collage { height: 480px; }
-    .stats__grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stats__grid { grid-template-columns: 1fr 1fr; }
     .svc__sticky { position: static; height: auto; padding: 90px 0; }
     .svc__pin { height: auto !important; }
     .svc__track { transform: none !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; padding-right: 32px; scrollbar-width: none; }
@@ -388,6 +431,9 @@
     .gal__grid .g1, .gal__grid .g2 { grid-column: span 2; }
     .gal__grid .g1 { grid-row: span 2; }
     .voices__grid { grid-template-columns: 1fr; }
+    .film__grid { grid-template-columns: 1fr; gap: 50px; }
+    .film__stage { max-width: 520px; }
+    .tool--hide-m { display: none; }
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
@@ -402,8 +448,11 @@
     .steps__line { left: 26px; }
     .form { grid-template-columns: 1fr; padding: 28px 22px; }
     .ft__top { grid-template-columns: 1fr; }
-    .stat { padding: 0 16px; } .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .stats__grid { gap: 12px; } .stat { padding: 22px 18px 22px; } .stat__ic { width: 44px; height: 44px; margin-bottom: 18px; } .stat__lbl { font-size: 13px; }
     .partners img { height: 36px; }
+    .reel--b { margin-top: 50px; }
+    .reel__cap b { font-size: 12px; }
+    .tool { width: 50px !important; height: 50px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -509,10 +558,10 @@
 <section class="stats" aria-label="Zahlen">
   <div class="stats__pattern" aria-hidden="true"></div>
   <div class="wrap stats__grid">
-    <div class="stat rv"><strong><span data-count="40">0</span><sup>+</sup></strong><span>Jahre Erfahrung</span></div>
-    <div class="stat rv d1"><strong><span data-count="130">0</span><sup>+</sup></strong><span>erfahrene Fachkräfte</span></div>
-    <div class="stat rv d2"><strong><span data-count="7">0</span></strong><span>Leistungsbereiche</span></div>
-    <div class="stat rv d3"><strong><span data-count="1982" data-from="1940">1940</span></strong><span>gegründet in Emsdetten</span></div>
+    <div class="stat rv"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/></svg></span><div class="stat__num"><span data-count="40">40</span><em>+</em></div><span class="stat__lbl">Jahre Erfahrung</span><span class="stat__bar"><i></i></span></div>
+    <div class="stat rv d1"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div class="stat__num"><span data-count="130">130</span><em>+</em></div><span class="stat__lbl">erfahrene Fachkräfte</span><span class="stat__bar"><i></i></span></div>
+    <div class="stat rv d2"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div class="stat__num"><span data-count="7">7</span></div><span class="stat__lbl">Leistungsbereiche</span><span class="stat__bar"><i></i></span></div>
+    <div class="stat rv d3"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="stat__num"><span>1982</span></div><span class="stat__lbl">gegründet in Emsdetten</span><span class="stat__bar"><i></i></span></div>
   </div>
 </section>
 
@@ -550,6 +599,29 @@
       <div class="why__card rv d1"><span class="why__big">02</span><div class="why__icon"><svg class="ring" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33"/></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Geschultes Personal</h3><p>Über 130 erfahrene und zuverlässige Fachkräfte stehen Ihnen mit Rat und Tat zur Seite.</p></div>
       <div class="why__card rv d2"><span class="why__big">03</span><div class="why__icon"><svg class="ring" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33"/></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1"/></svg></div><h3>Umweltschonend</h3><p>Umweltschonende Reinigungs- und Desinfektionsmittel für Mensch und Umwelt.</p></div>
       <div class="why__card rv d3"><span class="why__big">04</span><div class="why__icon"><svg class="ring" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33"/></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Eigene Fahrzeuge</h3><p>Mit unseren Servicefahrzeugen in Emsdetten und der Region unterwegs.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FILM ================= -->
+<section class="sec film" id="einsatz">
+  <div class="wrap film__grid">
+    <div>
+      <span class="tag rv">Im Einsatz</span>
+      <h2 class="rv d1">Pläster live <em>bei der Arbeit.</em></h2>
+      <p class="lead rv d2">Ob Glasflächen am Boden oder Arbeiten in der Höhe: Unser Team packt mit modernen Maschinen und viel Erfahrung an – sehen Sie selbst.</p>
+      <ul class="film__list">
+        <li class="rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Glas- &amp; Fassadenreinigung</li>
+        <li class="rv d1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Arbeiten in der Höhe mit Hebebühne</li>
+        <li class="rv d2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Geschultes, erfahrenes Fachpersonal</li>
+      </ul>
+      <a class="btn btn--b rv d3 mag" href="#kontakt">Angebot anfordern <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="film__stage">
+      <span class="film__ring" aria-hidden="true"></span>
+      <figure class="reel rv" data-speed="-0.05"><video src="https://cdn-media.f-static.net/uploads/9436126/normal_66919af399d5e.mp4" muted loop playsinline preload="metadata" aria-label="Video: Mitarbeiter der Pläster Gebäudereinigung bei der Glasreinigung"></video><span class="reel__chip">Live-Einblick</span><figcaption class="reel__cap"><b>Glasreinigung</b><button class="reel__btn" type="button" aria-label="Video pausieren"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button></figcaption></figure>
+      <figure class="reel reel--b rv d2" data-speed="0.07"><video src="../assets/normal_669198d5de7f1.mp4" muted loop playsinline preload="metadata" aria-label="Video: Reinigung in der Höhe mit Hebebühne"></video><span class="reel__chip">Live-Einblick</span><figcaption class="reel__cap"><b>Arbeiten in der Höhe</b><button class="reel__btn" type="button" aria-label="Video pausieren"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button></figcaption></figure>
     </div>
   </div>
 </section>
@@ -639,8 +711,20 @@
 <!-- ================= CTA ================= -->
 <section class="cta">
   <div class="wrap">
-    <div class="cta__box rv">
-      <canvas class="bubbles" data-bubbles="26" aria-hidden="true"></canvas>
+    <div class="cta__box rv" id="ctaBox">
+      <div class="tools" id="tools" aria-hidden="true">
+        <span class="tool tool--y" style="left:5%;top:14%;width:78px;height:78px;--d:9s;--dl:0s;--r:-12deg" data-depth="0.40"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h6v2.5l2 3V21a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6.5l2-3z"/><path d="M10 9V6h4.5l2 1.5"/><path d="M14.5 6V4h-3"/><path d="M19.5 5l1.5-1M19.5 7.5H21M19.5 10l1.5 1"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:14%;top:62%;width:66px;height:66px;--d:11s;--dl:-2s;--r:10deg" data-depth="0.65"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M4 6v2.5h16V6"/><path d="M12 8.5V21"/><path d="M10.5 21h3"/></svg></span></span>
+        <span class="tool tool--o" style="left:3%;top:78%;width:60px;height:60px;--d:10s;--dl:-4s;--r:-6deg" data-depth="0.90"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.7 11.1a1 1 0 0 1-1 .9H6.7a1 1 0 0 1-1-.9z"/><path d="M6.5 9a5.5 5.5 0 0 1 11 0"/><path d="M7.5 14h9"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:20%;top:8%;width:54px;height:54px;--d:12s;--dl:-1s;--r:8deg" data-depth="1.15"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><path d="M14.5 5.5l2 2M15 9l1.5-1.5"/></svg></span></span>
+        <span class="tool tool--b" style="left:86%;top:12%;width:74px;height:74px;--d:10s;--dl:-3s;--r:8deg" data-depth="0.40"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l2 10H3z"/><path d="M4 9h16M9.5 4 9 14M14.5 4l.5 10"/><path d="M12 14v4M8 21h8"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:78%;top:66%;width:64px;height:64px;--d:9s;--dl:-5s;--r:-10deg" data-depth="0.65"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="8" cy="11" r="1"/><circle cx="13" cy="14" r="1"/><circle cx="16.5" cy="10.5" r="1"/><path d="M3 13h18"/></svg></span></span>
+        <span class="tool tool--y" style="left:90%;top:58%;width:70px;height:70px;--d:11s;--dl:-2.5s;--r:12deg" data-depth="0.90"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v11"/><path d="M7 13h10l2 8H5z"/><path d="M9 16v5M12 16v5M15 16v5"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:72%;top:6%;width:50px;height:50px;--d:8s;--dl:-1.5s;--r:0deg" data-depth="1.15"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 6.8 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:93%;top:86%;width:56px;height:56px;--d:12s;--dl:-6s;--r:-8deg" data-depth="0.40"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l-5 7"/><path d="M8 10h7l2.5 4.5L15 21H6l-1.5-6.5z"/><path d="M8.5 14.5V20M11.5 14.5V20"/></svg></span></span>
+        <span class="tool tool--o tool--hide-m" style="left:10%;top:40%;width:44px;height:44px;--d:7s;--dl:-3.5s;--r:0deg" data-depth="0.65"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/></svg></span></span>
+        <i class="sparkle" style="left:30%;top:20%"></i><i class="sparkle" style="left:68%;top:78%;animation-delay:-1s"></i><i class="sparkle" style="left:60%;top:16%;animation-delay:-2s"></i><i class="sparkle" style="left:36%;top:84%;animation-delay:-1.6s"></i>
+      </div>
       <h2>Bereit für <em>glänzende</em> Ergebnisse?</h2>
       <p>Haben wir Ihr Interesse geweckt? Wenden Sie sich vertrauensvoll an uns – wir erstellen Ihnen gerne ein individuelles Angebot.</p>
       <div class="cta__actions">
@@ -696,7 +780,7 @@
     <div class="ft__top">
       <div><a class="logo" href="#top" style="display:inline-block"><img src="../assets/Plaster-logo.webp" alt="Pläster Gebäudereinigung"></a><p>Ihr kompetenter Partner rund um Reinigungsdienstleistungen – in Emsdetten und Umgebung, seit 1982.</p></div>
       <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Unterhaltsreinigung</a></li><li><a href="#leistungen">Glas- &amp; Fassadenreinigung</a></li><li><a href="#leistungen">Reinraum-Reinigung</a></li><li><a href="#leistungen">Bauschlussreinigung</a></li><li><a href="#leistungen">Photovoltaik-Reinigung</a></li></ul></div>
-      <div><h4>Unternehmen</h4><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#warum">Warum Pläster</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+      <div><h4>Unternehmen</h4><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#einsatz">Im Einsatz</a></li><li><a href="#referenzen">Referenzen</a></li><li><a href="#warum">Warum Pläster</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
       <div><h4>Kontakt</h4><ul class="ft__contact">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Wilmersstraße 16<br>48282 Emsdetten</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+4925729586810">02572 958 6810</a></li>
@@ -756,13 +840,13 @@
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
-    const el = e.target, end = +el.dataset.count, from = +(el.dataset.from || 0);
+    const el = e.target, end = +el.dataset.count, from = 0;
     if (still) { el.textContent = end; return; }
     const t0 = performance.now(), dur = 1800;
     const tick = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(from + (end - from) * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }), { threshold: .5 });
-  $$('[data-count]').forEach(el => cio.observe(el));
+  $$('[data-count]').forEach(el => { if (!still) el.textContent = '0'; cio.observe(el); });
 
   /* pinned horizontal services */
   const pin = $('#svcPin'), track = $('#svcTrack'), bar = $('#svcBar'), num = $('#svcNum');
@@ -848,6 +932,29 @@
     addEventListener('resize', size);
     new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; draw(); } else if (!v) { run = false; cancelAnimationFrame(raf); } }).observe(host);
   });
+
+
+  /* videos: play only while visible, pause button */
+  $$('.reel').forEach(fig => {
+    const v = fig.querySelector('video'), btn = fig.querySelector('.reel__btn');
+    let userPaused = still;
+    if (still) fig.classList.add('is-paused');
+    const sync = () => { fig.classList.toggle('is-paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Video abspielen' : 'Video pausieren'); };
+    btn.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!userPaused) v.play().catch(() => {}); } else v.pause(); }, { threshold: .25 }).observe(fig);
+    sync();
+  });
+
+  /* cta tools follow the pointer a little */
+  const ctaBox = $('#ctaBox'), toolEls = $$('#tools .tool');
+  if (ctaBox && !still && matchMedia('(hover: hover)').matches) {
+    ctaBox.addEventListener('pointermove', e => {
+      const r = ctaBox.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      toolEls.forEach(t => { const k = +t.dataset.depth * 40; t.style.setProperty('--mx', (-x * k) + 'px'); t.style.setProperty('--my', (-y * k) + 'px'); });
+    });
+    ctaBox.addEventListener('pointerleave', () => toolEls.forEach(t => { t.style.setProperty('--mx', '0px'); t.style.setProperty('--my', '0px'); }));
+  }
 
   /* faq: one open at a time */
   $$('#faqList details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('#faqList details').forEach(o => { if (o !== d) o.open = false; }); }));
