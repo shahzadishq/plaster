@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pläster Design 2 – Optionen: Leistungen &amp; Hero</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#019AEA; --navy:#05397E; --deep:#071c3a; --deep-2:#0b2650; --yellow:#FFC400; --ink:#0f1a2c; --muted:#5b6678; --line:#e2e8f0; --soft:#f3f7fb; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Montserrat", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video, canvas { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; }
+  em { font-style: normal; color: var(--blue); }
+
+  /* ---------- page chrome ---------- */
+  .top { background: var(--deep); color: #fff; padding: 60px 0 50px; }
+  .top h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 900; margin-bottom: 12px; }
+  .top p { color: #b9c7dc; max-width: 700px; margin: 0 0 26px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); transition: background .25s, color .25s; }
+  .jump a:hover { background: var(--yellow); color: var(--deep); border-color: var(--yellow); }
+  .jump a.b { background: var(--blue); border-color: var(--blue); }
+  .label { position: sticky; top: 0; z-index: 30; background: var(--yellow); color: var(--deep); }
+  .label .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .label b { font-size: 15px; font-weight: 800; }
+  .label span { font-size: 13px; font-weight: 600; }
+  .label a { color: var(--deep); font-size: 13px; font-weight: 700; }
+  .opt { padding: 90px 0; scroll-margin-top: 50px; overflow-x: clip; }
+  .opt + .label { margin-top: 0; }
+  .opt__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 44px; }
+  .opt__head h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: var(--deep); }
+  .opt__head p { margin: 0; max-width: 460px; color: var(--muted); }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 14px; }
+  .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); }
+  .note { font-size: 13px; color: var(--muted); margin: 20px 0 0; }
+  .soft { background: var(--soft); }
+  .dark { background: var(--deep); color: #fff; }
+  .dark .opt__head h2 { color: #fff; } .dark .opt__head p { color: #b9c7dc; }
+  .arrow { width: 16px; height: 16px; }
+
+  /* ===== A: stacked cards ===== */
+  .stack { position: relative; }
+  .stack__card { position: sticky; top: calc(90px + var(--i) * 22px); display: grid; grid-template-columns: 1.1fr 1fr; min-height: 420px; margin-bottom: 40px; background: #fff; border-radius: 32px; overflow: hidden; box-shadow: 0 30px 70px -40px rgba(7,28,58,.6); transform-origin: top center; transition: transform .2s linear; }
+  .stack__card:nth-child(even) { background: var(--deep); color: #fff; }
+  .stack__card:nth-child(even) p { color: #b9c7dc; }
+  .stack__card img { width: 100%; height: 100%; object-fit: cover; }
+  .stack__body { padding: 50px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .stack__n { font-size: 14px; font-weight: 800; color: var(--blue); }
+  .stack__body h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; }
+  .stack__body p { margin: 0; color: var(--muted); max-width: 420px; }
+  .pill { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; background: var(--yellow); color: var(--deep); font-weight: 700; font-size: 14px; text-decoration: none; padding: 13px 22px; border-radius: 999px; }
+
+  /* ===== B: list + wipe image ===== */
+  .lw { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+  .lw__list { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .lw__item { position: relative; display: flex; align-items: baseline; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .lw__item::before { counter-increment: s; content: "0" counter(s); font-size: 13px; font-weight: 800; color: #9aa6b6; transition: color .3s; }
+  .lw__item h3 { font-size: clamp(24px, 3vw, 40px); font-weight: 800; color: #c3ccd8; transition: color .35s, transform .5s var(--ease); }
+  .lw__item.on h3 { color: var(--deep); transform: translateX(14px); }
+  .lw__item.on::before { color: var(--blue); }
+  .lw__item::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .lw__item.on::after { transform: scaleX(1); }
+  .lw__stage { position: relative; aspect-ratio: 4/5; border-radius: 32px; overflow: hidden; background: var(--deep); }
+  .lw__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 100%); transition: clip-path .9s var(--ease); }
+  .lw__stage img.on { clip-path: inset(0 0 0 0); z-index: 2; }
+  .lw__stage img.was { clip-path: inset(0 0 0 0); z-index: 1; }
+  .lw__txt { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; background: #fff; border-radius: 18px; padding: 18px 20px; font-size: 14px; color: var(--muted); }
+  .lw__txt b { display: block; color: var(--deep); font-size: 17px; margin-bottom: 4px; }
+
+  /* ===== C: bento ===== */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 16px; }
+  .bt { position: relative; border-radius: 26px; overflow: hidden; color: #fff; text-decoration: none; opacity: 0; transform: scale(.92) translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .bt.in { opacity: 1; transform: none; }
+  .bt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .bt::after { content: ""; position: absolute; inset: 0; background: rgba(7,28,58,.45); transition: background .4s; }
+  .bt:hover img { transform: scale(1.08); }
+  .bt:hover::after { background: rgba(5,57,126,.7); }
+  .bt__in { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 20px; }
+  .bt__in h3 { font-size: 20px; font-weight: 800; }
+  .bt__in p { margin: 0; max-height: 0; overflow: hidden; font-size: 14px; color: #d8e3f3; transition: max-height .5s var(--ease), margin .5s; }
+  .bt:hover .bt__in p { max-height: 90px; margin-top: 8px; }
+  .bt__n { position: absolute; z-index: 2; top: 18px; left: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--deep); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  .bt--xl { grid-column: span 2; grid-row: span 2; } .bt--xl h3 { font-size: 30px; }
+  .bt--w { grid-column: span 2; }
+  .bt--cta { background: var(--yellow); color: var(--deep); display: flex; flex-direction: column; justify-content: center; padding: 26px; }
+  .bt--cta::after { display: none; }
+  .bt--cta h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+
+  /* ===== D: before / after ===== */
+  .ba__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .ba__tabs button { font: inherit; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; transition: all .25s; }
+  .ba__tabs button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .ba { position: relative; aspect-ratio: 16/8; border-radius: 32px; overflow: hidden; user-select: none; touch-action: none; cursor: ew-resize; background: var(--deep); }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba__before { filter: sepia(.65) saturate(.6) brightness(.72) contrast(.9) blur(1.2px); }
+  .ba__grime { position: absolute; inset: 0; background-image: radial-gradient(rgba(70,50,20,.35) 2px, transparent 3px), radial-gradient(rgba(60,45,20,.25) 3px, transparent 5px); background-size: 23px 19px, 41px 37px; mix-blend-mode: multiply; }
+  .ba__after { clip-path: inset(0 0 0 var(--x, 50%)); }
+  .ba__line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 24px rgba(1,154,234,.8); }
+  .ba__knob { position: absolute; top: 50%; left: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: var(--yellow); color: var(--deep); display: grid; place-items: center; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); }
+  .ba__knob svg { width: 26px; height: 26px; }
+  .ba__lbl { position: absolute; top: 18px; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(7,28,58,.8); color: #fff; }
+  .ba__lbl--l { left: 18px; } .ba__lbl--r { right: 18px; background: var(--yellow); color: var(--deep); }
+
+  /* ===== E: expanding panels ===== */
+  .xp { display: flex; gap: 12px; height: 520px; }
+  .xp__p { position: relative; flex: 1; border-radius: 28px; overflow: hidden; cursor: pointer; transition: flex .7s var(--ease); color: #fff; }
+  .xp__p.on { flex: 5; }
+  .xp__p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .xp__p::after { content: ""; position: absolute; inset: 0; background: rgba(7,28,58,.55); transition: background .5s; }
+  .xp__p.on::after { background: rgba(7,28,58,.25); }
+  .xp__v { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font-weight: 800; font-size: 17px; white-space: nowrap; transition: opacity .3s; }
+  .xp__p.on .xp__v { opacity: 0; }
+  .xp__body { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 26px; background: #fff; color: var(--ink); border-radius: 20px; padding: 22px 24px; opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .6s var(--ease); pointer-events: none; }
+  .xp__p.on .xp__body { opacity: 1; transform: none; transition-delay: .3s; pointer-events: auto; }
+  .xp__body h3 { font-size: 22px; color: var(--deep); margin-bottom: 6px; }
+  .xp__body p { margin: 0; color: var(--muted); font-size: 14px; }
+  .xp__n { position: absolute; z-index: 2; top: 20px; left: 50%; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: var(--deep); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+
+  /* ===== F: orbit ===== */
+  .orbit { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .orbit__ring { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; margin: 0 auto; }
+  .orbit__ring::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 2px dashed rgba(1,154,234,.35); animation: spin 40s linear infinite; }
+  .orbit__center { position: absolute; inset: 24%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 10px #fff, 0 30px 60px -30px rgba(7,28,58,.7); background: var(--deep); }
+  .orbit__center img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.15); transition: opacity .6s, transform 1s var(--ease); }
+  .orbit__center img.on { opacity: 1; transform: none; }
+  .orbit__btn { position: absolute; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; border: 0; cursor: pointer; background: #fff; color: var(--navy); display: grid; place-items: center; box-shadow: 0 16px 30px -16px rgba(7,28,58,.6); transition: background .3s, color .3s, transform .4s var(--ease); }
+  .orbit__btn svg { width: 28px; height: 28px; }
+  .orbit__btn:hover { transform: scale(1.08); }
+  .orbit__btn.on { background: var(--yellow); color: var(--deep); transform: scale(1.15); }
+  .orbit__info h3 { font-size: clamp(28px, 3vw, 40px); color: var(--deep); margin: 8px 0 14px; font-weight: 800; }
+  .orbit__info p { color: var(--muted); margin: 0 0 24px; max-width: 460px; min-height: 78px; }
+  .orbit__info .n { font-weight: 800; color: var(--blue); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== G: flip cards ===== */
+  .flip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .fc { perspective: 1200px; height: 340px; cursor: pointer; }
+  .fc__in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+  .fc:hover .fc__in, .fc.on .fc__in, .fc:focus-within .fc__in { transform: rotateY(180deg); }
+  .fc__f, .fc__b { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .fc__f img { width: 100%; height: 100%; object-fit: cover; }
+  .fc__f::after { content: ""; position: absolute; inset: 0; background: rgba(7,28,58,.35); }
+  .fc__f h3 { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; background: #fff; color: var(--deep); font-size: 17px; padding: 14px 16px; border-radius: 14px; }
+  .fc__b { transform: rotateY(180deg); background: var(--navy); color: #fff; padding: 28px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .fc__b h3 { font-size: 20px; }
+  .fc__b p { margin: 0; color: #c5d4ea; font-size: 14px; }
+
+  /* ===== HERO options ===== */
+  .hgrid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+  .hx { position: relative; height: 520px; border-radius: 32px; overflow: hidden; background: var(--deep); color: #fff; isolation: isolate; }
+  .hx__txt { position: absolute; z-index: 5; left: 50px; top: 50%; transform: translateY(-50%); max-width: 560px; pointer-events: none; }
+  .hx__txt small { display: inline-block; background: var(--yellow); color: var(--deep); font-weight: 800; font-size: 12px; padding: 5px 11px; border-radius: 999px; margin-bottom: 18px; }
+  .hx__txt h3 { font-size: clamp(34px, 4.6vw, 62px); font-weight: 900; letter-spacing: -.03em; }
+  .hx__txt h3 span { color: var(--blue); }
+  .hx__txt p { color: #c4d0e3; margin: 16px 0 0; max-width: 440px; }
+  .hx__tag { position: absolute; z-index: 6; right: 20px; top: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; }
+  .hx canvas.full { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hx__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 30%; z-index: -1; }
+  /* H2: glass shine + drops */
+  .shine { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+  .shine i { position: absolute; top: -50%; height: 200%; width: 120px; background: rgba(255,255,255,.07); transform: rotate(24deg); animation: streak 7s var(--ease) infinite; }
+  .shine i:nth-child(2) { width: 40px; background: rgba(255,255,255,.1); animation-delay: .35s; }
+  .shine i:nth-child(3) { width: 200px; background: rgba(1,154,234,.08); animation-delay: 3.5s; }
+  @keyframes streak { 0% { left: -40%; } 55%, 100% { left: 140%; } }
+  .hx--glass { background: var(--deep); }
+  .hx--glass::before { content: ""; position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 120px 120px; }
+  /* H4: tools */
+  .tools { position: absolute; inset: 0; z-index: 1; }
+  .tool { position: absolute; display: grid; place-items: center; border-radius: 20px; animation: float var(--d, 9s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+  .tool svg { width: 52%; height: 52%; }
+  .tool--o { border: 1.5px solid rgba(255,255,255,.22); color: rgba(255,255,255,.75); background: rgba(255,255,255,.04); }
+  .tool--y { background: var(--yellow); color: var(--deep); }
+  .tool--b { background: var(--blue); color: #fff; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-18px) rotate(calc(var(--r, 0deg) + 8deg)); } }
+  /* H5: dot wave */
+  .dotwave { position: absolute; inset: 0; z-index: 1; }
+  .dotwave::before, .dotwave::after { content: ""; position: absolute; inset: 0; background-size: 24px 24px; }
+  .dotwave::before { background-image: radial-gradient(rgba(255,255,255,.14) 1.3px, transparent 1.7px); }
+  .dotwave::after { background-image: radial-gradient(var(--yellow) 1.8px, transparent 2.2px); -webkit-mask: linear-gradient(115deg, transparent 42%, #000 50%, transparent 58%) 0 0 / 300% 100%; mask: linear-gradient(115deg, transparent 42%, #000 50%, transparent 58%) 0 0 / 300% 100%; animation: sweep 6s linear infinite; }
+  @keyframes sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  .dotwave__wipe { position: absolute; top: 0; bottom: 0; width: 5px; background: #fff; box-shadow: 0 0 30px 8px rgba(1,154,234,.6); z-index: 2; animation: wipeline 6s linear infinite; opacity: .8; }
+  @keyframes wipeline { from { left: 110%; } to { left: -10%; } }
+
+  @media (max-width: 900px) {
+    .stack__card, .lw, .orbit { grid-template-columns: 1fr; }
+    .stack__card { min-height: 0; } .stack__card img { height: 220px; }
+    .stack__body { padding: 30px 26px; }
+    .lw__stage { aspect-ratio: 4/3; }
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+    .ba { aspect-ratio: 4/3; }
+    .xp { flex-direction: column; height: 680px; }
+    .xp__v { writing-mode: horizontal-tb; transform: translateX(-50%); bottom: 50%; margin-bottom: -12px; font-size: 15px; }
+    .xp__n { top: 50%; left: 18px; transform: translateY(-50%); width: 34px; height: 34px; }
+    .flip { grid-template-columns: 1fr 1fr; }
+    .hx { height: 460px; } .hx__txt { left: 26px; right: 26px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .bento { grid-template-columns: 1fr; } .bt--xl, .bt--w { grid-column: auto; grid-row: span 1; }
+    .flip { grid-template-columns: 1fr; }
+    .orbit__btn { width: 54px; height: 54px; margin: -27px 0 0 -27px; } .orbit__btn svg { width: 22px; height: 22px; }
+    .label span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .bt { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Design 2 – <em>Optionen</em> zum Ansehen</h1>
+    <p>Live-Vorschau: 7 Varianten für den Bereich „Leistungen“ und 5 Varianten für den Hintergrund des Hero-Bereichs. Alles mit echten Pläster-Bildern. Einfach scrollen, mit der Maus darüberfahren oder klicken.</p>
+    <nav class="jump">
+      <a href="#a">A · Gestapelte Karten</a><a href="#b">B · Liste + Bild</a><a href="#c">C · Bento</a><a href="#d">D · Vorher/Nachher</a><a href="#e">E · Ausklapp-Paneele</a><a href="#f">F · Orbit</a><a href="#g">G · Flip-Karten</a>
+      <a class="b" href="#h1">Hero 1–5</a><a href="../">← Zurück zu Design 2</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== A ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · A – Gestapelte Karten</b><span>Scrollen: Karten legen sich übereinander</span></div></div>
+<section class="opt soft" id="a">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Saubere Lösungen für <em>jedes Gebäude.</em></h2></div><p>Jede Leistung bekommt eine große Karte. Beim Scrollen schiebt sich die nächste Karte über die vorige.</p></div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<!-- ===================== B ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · B – Liste + wechselndes Bild</b><span>Maus über einen Namen: Bild wird „abgezogen“</span></div></div>
+<section class="opt" id="b">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Sieben Leistungen. <em>Ein Anspruch.</em></h2></div><p>Große Namen links, das Bild rechts wechselt mit einer Wisch-Bewegung.</p></div>
+    <div class="lw"><ul class="lw__list" id="lwList"></ul><div class="lw__stage" id="lwStage"><div class="lw__txt" id="lwTxt"></div></div></div>
+  </div>
+</section>
+
+<!-- ===================== C ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · C – Bento-Raster</b><span>Kacheln erscheinen nacheinander, Maus darüber: Text klappt auf</span></div></div>
+<section class="opt soft" id="c">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Alles auf <em>einen Blick.</em></h2></div><p>Unterschiedlich große Kacheln – die wichtigsten Leistungen am größten.</p></div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- ===================== D ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · D – Vorher / Nachher</b><span>Linie ziehen oder Leistung wählen</span></div></div>
+<section class="opt" id="d">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Sehen Sie den <em>Unterschied.</em></h2></div><p>Ein Schieberegler zeigt den Unterschied vor und nach der Reinigung.</p></div>
+    <div class="ba__tabs" id="baTabs"></div>
+    <div class="ba" id="ba">
+      <img class="ba__before" id="baB" alt="" aria-hidden="true"><div class="ba__grime" aria-hidden="true"></div>
+      <img class="ba__after" id="baA" alt="Nach der Reinigung">
+      <div class="ba__line"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <span class="ba__lbl ba__lbl--l">Vorher</span><span class="ba__lbl ba__lbl--r">Nachher</span>
+    </div>
+    <p class="note">Demo: Die „Vorher“-Seite ist hier nur künstlich verschmutzt. Für die echte Website brauchen wir echte Vorher-/Nachher-Fotos vom Kunden.</p>
+  </div>
+</section>
+
+<!-- ===================== E ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · E – Ausklapp-Paneele</b><span>Maus über ein Paneel: es klappt auf</span></div></div>
+<section class="opt soft" id="e">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Wählen Sie Ihre <em>Leistung.</em></h2></div><p>Sieben schmale Bildstreifen – der gewählte öffnet sich groß mit Beschreibung.</p></div>
+    <div class="xp" id="xp"></div>
+  </div>
+</section>
+
+<!-- ===================== F ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · F – Orbit</b><span>Auf ein Symbol klicken (läuft auch automatisch)</span></div></div>
+<section class="opt" id="f">
+  <div class="wrap">
+    <div class="orbit">
+      <div class="orbit__ring" id="orbit"><div class="orbit__center" id="orbitC"></div></div>
+      <div class="orbit__info"><span class="tag">Leistungen</span><div class="n" id="orN">01 / 07</div><h3 id="orT"></h3><p id="orP"></p><a class="pill" href="../#kontakt">Angebot anfragen <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== G ===================== -->
+<div class="label"><div class="wrap"><b>Leistungen · G – Flip-Karten (3D)</b><span>Maus über eine Karte (Handy: antippen)</span></div></div>
+<section class="opt soft" id="g">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Leistungen</span><h2>Vorne das Bild, <em>hinten die Details.</em></h2></div><p>Karten drehen sich in 3D um und zeigen Beschreibung und Button.</p></div>
+    <div class="flip" id="flip"></div>
+  </div>
+</section>
+
+<!-- ===================== HERO OPTIONS ===================== -->
+<div class="label" id="h1"><div class="wrap"><b>Hero-Hintergrund · 5 Varianten</b><span>Statt der Kreise (Blasen)</span></div></div>
+<section class="opt dark">
+  <div class="wrap">
+    <div class="opt__head"><div><span class="tag">Hero</span><h2>Bewegung im <em>Hero-Bereich.</em></h2></div><p>Gleicher Text, fünf verschiedene Hintergründe. Variante 1 ist die aktuelle.</p></div>
+    <div class="hgrid">
+
+      <div class="hx" id="hx1"><span class="hx__tag">1 · Aktuell: Seifenblasen</span><canvas class="full" data-fx="bubbles"></canvas>
+        <div class="hx__txt"><small>Seit 1982</small><h3>Sauberkeit, die <span>glänzt</span> – jeden Tag.</h3><p>Pläster Gebäudereinigung aus Emsdetten.</p></div></div>
+
+      <div class="hx" id="hx2" style="background:#0b2650"><span class="hx__tag">2 · Beschlagenes Glas wird freigewischt (Maus bewegen)</span>
+        <img class="hx__photo" src="../../assets/plaster.webp" alt="">
+        <canvas class="full" data-fx="fog" style="z-index:1"></canvas>
+        <div class="hx__txt"><small>Seit 1982</small><h3>Sauberkeit, die <span>glänzt</span> – jeden Tag.</h3><p>Ein Wischer zieht über beschlagenes Glas – darunter erscheint das Team. Mit der Maus kann man selbst wischen.</p></div></div>
+
+      <div class="hx hx--glass" id="hx3"><span class="hx__tag">3 · Glanzstreifen &amp; Wassertropfen</span>
+        <div class="shine" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas class="full" data-fx="drops" style="z-index:2"></canvas>
+        <div class="hx__txt"><small>Seit 1982</small><h3>Sauberkeit, die <span>glänzt</span> – jeden Tag.</h3><p>Lichtreflexe gleiten über eine Glasfläche, Tropfen laufen langsam herunter.</p></div></div>
+
+      <div class="hx" id="hx4"><span class="hx__tag">4 · Schwebende Reinigungs-Werkzeuge</span>
+        <div class="tools" id="tools4" aria-hidden="true"></div>
+        <div class="hx__txt"><small>Seit 1982</small><h3>Sauberkeit, die <span>glänzt</span> – jeden Tag.</h3><p>Sprühflasche, Wischer, Eimer, Solarmodul … passend zu den Leistungen.</p></div></div>
+
+      <div class="hx" id="hx5"><span class="hx__tag">5 · Punkt-Raster mit Wisch-Linie</span>
+        <div class="dotwave" aria-hidden="true"></div><span class="dotwave__wipe" aria-hidden="true"></span>
+        <div class="hx__txt"><small>Seit 1982</small><h3>Sauberkeit, die <span>glänzt</span> – jeden Tag.</h3><p>Eine helle Wisch-Linie zieht über ein Punkt-Raster und färbt die Punkte gelb.</p></div></div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const A = '../../assets/';
+  const S = [
+    { t: 'Unterhaltsreinigung', img: A + 'Unterhaltsreinigung.webp', d: 'Regelmäßige oder periodische Gebäudereinigung durch geschultes Personal – für gepflegte Räume und den Werterhalt Ihrer Immobilie.', ic: '<path d="M4 20h16"/><path d="M7 20V9l5-5 5 5v11"/><path d="M10 20v-6h4v6"/>' },
+    { t: 'Glas- & Fassadenreinigung', img: A + 'Glas-Fassadenreinigung.webp', d: 'Für den ersten Eindruck gibt es keine zweite Chance: Fenster und Fassaden sind die Visitenkarte Ihres Gebäudes.', ic: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>' },
+    { t: 'Reinraum-Reinigung', img: A + 'Reinraum%20Reinigung.webp', d: 'Spezialisierte Reinigung für Pharma, Biotechnologie und Elektronik – nach höchsten Sauberkeitsstandards.', ic: '<path d="M9 3h6v4l4 7v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5l4-7z"/><path d="M5 14h14"/>' },
+    { t: 'Bauschlussreinigung', img: A + 'Bauschlussreinigung.webp', d: 'Nach Neubau, Umbau oder Sanierung – die Grundlage für eine saubere, schlüsselfertige Übergabe.', ic: '<path d="M2 20h20"/><path d="M5 20V10l7-6 7 6v10"/><path d="M9 20v-5h6v5"/>' },
+    { t: 'Photovoltaik-Reinigung', img: A + 'Photovoltaik%20-%20Reinigung.webp', d: 'Mehr Ertrag und eine längere Lebensdauer durch die professionelle Reinigung Ihrer Solaranlage.', ic: '<path d="M5 4h14l2 10H3z"/><path d="M4 9h16M9.5 4 9 14M14.5 4l.5 10"/><path d="M12 14v4M8 21h8"/>' },
+    { t: 'Tatortreinigung', img: A + 'Tatortreinigung.webp', d: 'Ein Todesfall ist für Angehörige immer eine besonders emotionale Situation. Wir helfen diskret und einfühlsam.', ic: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+    { t: 'Gerätevermietung', img: A + 'Ger%C3%A4tevermietung.webp', d: 'Modernste Ausrüstung ohne hohe Anschaffungskosten – für professionelle und private Anwendungen.', ic: '<circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>' },
+  ];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const svg = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const n2 = i => String(i + 1).padStart(2, '0');
+  const $ = s => document.querySelector(s);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* A: stacked */
+  $('#stack').innerHTML = S.map((s, i) => `<article class="stack__card" style="--i:${i}"><img src="${s.img}" alt="${esc(s.t)}" loading="lazy"><div class="stack__body"><span class="stack__n">${n2(i)} / 07</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="pill" href="../#kontakt">Angebot anfragen ${arrow}</a></div></article>`).join('');
+  const stackCards = [...document.querySelectorAll('.stack__card')];
+  const onStack = () => {
+    stackCards.forEach((c, i) => {
+      const next = stackCards[i + 1]; if (!next) return;
+      const r = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
+      const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / r.height));
+      c.style.transform = 'scale(' + (1 - overlap * .06) + ')';
+      c.style.filter = 'brightness(' + (1 - overlap * .25) + ')';
+    });
+  };
+  addEventListener('scroll', () => requestAnimationFrame(onStack), { passive: true });
+
+  /* B: list + wipe */
+  $('#lwList').innerHTML = S.map((s, i) => `<li class="lw__item${i ? '' : ' on'}" data-i="${i}" tabindex="0"><h3>${esc(s.t)}</h3></li>`).join('');
+  $('#lwStage').insertAdjacentHTML('afterbegin', S.map((s, i) => `<img src="${s.img}" alt="${esc(s.t)}" class="${i ? '' : 'on'}" loading="lazy">`).join(''));
+  const lwItems = [...document.querySelectorAll('.lw__item')], lwImgs = [...document.querySelectorAll('#lwStage img')];
+  let lwCur = 0;
+  const lwSet = i => {
+    if (i === lwCur) return;
+    lwImgs.forEach(im => im.classList.remove('was'));
+    lwImgs[lwCur].classList.replace('on', 'was');
+    lwImgs[i].classList.add('on'); lwCur = i;
+    lwItems.forEach((it, k) => it.classList.toggle('on', k === i));
+    $('#lwTxt').innerHTML = '<b>' + esc(S[i].t) + '</b>' + esc(S[i].d);
+  };
+  $('#lwTxt').innerHTML = '<b>' + esc(S[0].t) + '</b>' + esc(S[0].d);
+  lwItems.forEach((it, i) => { it.addEventListener('mouseenter', () => lwSet(i)); it.addEventListener('click', () => lwSet(i)); it.addEventListener('focus', () => lwSet(i)); });
+
+  /* C: bento */
+  const sizes = ['bt--xl', 'bt--w', '', '', 'bt--w', '', ''];
+  $('#bento').innerHTML = S.map((s, i) => `<a class="bt ${sizes[i]}" href="../#kontakt" style="transition-delay:${i * 80}ms"><img src="${s.img}" alt="" loading="lazy"><span class="bt__n">${n2(i)}</span><div class="bt__in"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></a>`).join('') +
+    `<a class="bt bt--cta" href="../#kontakt" style="transition-delay:560ms"><h3>Ihr Anliegen ist nicht dabei?</h3><span>Wir finden auch dort eine Lösung, wo Sie nicht weiterwissen. →</span></a>`;
+  const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); bio.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.bt').forEach(b => bio.observe(b));
+
+  /* D: before/after */
+  const baPick = [1, 4, 0, 3];
+  $('#baTabs').innerHTML = baPick.map((k, j) => `<button type="button" class="${j ? '' : 'on'}" data-k="${k}">${esc(S[k].t)}</button>`).join('');
+  const ba = $('#ba'), setBa = k => { $('#baB').src = S[k].img; $('#baA').src = S[k].img; $('#baA').alt = S[k].t + ' – nach der Reinigung'; };
+  setBa(baPick[0]);
+  document.querySelectorAll('#baTabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#baTabs button').forEach(x => x.classList.toggle('on', x === b)); setBa(+b.dataset.k); }));
+  let drag = false;
+  const moveBa = x => { const r = ba.getBoundingClientRect(); ba.style.setProperty('--x', Math.max(2, Math.min(98, (x - r.left) / r.width * 100)) + '%'); };
+  ba.addEventListener('pointerdown', e => { drag = true; ba.setPointerCapture(e.pointerId); moveBa(e.clientX); });
+  ba.addEventListener('pointermove', e => { if (drag) moveBa(e.clientX); });
+  ba.addEventListener('pointerup', () => drag = false);
+  // intro sweep
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting || still) return; o.disconnect(); let t0 = performance.now(); const go = n => { const p = Math.min(1, (n - t0) / 1800); ba.style.setProperty('--x', (90 - Math.sin(p * Math.PI) * 60 * (1 - p * .3)) + '%'); if (p < 1) requestAnimationFrame(go); else ba.style.setProperty('--x', '50%'); }; requestAnimationFrame(go); }, { threshold: .5 }).observe(ba);
+
+  /* E: expanding panels */
+  $('#xp').innerHTML = S.map((s, i) => `<div class="xp__p${i ? '' : ' on'}" tabindex="0"><img src="${s.img}" alt="" loading="lazy"><span class="xp__n">${n2(i)}</span><span class="xp__v">${esc(s.t)}</span><div class="xp__body"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join('');
+  const xps = [...document.querySelectorAll('.xp__p')];
+  xps.forEach(p => { const on = () => xps.forEach(q => q.classList.toggle('on', q === p)); p.addEventListener('mouseenter', on); p.addEventListener('click', on); p.addEventListener('focus', on); });
+
+  /* F: orbit */
+  const orbit = $('#orbit'), oc = $('#orbitC');
+  oc.innerHTML = S.map((s, i) => `<img src="${s.img}" alt="${esc(s.t)}" class="${i ? '' : 'on'}" loading="lazy">`).join('');
+  S.forEach((s, i) => {
+    const a = -Math.PI / 2 + i / S.length * Math.PI * 2;
+    const b = document.createElement('button'); b.className = 'orbit__btn' + (i ? '' : ' on'); b.type = 'button'; b.setAttribute('aria-label', s.t);
+    b.style.left = (50 + Math.cos(a) * 42) + '%'; b.style.top = (50 + Math.sin(a) * 42) + '%'; b.innerHTML = svg(s.ic);
+    b.addEventListener('click', () => { orSet(i); clearInterval(orTimer); });
+    orbit.appendChild(b);
+  });
+  const obtn = [...orbit.querySelectorAll('.orbit__btn')], oimg = [...oc.querySelectorAll('img')];
+  let orCur = 0;
+  const orSet = i => { orCur = i; obtn.forEach((b, k) => b.classList.toggle('on', k === i)); oimg.forEach((im, k) => im.classList.toggle('on', k === i)); $('#orN').textContent = n2(i) + ' / 07'; $('#orT').textContent = S[i].t; $('#orP').textContent = S[i].d; };
+  orSet(0);
+  let orTimer = still ? 0 : setInterval(() => orSet((orCur + 1) % S.length), 3200);
+
+  /* G: flip */
+  $('#flip').innerHTML = S.slice(0, 8).map((s, i) => `<div class="fc" tabindex="0"><div class="fc__in"><div class="fc__f"><img src="${s.img}" alt="${esc(s.t)}" loading="lazy"><h3>${esc(s.t)}</h3></div><div class="fc__b"><span class="stack__n" style="color:var(--yellow)">${n2(i)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><a class="pill" href="../#kontakt">Anfragen ${arrow}</a></div></div></div>`).join('') +
+    `<div class="fc"><div class="fc__in"><div class="fc__b" style="transform:none;background:var(--yellow);color:var(--deep)"><h3>Ihr Anliegen ist nicht dabei?</h3><p style="color:var(--deep)">Wir finden auch dort eine Lösung, wo Sie nicht weiterwissen.</p></div></div></div>`;
+  document.querySelectorAll('.fc').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+
+  /* HERO 4: tools */
+  const T = {
+    spray: '<path d="M9 9h6v2.5l2 3V21a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6.5l2-3z"/><path d="M10 9V6h4.5l2 1.5"/><path d="M14.5 6V4h-3"/><path d="M19.5 5l1.5-1M19.5 7.5H21M19.5 10l1.5 1"/>',
+    squeegee: '<path d="M3 6h18"/><path d="M4 6v2.5h16V6"/><path d="M12 8.5V21"/><path d="M10.5 21h3"/>',
+    bucket: '<path d="M4 9h16l-1.7 11.1a1 1 0 0 1-1 .9H6.7a1 1 0 0 1-1-.9z"/><path d="M6.5 9a5.5 5.5 0 0 1 11 0"/><path d="M7.5 14h9"/>',
+    sponge: '<rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="8" cy="11" r="1"/><circle cx="13" cy="14" r="1"/><circle cx="16.5" cy="10.5" r="1"/><path d="M3 13h18"/>',
+    solar: '<path d="M5 4h14l2 10H3z"/><path d="M4 9h16M9.5 4 9 14M14.5 4l.5 10"/><path d="M12 14v4M8 21h8"/>',
+    window: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><path d="M14.5 5.5l2 2M15 9l1.5-1.5"/>',
+    mop: '<path d="M12 2v11"/><path d="M7 13h10l2 8H5z"/><path d="M9 16v5M12 16v5M15 16v5"/>',
+    drop: '<path d="M12 3s6.5 6.8 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  };
+  const tl = [['spray','y',62,14,80,'9s','0s','-12deg'],['solar','b',84,10,72,'10s','-3s','8deg'],['window','o',72,48,58,'12s','-1s','8deg'],['mop','y',88,62,70,'11s','-2.5s','12deg'],['bucket','o',60,72,62,'10s','-4s','-6deg'],['sponge','o',78,80,60,'9s','-5s','-10deg'],['squeegee','o',92,36,56,'11s','-2s','10deg'],['drop','o',66,38,46,'8s','-1.5s','0deg']];
+  $('#tools4').innerHTML = tl.map(([n, st, l, t, sz, d, dl, r]) => `<span class="tool tool--${st}" style="left:${l}%;top:${t}%;width:${sz}px;height:${sz}px;--d:${d};--dl:${dl};--r:${r}">${svg(T[n])}</span>`).join('');
+
+  /* canvas effects */
+  document.querySelectorAll('canvas[data-fx]').forEach(cv => {
+    const fx = cv.dataset.fx, host = cv.parentElement, ctx = cv.getContext('2d');
+    let w = 0, h = 0, run = false, raf = 0, items = [], dpr = 1;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = host.clientWidth; h = host.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); init(); };
+    let init = () => {}, frame = () => {};
+    if (fx === 'bubbles') {
+      const mk = a => ({ x: Math.random() * w, y: a ? Math.random() * h : h + 30, r: 4 + Math.random() * 20, s: .3 + Math.random() * .6, a: Math.random() * 6, o: .25 + Math.random() * .4 });
+      init = () => { items = Array.from({ length: 30 }, () => mk(true)); };
+      frame = () => { ctx.clearRect(0, 0, w, h); items.forEach((b, i) => { b.y -= b.s; b.a += .012; b.x += Math.sin(b.a) * .35; if (b.y < -30) items[i] = mk(false); ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.strokeStyle = 'rgba(160,215,255,' + b.o + ')'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.beginPath(); ctx.arc(b.x - b.r * .35, b.y - b.r * .35, b.r * .2, 0, 7); ctx.fillStyle = 'rgba(255,255,255,' + (b.o + .15) + ')'; ctx.fill(); }); };
+    }
+    if (fx === 'drops') {
+      const mk = a => ({ x: Math.random() * w, y: a ? Math.random() * h : -20, r: 1.5 + Math.random() * 3.5, v: 0, wait: Math.random() * 200, trail: [] });
+      init = () => { items = Array.from({ length: 70 }, () => mk(true)); };
+      frame = () => {
+        ctx.clearRect(0, 0, w, h);
+        items.forEach((d, i) => {
+          if (d.wait > 0) d.wait--; else { d.v = Math.min(d.v + .02 * d.r, 2.2 * d.r / 3); d.y += d.v; d.x += Math.sin(d.y / 30) * .15; d.trail.push([d.x, d.y]); if (d.trail.length > 26) d.trail.shift(); if (Math.random() < .004) d.wait = 40 + Math.random() * 120, d.v = 0; }
+          if (d.y > h + 20) items[i] = mk(false);
+          if (d.trail.length > 1) { ctx.beginPath(); ctx.moveTo(d.trail[0][0], d.trail[0][1]); d.trail.forEach(p => ctx.lineTo(p[0], p[1])); ctx.strokeStyle = 'rgba(180,220,255,.12)'; ctx.lineWidth = d.r * .9; ctx.lineCap = 'round'; ctx.stroke(); }
+          ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r * .85, d.r, 0, 0, 7); ctx.fillStyle = 'rgba(190,225,255,.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(d.x - d.r * .3, d.y - d.r * .35, d.r * .3, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+        });
+      };
+    }
+    if (fx === 'fog') {
+      // a fogged glass layer; the squeegee and the pointer wipe it, it slowly fogs up again
+      const fog = document.createElement('canvas'), fctx = fog.getContext('2d');
+      let sx = -200, mouse = null, lastFill = 0;
+      init = () => { fog.width = w; fog.height = h; fctx.fillStyle = 'rgba(11,38,80,0.86)'; fctx.fillRect(0, 0, w, h); };
+      const wipe = (x, y, rw, rh) => { fctx.save(); fctx.globalCompositeOperation = 'destination-out'; fctx.fillStyle = 'rgba(0,0,0,1)'; fctx.beginPath(); fctx.roundRect ? fctx.roundRect(x - rw / 2, y - rh / 2, rw, rh, 18) : fctx.rect(x - rw / 2, y - rh / 2, rw, rh); fctx.fill(); fctx.restore(); };
+      host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
+      host.addEventListener('pointerleave', () => mouse = null);
+      frame = now => {
+        // re-fog slowly
+        if (!lastFill || now - lastFill > 60) { fctx.fillStyle = 'rgba(11,38,80,0.018)'; fctx.fillRect(0, 0, w, h); lastFill = now; }
+        // automatic squeegee pass on the right half
+        sx += 4; if (sx > w + 200) sx = w * .45;
+        for (let y = 0; y < h; y += 12) wipe(sx + Math.sin(y / 60) * 10, y, 26, 26);
+        if (mouse) wipe(mouse[0], mouse[1], 120, 120);
+        ctx.clearRect(0, 0, w, h); ctx.drawImage(fog, 0, 0, w, h);
+        // squeegee blade
+        ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(sx + 10, 0, 4, h);
+        ctx.fillStyle = 'rgba(1,154,234,.35)'; ctx.fillRect(sx + 14, 0, 18, h);
+      };
+    }
+    const loop = now => { frame(now || performance.now()); if (run && !still) raf = requestAnimationFrame(loop); };
+    size(); loop();
+    addEventListener('resize', size);
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; loop(); } else if (!v) { run = false; cancelAnimationFrame(raf); } }).observe(host);
+  });
+}
+</script>
+</body>
+</html>
