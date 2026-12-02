@@ -46,7 +46,7 @@
   .top { background: var(--navy-ink); color: #c9d6ea; font-size: 13px; }
   .top .wrap { display: flex; justify-content: space-between; gap: 20px; padding-top: 9px; padding-bottom: 9px; }
   .top a { text-decoration: none; color: #fff; font-weight: 600; }
-  .top span + span { margin-left: 22px; }
+  .top .wrap > div { display: flex; gap: 22px; flex-wrap: wrap; }
   header.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
   header.nav.is-scrolled { border-color: var(--line); box-shadow: 0 10px 30px -24px rgba(5,57,126,.5); }
   .nav .wrap { display: flex; align-items: center; gap: 28px; height: 84px; }
@@ -88,6 +88,7 @@
   /* ---------- services ---------- */
   section { scroll-margin-top: 90px; }
   .services { padding: 110px 0; }
+  .services__head > div { max-width: 600px; }
   .services__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 50px; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s, border-color .35s; }
@@ -271,7 +272,7 @@
 <section class="services" id="leistungen">
   <div class="wrap">
     <div class="services__head reveal">
-      <div><span class="eyebrow">Unsere Leistungen</span><h2>Alles aus einer Hand –<br>vom Büro bis zum Reinraum.</h2></div>
+      <div><span class="eyebrow">Unsere Leistungen</span><h2>Alles aus einer Hand: vom Büro bis zum Reinraum.</h2></div>
       <p class="lead">Jedes Gebäude ist anders. Deshalb stellen wir Reinigungsintervalle, Personal und Verfahren genau auf Ihre Anforderungen ab.</p>
     </div>
     <div class="grid">
