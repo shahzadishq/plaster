@@ -180,11 +180,12 @@
   .c1 { left: 0; top: 60px; width: 55%; height: 74%; }
   .c2 { right: 0; top: 0; width: 41%; height: 45%; }
   .c3 { right: 0; bottom: 0; width: 41%; height: 47%; }
-  .collage__badge { position: absolute; left: 41%; bottom: 20px; z-index: 2; width: 150px; height: 150px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; text-align: center; box-shadow: 0 0 0 10px #fff; }
-  .collage__badge b { display: block; font-size: 40px; font-weight: 900; line-height: 1; }
-  .collage__badge small { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #c5d4ea; }
-  .collage__ring { position: absolute; inset: -18px; animation: spin 18s linear infinite; }
-  .collage__ring text { font-size: 10.5px; font-weight: 700; letter-spacing: 3px; fill: var(--navy); }
+  .collage__badge { position: absolute; left: 38%; bottom: 0; z-index: 2; width: 196px; height: 196px; border-radius: 50%; background: #fff; box-shadow: 0 30px 60px -30px rgba(7,28,58,.55); }
+  .collage__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
+  .collage__ring text { font-size: 12px; font-weight: 800; letter-spacing: 2px; fill: var(--navy); }
+  .collage__core { position: absolute; inset: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; text-align: center; }
+  .collage__core b { display: block; font-size: 36px; font-weight: 900; line-height: 1; }
+  .collage__core small { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #c5d4ea; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ---------- stats ---------- */
@@ -384,37 +385,91 @@
   .cta__box .sparkle { position: absolute; width: 10px; height: 10px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 3s ease-in-out infinite; z-index: -1; }
   @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
 
-  /* ---------- contact ---------- */
-  .contact { background: var(--soft); }
-  .contact__grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 70px; align-items: start; }
-  .clist { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 14px; }
-  .clist li { display: flex; gap: 18px; align-items: center; background: #fff; border-radius: 20px; padding: 18px 22px; transition: transform .4s var(--ease), box-shadow .4s; }
-  .clist li:hover { transform: translateX(6px); box-shadow: 0 20px 40px -30px rgba(7,28,58,.5); }
-  .clist i { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--navy); color: #fff; display: grid; place-items: center; transition: background .3s, color .3s; }
-  .clist li:hover i { background: var(--yellow); color: var(--deep); }
-  .clist small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
-  .clist a, .clist span { color: var(--deep); font-weight: 700; text-decoration: none; }
-  .clist a:hover { color: var(--blue); }
-  .form { background: #fff; border-radius: 30px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 40px 80px -60px rgba(7,28,58,.7); }
-  .form h3 { grid-column: 1 / -1; font-size: 26px; color: var(--deep); margin-bottom: 4px; }
-  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; border: 0; padding: 0; }
-  .chips legend { font-size: 13px; font-weight: 700; color: var(--deep); margin-bottom: 10px; padding: 0; }
-  .chip-in { position: relative; }
-  .chip-in input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .chip-in span { display: inline-block; padding: 10px 15px; border-radius: 999px; border: 1.5px solid #d6dfeb; font-size: 13px; font-weight: 600; color: var(--muted); transition: all .25s; }
-  .chip-in input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .chip-in input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .field { position: relative; }
-  .field.full { grid-column: 1 / -1; }
-  .field input, .field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #f6f9fc; border: 1.5px solid #e1e8f0; border-radius: 16px; padding: 26px 16px 10px; transition: border-color .25s, background .25s, box-shadow .25s; }
-  .field textarea { min-height: 130px; resize: vertical; }
-  .field label { position: absolute; left: 17px; top: 18px; color: #7b8697; pointer-events: none; transition: all .22s; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(1,154,234,.12); }
-  .field input:focus + label, .field input:not(:placeholder-shown) + label, .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { top: 8px; font-size: 11px; font-weight: 700; color: var(--blue); }
-  .form__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
-  .form__foot small { color: var(--muted); font-size: 12px; max-width: 320px; }
-  .form__foot small a { color: var(--navy); }
-  .form__msg { grid-column: 1 / -1; margin: 0; font-weight: 700; color: var(--navy); min-height: 1em; }
+  /* ---------- contact: step-by-step request (wizard) ---------- */
+  .contact { background: var(--soft); overflow: hidden; }
+  .contact::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(5,57,126,.08) 1.2px, transparent 1.6px); background-size: 24px 24px; mask-image: linear-gradient(180deg, #000, transparent 70%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); }
+  .ct { position: relative; display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 28px; align-items: stretch; }
+  .sign { position: relative; background: var(--deep); color: #fff; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; }
+  .sign__stripe { height: 10px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--deep) 12px 24px); }
+  .sign__in { padding: clamp(26px, 3vw, 38px); display: flex; flex-direction: column; flex: 1; }
+  .sign h3 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 800; margin-bottom: 22px; }
+  .sign__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .sign__list li { display: flex; gap: 14px; align-items: center; }
+  .sign__ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.08); color: var(--yellow); display: grid; place-items: center; transition: background .3s, color .3s; }
+  .sign__list li:hover .sign__ico { background: var(--yellow); color: var(--deep); }
+  .sign__ico svg { width: 20px; height: 20px; }
+  .sign__list small { display: block; font-size: 12px; font-weight: 700; color: #8ea3c4; }
+  .sign__list a, .sign__list span.v { color: #fff; font-weight: 700; text-decoration: none; }
+  .sign__list a:hover { color: var(--yellow); }
+  .sign__pic { position: relative; flex: 1 1 auto; min-height: 260px; margin: 26px 0 0; border-radius: 22px; overflow: hidden; }
+  .sign__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sign__pic figcaption { position: absolute; left: 14px; bottom: 14px; background: #fff; color: var(--deep); font-size: 13px; font-weight: 700; padding: 9px 13px; border-radius: 12px; }
+
+  .fcard { background: #fff; border-radius: 30px; padding: clamp(24px, 3.4vw, 44px); box-shadow: 0 40px 80px -60px rgba(7,28,58,.7); }
+  .fcard h2 { font-size: clamp(28px, 3.2vw, 40px); margin: 0 0 22px; }
+  .track { position: relative; height: 62px; margin-bottom: 6px; }
+  .rail { position: absolute; left: 0; right: 0; bottom: 10px; height: 8px; border-radius: 4px; background: #e3eaf3; overflow: hidden; }
+  .rail i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(-45deg, var(--blue) 0 10px, var(--navy) 10px 20px); transition: width .8s var(--ease); }
+  .mach { position: absolute; bottom: 14px; left: 0; width: 64px; color: var(--navy); transition: left .8s var(--ease); }
+  .mach svg { width: 64px; height: auto; display: block; overflow: visible; }
+  .mach .mop { transform-origin: 38px 30px; animation: mop 1.6s ease-in-out infinite; }
+  .mach .sud circle { animation: sud 1.6s ease-out infinite; }
+  .mach .sud circle:nth-child(2) { animation-delay: .5s; } .mach .sud circle:nth-child(3) { animation-delay: 1s; }
+  @keyframes mop { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+  @keyframes sud { 0% { transform: translate(0,0) scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-14px,-16px) scale(1); opacity: 0; } }
+  .stepmeta { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+  .stepmeta b { color: var(--navy); }
+  .fs { border: 0; margin: 0; padding: 0; min-width: 0; animation: fin .5s var(--ease); }
+  .fs[hidden] { display: none; }
+  @keyframes fin { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .fq { font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; color: var(--deep); line-height: 1.25; padding: 0; margin-bottom: 4px; outline: none; }
+  .fh { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-rows: 1fr; gap: 12px; }
+  .opt { display: flex; position: relative; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt label { flex: 1 1 auto; display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 18px; cursor: pointer; background: #fff; transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+  .opt label:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .opt input:focus-visible + label { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .opt input:checked + label { border-color: var(--navy); background: #eef6fd; box-shadow: 0 14px 26px -18px rgba(5,57,126,.9); }
+  .opt .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--soft); color: var(--navy); display: grid; place-items: center; transition: background .25s, color .25s; }
+  .opt input:checked + label .ic { background: var(--navy); color: var(--yellow); }
+  .opt .ic svg { width: 24px; height: 24px; }
+  .opt .t { font-weight: 700; font-size: 15px; color: var(--deep); line-height: 1.25; overflow-wrap: break-word; hyphens: manual; }
+  .opt .t small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .opt .ck { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; transform: scale(0); transition: transform .35s var(--ease); }
+  .opt label { position: relative; padding-right: 30px; }
+  .opt .t { flex: 1; }
+  .opt .ck svg { width: 13px; height: 13px; }
+  .opt input:checked + label .ck { transform: scale(1); }
+  .field2 { margin-bottom: 16px; }
+  .field2 label { display: block; font-weight: 700; color: var(--deep); margin-bottom: 7px; font-size: 15px; }
+  .field2 input, .field2 textarea { width: 100%; font: inherit; font-size: 16px; padding: 15px 16px; border: 2px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .field2 input:focus, .field2 textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(1,154,234,.12); }
+  .field2 [aria-invalid="true"] { border-color: #d64545; background: #fdf3f2; }
+  .unit { position: relative; }
+  .unit input { padding-right: 56px; -moz-appearance: textfield; appearance: textfield; }
+  .unit input::-webkit-outer-spin-button, .unit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .unit span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--muted); pointer-events: none; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .consent input { width: 24px; height: 24px; margin-top: 1px; accent-color: var(--navy); flex: none; }
+  .consent a { color: var(--navy); }
+  .hp { position: absolute; left: -9999px; }
+  .ferr { margin: 16px 0 0; padding: 13px 16px; border-radius: 14px; background: #fdf3f2; border: 1px solid #efc9c5; color: #8f2118; font-weight: 600; }
+  .ferr[hidden] { display: none; }
+  .fnav { display: flex; gap: 14px; justify-content: space-between; margin-top: 26px; }
+  .fnav .next { margin-left: auto; min-width: 200px; justify-content: center; }
+  .fnav .back[hidden] { display: none; }
+  .btn--ghost2 { color: var(--navy); box-shadow: inset 0 0 0 2px var(--line); }
+  .btn--ghost2::before { background: var(--soft); }
+  .done { text-align: center; display: grid; gap: 14px; justify-items: center; padding: 30px 0; animation: fin .6s var(--ease); }
+  .done[hidden] { display: none; }
+  .done .tick { width: 84px; height: 84px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+  .done .tick svg { width: 40px; height: 40px; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .7s .3s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .done h3 { font-size: 28px; color: var(--deep); }
+  .done p { color: var(--muted); max-width: 440px; margin: 0; }
+  .fcard.is-done .fbody { display: none; }
 
   /* ---------- footer ---------- */
   footer { background: var(--deep); color: #9fb3d1; overflow: hidden; }
@@ -445,7 +500,8 @@
     .ft__top { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 900px) {
-    .hero .wrap, .about__grid, .proc__grid, .faq__grid, .contact__grid, .head { grid-template-columns: 1fr; }
+    .hero .wrap, .about__grid, .proc__grid, .faq__grid, .ct, .head { grid-template-columns: 1fr; }
+    .sign__pic { min-height: 220px; }
     .head { gap: 20px; margin-bottom: 44px; }
     .hero { padding-top: 120px; }
     .hero__media { max-width: 460px; }
@@ -479,12 +535,14 @@
     .hero h1 { font-size: clamp(38px, 11vw, 52px); }
     .why__grid { grid-template-columns: 1fr; }
     .collage { height: 380px; }
-    .collage__badge { width: 116px; height: 116px; left: 30%; }
-    .collage__badge b { font-size: 30px; }
+    .collage__badge { width: 150px; height: 150px; left: 32%; }
+    .collage__core { inset: 27px; } .collage__core b { font-size: 26px; } .collage__core small { font-size: 8px; }
+    .collage__ring text { font-size: 12.5px; }
     .steps { padding-left: 74px; }
     .step__n { left: -74px; width: 54px; height: 54px; }
     .steps__line { left: 26px; }
-    .form { grid-template-columns: 1fr; padding: 28px 22px; }
+    .opts, .grid2 { grid-template-columns: 1fr; }
+    .fnav .next { min-width: 0; flex: 1; }
     .ft__top { grid-template-columns: 1fr; }
     .stats__grid { gap: 12px; } .stat { padding: 22px 18px 22px; } .stat__ic { width: 44px; height: 44px; margin-bottom: 18px; } .stat__lbl { font-size: 13px; }
     .partners img { height: 36px; }
@@ -598,8 +656,8 @@
       <figure class="c2 rv-wipe d2" data-speed="0.08"><img src="../assets/469479909_122124989606401905_1792001857027702583_n.jpg" alt="Das Team der Pläster Gebäudereinigung" loading="lazy"></figure>
       <figure class="c3 rv-wipe d3" data-speed="0.14"><img src="../assets/469739262_122125029824401905_4926986459299821165_n.jpg" alt="Reinigung eines Sanitärbereichs" loading="lazy"></figure>
       <div class="collage__badge">
-        <svg class="collage__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100 100 m-88 0 a88 88 0 1 1 176 0 a88 88 0 1 1 -176 0"/></defs><text><textPath href="#ring">QUALITÄT SEIT 1982 · PLÄSTER · EMSDETTEN ·</textPath></text></svg>
-        <div><b>1982</b><small>GEGRÜNDET</small></div>
+        <svg class="collage__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100 100 m-81 0 a81 81 0 1 1 162 0 a81 81 0 1 1 -162 0"/></defs><text><textPath href="#ring" textLength="505" lengthAdjust="spacing">QUALITÄT SEIT 1982 • PLÄSTER • EMSDETTEN •</textPath></text></svg>
+        <div class="collage__core"><div><b>1982</b><small>GEGRÜNDET</small></div></div>
       </div>
     </div>
   </div>
@@ -649,13 +707,13 @@
           <h2>Saubere Lösungen für <em>jedes Gebäude.</em></h2>
           <div class="orb__count"><b id="orbCount">01</b><span>/ 07</span></div>
           <div class="orb__swap" id="orbSwap" aria-live="polite">
-            <div class="orb__item on" aria-hidden="false"><h3>Unterhaltsreinigung</h3><p>Regelmäßige oder periodische Gebäudereinigung durch geschultes Personal – für gepflegte Räume und den nachhaltigen Werterhalt Ihrer Immobilie.</p><a href="#kontakt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Glas- &amp; Fassadenreinigung</h3><p>Für den ersten Eindruck gibt es keine zweite Chance: Fenster und Fassaden sind die Visitenkarte Ihres Gebäudes.</p><a href="#kontakt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Reinraum-Reinigung</h3><p>Spezialisierte Reinigung für Pharma, Biotechnologie und Elektronik – mit modernen Techniken für höchste Sauberkeitsstandards.</p><a href="#kontakt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Bauschlussreinigung</h3><p>Nach Neubau, Umbau oder Sanierung – die Grundlage für eine saubere, schlüsselfertige Übergabe.</p><a href="#kontakt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Photovoltaik-Reinigung</h3><p>Mehr Ertrag und eine längere Lebensdauer durch die professionelle Reinigung Ihrer Solaranlage.</p><a href="#kontakt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Tatortreinigung</h3><p>Ein Todesfall ist für Angehörige immer eine besonders emotionale Situation. Wir helfen diskret und einfühlsam.</p><a href="#kontakt">Diskret anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-            <div class="orb__item" aria-hidden="true"><h3>Gerätevermietung</h3><p>Modernste Ausrüstung ohne hohe Anschaffungskosten – für professionelle und private Anwendungen.</p><a href="#kontakt">Geräte anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item on" aria-hidden="false"><h3>Unterhaltsreinigung</h3><p>Regelmäßige oder periodische Gebäudereinigung durch geschultes Personal – für gepflegte Räume und den nachhaltigen Werterhalt Ihrer Immobilie.</p><a href="#kontakt" data-pick="unterhalt">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Glas- &amp; Fassadenreinigung</h3><p>Für den ersten Eindruck gibt es keine zweite Chance: Fenster und Fassaden sind die Visitenkarte Ihres Gebäudes.</p><a href="#kontakt" data-pick="glas">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Reinraum-Reinigung</h3><p>Spezialisierte Reinigung für Pharma, Biotechnologie und Elektronik – mit modernen Techniken für höchste Sauberkeitsstandards.</p><a href="#kontakt" data-pick="reinraum">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Bauschlussreinigung</h3><p>Nach Neubau, Umbau oder Sanierung – die Grundlage für eine saubere, schlüsselfertige Übergabe.</p><a href="#kontakt" data-pick="bauschluss">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Photovoltaik-Reinigung</h3><p>Mehr Ertrag und eine längere Lebensdauer durch die professionelle Reinigung Ihrer Solaranlage.</p><a href="#kontakt" data-pick="pv">Angebot anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Tatortreinigung</h3><p>Ein Todesfall ist für Angehörige immer eine besonders emotionale Situation. Wir helfen diskret und einfühlsam.</p><a href="#kontakt" data-pick="tatort">Diskret anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+            <div class="orb__item" aria-hidden="true"><h3>Gerätevermietung</h3><p>Modernste Ausrüstung ohne hohe Anschaffungskosten – für professionelle und private Anwendungen.</p><a href="#kontakt" data-pick="geraete">Geräte anfragen <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
           </div>
           <div class="orb__dots" id="orbDots"><button type="button" class="on" data-i="0" aria-label="Unterhaltsreinigung"></button><button type="button" class="" data-i="1" aria-label="Glas- & Fassadenreinigung"></button><button type="button" class="" data-i="2" aria-label="Reinraum-Reinigung"></button><button type="button" class="" data-i="3" aria-label="Bauschlussreinigung"></button><button type="button" class="" data-i="4" aria-label="Photovoltaik-Reinigung"></button><button type="button" class="" data-i="5" aria-label="Tatortreinigung"></button><button type="button" class="" data-i="6" aria-label="Gerätevermietung"></button></div>
           <span class="orb__hint"><i></i>Weiter scrollen für die nächste Leistung</span>
@@ -815,39 +873,85 @@
 
 <!-- ================= CONTACT ================= -->
 <section class="sec contact" id="kontakt">
-  <div class="wrap contact__grid">
-    <div>
-      <span class="tag rv">Kontakt</span>
-      <h2 class="rv d1">Fordern Sie Ihr <em>kostenloses Angebot</em> an.</h2>
-      <ul class="clist">
-        <li class="rv"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Telefon</small><a href="tel:+4925729586810">02572 958 6810</a> · <a href="tel:+491758498342">0175 849 8342</a></div></li>
-        <li class="rv d1"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><div><small>E-Mail</small><a href="mailto:info@plaester.de">info@plaester.de</a></div></li>
-        <li class="rv d2"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small>Adresse</small><span>Wilmersstraße 16, 48282 Emsdetten</span></div></li>
-        <li class="rv d3"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><div><small>Öffnungszeiten</small><span>Mo–Fr, 10:00–17:00 Uhr</span></div></li>
-      </ul>
-    </div>
-    <form class="form rv d1" id="form" novalidate>
-      <h3>Ihre Anfrage</h3>
-      <fieldset class="chips"><legend>Welche Leistung interessiert Sie?</legend>
-        <label class="chip-in"><input type="checkbox" checked><span>Unterhaltsreinigung</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Glas &amp; Fassade</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Reinraum</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Bauschluss</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Photovoltaik</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Tatortreinigung</span></label>
-        <label class="chip-in"><input type="checkbox"><span>Gerätevermietung</span></label>
-      </fieldset>
-      <div class="field"><input id="fn" type="text" autocomplete="name" placeholder=" " required><label for="fn">Name *</label></div>
-      <div class="field"><input id="ff" type="text" autocomplete="organization" placeholder=" "><label for="ff">Firma</label></div>
-      <div class="field"><input id="fe" type="email" autocomplete="email" placeholder=" " required><label for="fe">E-Mail *</label></div>
-      <div class="field"><input id="ft" type="tel" autocomplete="tel" placeholder=" "><label for="ft">Telefon</label></div>
-      <div class="field full"><textarea id="fm" placeholder=" "></textarea><label for="fm">Ihre Nachricht (Objektart, Fläche, Intervalle …)</label></div>
-      <p class="form__msg" id="formMsg" role="status"></p>
-      <div class="form__foot">
-        <small>Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer <a href="https://www.plaester.de/terms">Datenschutzerklärung</a> zu.</small>
-        <button class="btn btn--b" type="submit">Anfrage senden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="wrap ct">
+    <aside class="sign rv" aria-label="Kontakt und Team">
+      <div class="sign__stripe" aria-hidden="true"></div>
+      <div class="sign__in">
+        <h3>Lieber direkt sprechen?</h3>
+        <ul class="sign__list">
+          <li><span class="sign__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Telefon</small><a href="tel:+4925729586810">02572 958 6810</a></span></li>
+          <li><span class="sign__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span><span><small>Mobil</small><a href="tel:+491758498342">0175 849 8342</a></span></li>
+          <li><span class="sign__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>E-Mail</small><a href="mailto:info@plaester.de">info@plaester.de</a></span></li>
+          <li><span class="sign__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Adresse</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Wilmersstra%C3%9Fe+16,+48282+Emsdetten" target="_blank" rel="noopener">Wilmersstraße 16, 48282 Emsdetten</a></span></li>
+          <li><span class="sign__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><small>Erreichbar</small><span class="v">Mo–Fr, 10:00–17:00 Uhr</span></span></li>
+        </ul>
+        <figure class="sign__pic"><img loading="lazy" src="../assets/469479909_122124989606401905_1792001857027702583_n.jpg" alt="Das Team der Pläster Gebäudereinigung"><figcaption>Ihr Pläster-Team aus Emsdetten</figcaption></figure>
       </div>
-    </form>
+    </aside>
+
+    <div class="fcard rv d1" id="fcard">
+      <span class="tag">Angebot anfragen</span>
+      <h2>In sechs kurzen Schritten zu <em>Ihrem Angebot.</em></h2>
+      <form id="funnel" novalidate>
+        <div class="fbody">
+          <div class="track" aria-hidden="true">
+            <div class="mach" id="mach"><svg viewBox="0 0 90 60" fill="currentColor" aria-hidden="true"><g class="sud" fill="#019AEA"><circle cx="70" cy="18" r="4"/><circle cx="76" cy="12" r="3"/><circle cx="66" cy="10" r="2.5"/></g><rect x="6" y="28" width="46" height="20" rx="6"/><rect x="12" y="20" width="22" height="10" rx="3" fill="#FFC400"/><circle cx="16" cy="51" r="6"/><circle cx="16" cy="51" r="2.2" fill="#FFC400"/><circle cx="44" cy="51" r="6"/><circle cx="44" cy="51" r="2.2" fill="#FFC400"/><g class="mop"><path d="M38 30 56 8l5 4-17 21z"/><rect x="58" y="4" width="22" height="7" rx="3.5" transform="rotate(38 69 7.5)" fill="#FFC400"/></g></svg></div>
+            <div class="rail"><i id="rail"></i></div>
+          </div>
+          <div class="stepmeta"><span id="slabel" aria-live="polite">Schritt 1 von 6</span><b id="spct">0 %</b></div>
+
+          <fieldset class="fs" data-key="leistung">
+            <legend class="fq" tabindex="-1">Welche Leistung benötigen Sie?</legend>
+            <p class="fh">Bitte wählen Sie eine Leistung aus.</p>
+            <div class="opts" id="o-leistung"></div>
+          </fieldset>
+          <fieldset class="fs" data-key="objekt" hidden>
+            <legend class="fq" tabindex="-1">Um welches Objekt handelt es sich?</legend>
+            <p class="fh">Eine grobe Einordnung genügt.</p>
+            <div class="opts" id="o-objekt"></div>
+          </fieldset>
+          <fieldset class="fs" data-key="intervall" hidden>
+            <legend class="fq" tabindex="-1">Wie oft soll gereinigt werden?</legend>
+            <p class="fh">Ein ungefährer Richtwert reicht.</p>
+            <div class="opts" id="o-intervall"></div>
+          </fieldset>
+          <fieldset class="fs" data-key="flaeche" hidden>
+            <legend class="fq" tabindex="-1">Wie groß ist die Fläche?</legend>
+            <p class="fh">Geben Sie die ungefähre Fläche in Quadratmetern an – ein Schätzwert genügt.</p>
+            <div class="field2"><label for="f-flaeche">Fläche in m² *</label><div class="unit"><input id="f-flaeche" name="flaeche" type="number" inputmode="numeric" min="1" max="1000000" step="1" placeholder="z. B. 250" required><span aria-hidden="true">m²</span></div></div>
+          </fieldset>
+          <fieldset class="fs" data-key="ort" hidden>
+            <legend class="fq" tabindex="-1">Wo befindet sich das Objekt?</legend>
+            <p class="fh">So können wir Ihre Anfrage direkt dem richtigen Team zuordnen.</p>
+            <div class="field2"><label for="f-ort">PLZ und Ort *</label><input id="f-ort" name="ort" type="text" autocomplete="postal-code" placeholder="z. B. 48282 Emsdetten" required></div>
+          </fieldset>
+          <fieldset class="fs" data-key="kontakt" hidden>
+            <legend class="fq" tabindex="-1">Fast geschafft – wie erreichen wir Sie?</legend>
+            <p class="fh">Wir melden uns persönlich bei Ihnen und erstellen Ihr individuelles Angebot.</p>
+            <div class="field2"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="grid2">
+              <div class="field2"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+              <div class="field2"><label for="f-tel">Telefonnummer</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="field2"><label for="f-msg">Nachricht *</label><textarea id="f-msg" name="nachricht" rows="4" required placeholder="Beschreiben Sie kurz Ihr Objekt und Ihre Wünsche …"></textarea></div>
+            <label class="consent"><input type="checkbox" name="einwilligung" id="f-ok" required><span>Ich willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden (<a href="https://www.plaester.de/terms">Datenschutzerklärung</a>). *</span></label>
+            <div class="hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+
+          <p class="ferr" id="ferr" role="alert" hidden></p>
+          <div class="fnav">
+            <button type="button" class="btn btn--ghost2 back" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zurück</button>
+            <button type="submit" class="btn btn--b next" id="next"><span>Weiter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="done" id="done" tabindex="-1" hidden>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#071c3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+          <h3 id="done-t">Vielen Dank für Ihre Anfrage!</h3>
+          <p>Ihr E-Mail-Programm öffnet sich mit Ihrer vorbereiteten Anfrage. Bitte senden Sie diese dort ab. Falls sich nichts öffnet, rufen Sie uns an: <a href="tel:+4925729586810"><strong>02572 958 6810</strong></a>.</p>
+        </div>
+        <noscript><p class="ferr">Bitte aktivieren Sie JavaScript oder rufen Sie uns an: 02572 958 6810.</p></noscript>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -1043,12 +1147,82 @@
   /* faq: one open at a time */
   $$('#faqList details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('#faqList details').forEach(o => { if (o !== d) o.open = false; }); }));
 
-  /* form (demo only) */
-  $('#form').addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = $('#fn').value.trim() && /.+@.+\..+/.test($('#fe').value);
-    $('#formMsg').textContent = ok ? 'Vielen Dank! Ihre Anfrage wurde vorbereitet – wir melden uns persönlich bei Ihnen.' : 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.';
-  });
+  /* step-by-step request form */
+  const IC = {
+    unterhalt: '<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+    glas: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>',
+    reinraum: '<path d="M9 3h6v4l4 7v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5l4-7z"/><path d="M5 14h14"/>',
+    bauschluss: '<path d="M2 21h20"/><path d="M4 21V10h6v11M14 21V4h6v17"/>',
+    pv: '<path d="M5 4h14l2 10H3z"/><path d="M4 9h16M9.5 4 9 14M14.5 4l.5 10"/><path d="M12 14v4M8 21h8"/>',
+    tatort: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    geraete: '<rect x="3" y="11" width="18" height="7" rx="2"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    buero: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+    wohnen: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    gewerbe: '<path d="M2 20h20"/><path d="M4 20V9l5 3V9l5 3V9l6 3v8"/>',
+    oeffentlich: '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/>',
+    sonstiges: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5"/><path d="M12 17v.01"/>',
+    einmalig: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+    woechentlich: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    mehrmals: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    monatlich: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
+    offen: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  };
+  const DATA = {
+    leistung: [['unterhalt', 'Unterhaltsreinigung', 'Büros, Praxen, Verwaltung'], ['glas', 'Glas- & Fassadenreinigung', 'Fenster, Glasfronten, Fassaden'], ['reinraum', 'Reinraum-Reinigung', 'Pharma, Biotech, Elektronik'], ['bauschluss', 'Bauschlussreinigung', 'Nach Neubau oder Sanierung'], ['pv', 'Photovoltaik-Reinigung', 'Solaranlagen'], ['tatort', 'Tatortreinigung', 'Diskret und einfühlsam'], ['geraete', 'Gerätevermietung', 'Profi-Ausrüstung mieten'], ['sonstiges', 'Sonstiges', 'Wir finden eine Lösung']],
+    objekt: [['buero', 'Büro / Praxis'], ['wohnen', 'Wohnhaus / Wohnung'], ['gewerbe', 'Gewerbe / Industrie'], ['oeffentlich', 'Öffentliches Gebäude'], ['sonstiges', 'Sonstiges / weiß ich nicht']],
+    intervall: [['einmalig', 'Einmalig'], ['woechentlich', 'Wöchentlich'], ['mehrmals', 'Mehrmals pro Woche'], ['monatlich', 'Monatlich'], ['offen', 'Weiß ich noch nicht']]
+  };
+  const esc2 = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const CK = '<svg viewBox="0 0 24 24" fill="none" stroke="#071c3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>';
+  Object.keys(DATA).forEach(k => { const box = $('#o-' + k); DATA[k].forEach((o, i) => {
+    const d = document.createElement('div'); d.className = 'opt'; const id = 'f-' + k + '-' + i;
+    d.innerHTML = '<input type="radio" name="' + k + '" id="' + id + '" value="' + o[0] + '" data-text="' + esc2(o[1]) + '"><label for="' + id + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[o[0]] + '</svg></span><span class="t">' + esc2(o[1]) + (o[2] ? '<small>' + esc2(o[2]) + '</small>' : '') + '</span><span class="ck">' + CK + '</span></label>';
+    box.appendChild(d); }); });
+
+  const fm = $('#funnel'), fss = [...fm.querySelectorAll('.fs')], NS = fss.length, ferr = $('#ferr'), fback = $('#back'), fnext = $('#next');
+  let cs = 0;
+  const checked = st => st.querySelector('input[type=radio]:checked');
+  const showStep = focus => {
+    fss.forEach((x, i) => x.hidden = i !== cs);
+    const pr = cs / NS;
+    $('#rail').style.width = (pr * 100) + '%'; $('#spct').innerHTML = Math.round(pr * 100) + '&nbsp;%';
+    $('#mach').style.left = Math.max(0, pr * ($('.track').clientWidth - 64)) + 'px';
+    $('#slabel').textContent = 'Schritt ' + (cs + 1) + ' von ' + NS; fback.hidden = cs === 0;
+    fnext.querySelector('span').textContent = cs === NS - 1 ? 'Anfrage senden' : 'Weiter';
+    ferr.hidden = true;
+    if (focus) { const q = fss[cs].querySelector('.fq'); if (q) q.focus({ preventScroll: true }); const c = $('#fcard'), t = c.getBoundingClientRect().top; if (t < 0 || t > innerHeight * .5) c.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
+  };
+  const fail = (msg, el) => { ferr.textContent = msg; ferr.hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+  const valid = () => {
+    const st = fss[cs], key = st.dataset.key;
+    if (['leistung', 'objekt', 'intervall'].includes(key) && !checked(st)) { fail('Bitte wählen Sie eine Antwort aus.'); return false; }
+    if (key === 'flaeche') { const fl = $('#f-flaeche'); if (!(parseFloat(String(fl.value).replace(',', '.')) > 0)) { fail('Bitte geben Sie die ungefähre Fläche in m² an.', fl); return false; } }
+    if (key === 'ort') { const o = $('#f-ort'); if (o.value.trim().length < 3) { fail('Bitte geben Sie PLZ und Ort an.', o); return false; } }
+    if (key === 'kontakt') {
+      const n = $('#f-name'), m = $('#f-mail'), t = $('#f-msg'), ok = $('#f-ok');
+      if (n.value.trim().length < 2) { fail('Bitte geben Sie Ihren Namen an.', n); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())) { fail('Bitte geben Sie eine gültige E-Mail-Adresse an.', m); return false; }
+      if (t.value.trim().length < 5) { fail('Bitte beschreiben Sie kurz Ihr Anliegen.', t); return false; }
+      if (!ok.checked) { fail('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', ok); return false; }
+    }
+    return true;
+  };
+  fm.addEventListener('change', e => { const t = e.target; if (t.type === 'radio') { ferr.hidden = true; const st = fss[cs]; if (st.contains(t) && cs < NS - 1) setTimeout(() => { if (fss[cs] === st && checked(st)) { cs++; showStep(true); } }, 350); } });
+  fm.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+  fback.addEventListener('click', () => { if (cs > 0) { cs--; showStep(true); } });
+  fm.addEventListener('submit', e => { e.preventDefault(); if (!valid()) return; if (cs < NS - 1) { cs++; showStep(true); } else send(); });
+  // pre-select a service from the services section
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { const r = fm.querySelector('input[name=leistung][value="' + a.dataset.pick + '"]'); if (r) { r.checked = true; cs = 1; showStep(false); } }));
+  const send = () => {
+    const v = fm.elements; if (v.website.value.trim()) return;
+    const d = {}; fss.forEach(x => { const r = checked(x); if (r) d[x.dataset.key] = r.dataset.text; });
+    const body = ['Name: ' + v.name.value.trim(), 'E-Mail: ' + v.email.value.trim(), 'Telefon: ' + (v.telefon.value.trim() || 'Nicht angegeben'), 'Leistung: ' + (d.leistung || '-'), 'Objekt: ' + (d.objekt || '-'), 'Intervall: ' + (d.intervall || '-'), 'Fläche: ' + (v.flaeche.value.trim() ? v.flaeche.value.trim() + ' m²' : '-'), 'Ort: ' + v.ort.value.trim(), '', 'Nachricht:', v.nachricht.value.trim()].join('\n');
+    const first = v.name.value.trim().split(' ')[0]; if (first) $('#done-t').textContent = 'Vielen Dank, ' + first + '!';
+    $('#fcard').classList.add('is-done'); const dn = $('#done'); dn.hidden = false; dn.focus({ preventScroll: true });
+    location.href = 'mailto:info@plaester.de?subject=' + encodeURIComponent('Anfrage über die Website – ' + (d.leistung || 'Pläster Gebäudereinigung')) + '&body=' + encodeURIComponent(body);
+  };
+  showStep(false);
+  addEventListener('resize', () => showStep(false));
 }
 </script>
 </body>
