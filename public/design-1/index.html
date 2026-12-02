@@ -346,7 +346,7 @@
   .voices h2 { color: #fff; }
   .voices .lead { color: #9fb3d1; }
   .voices .eyebrow { color: var(--yellow); }
-  .voices__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .voices__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
   .voice { margin: 0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 22px; transition: background .3s, transform .3s; }
   .voice:hover { background: rgba(255,255,255,.08); transform: translateY(-4px); }
   .voice__stars { color: var(--yellow); letter-spacing: 3px; font-size: 16px; }
@@ -382,7 +382,7 @@
 
   @media (max-width: 1080px) {
     .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .voices__grid { grid-template-columns: 1fr; }
+    .voices__grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 900px) {
     .why__grid, .faq__grid { grid-template-columns: 1fr; gap: 50px; }
@@ -395,6 +395,7 @@
     .shot--wide { grid-column: span 2; }
     .shot figcaption { left: 8px; right: 8px; bottom: 8px; padding: 9px 11px; }
     .shot figcaption b { font-size: 13px; }
+    .voices__grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .why__img img, .shot img, .reason, .voice, .qa summary i { transition: none; }
@@ -602,14 +603,15 @@
   <div class="wrap">
     <div class="sec__head">
       <div class="reveal"><span class="eyebrow">Kundenstimmen</span><h2>Das sagen unsere Kunden.</h2></div>
-      <p class="lead reveal d1">Vertrauen, das über Jahre gewachsen ist.</p>
+      <p class="lead reveal d1"><strong style="color:#fff;font-size:28px">5,0</strong> <span style="color:var(--yellow);letter-spacing:3px">★★★★★</span><br>16 Bewertungen auf Google</p>
     </div>
     <div class="voices__grid">
-      <figure class="voice reveal"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>A</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
-      <figure class="voice reveal d1"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>B</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
-      <figure class="voice reveal d2"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>C</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
+      <figure class="voice reveal"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Tolle und höfliche Mitarbeiter, zuverlässig und ordentlich. Ist weiterzuempfehlen.“</blockquote><div class="voice__by"><i>C</i><div>Carsten Schmidt<small>Google-Bewertung · vor 2 Jahren</small></div></div></figure>
+      <figure class="voice reveal d1"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Wir sind seit Jahren zufriedene Kunden der Firma Pläster. Sehr freundlicher Umgang.“</blockquote><div class="voice__by"><i>E</i><div>Edda<small>Google-Bewertung · vor 2 Jahren</small></div></div></figure>
+      <figure class="voice reveal d2"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Wir bedanken uns für die super schnelle Bedienung und der sauberen Arbeit. Ich kann die Firma Pläster nur empfehlen.“</blockquote><div class="voice__by"><i>D</i><div>Dr Phone<small>Google-Bewertung · vor 3 Jahren</small></div></div></figure>
+      <figure class="voice reveal d3"><div class="voice__stars" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„Sehr gute und saubere Arbeit!“</blockquote><div class="voice__by"><i>P</i><div>Philipp Wimber<small>Google-Bewertung · vor 7 Jahren</small></div></div></figure>
     </div>
-    <p class="voices__note">Platzhalter: Bitte vor dem Livegang durch echte Kundenstimmen ersetzen.</p>
+    <p class="voices__note">Echte Bewertungen von Google, wie sie auf plaester.de angezeigt werden.</p>
   </div>
 </section>
 

@@ -309,13 +309,20 @@
 
   /* ---------- testimonials ---------- */
   .voices { background: var(--soft); }
-  .voices__grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
-  .voice { margin: 0; background: #fff; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 30px 60px -50px rgba(7,28,58,.6); transition: transform .5s var(--ease); }
+  .gscore { display: inline-flex; align-items: center; gap: 16px; background: #fff; border-radius: 20px; padding: 16px 22px; box-shadow: 0 20px 40px -32px rgba(7,28,58,.6); }
+  .gscore > svg { width: 34px; height: 34px; flex: none; }
+  .gscore b { font-size: 34px; font-weight: 900; color: var(--deep); line-height: 1; }
+  .gscore small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+  .stars { display: inline-flex; gap: 2px; color: var(--yellow); }
+  .stars svg { width: 18px; height: 18px; }
+  .voices__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+  .voice { margin: 0; background: #fff; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 60px -50px rgba(7,28,58,.6); transition: transform .5s var(--ease); }
   .voice:hover { transform: translateY(-6px) rotate(-.4deg); }
-  .voice__q { width: 46px; height: 46px; border-radius: 14px; background: var(--yellow); display: grid; place-items: center; color: var(--deep); font-size: 34px; font-weight: 900; line-height: 1; padding-top: 12px; }
-  .voice blockquote { margin: 0; font-size: 16px; line-height: 1.7; color: #3a4556; flex: 1; }
+  .voice__top { display: flex; justify-content: space-between; align-items: center; }
+  .voice__top > svg { width: 22px; height: 22px; }
+  .voice blockquote { margin: 0; font-size: 16px; line-height: 1.65; color: #2f3a4b; flex: 1; }
   .voice__by { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--deep); }
-  .voice__by i { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-style: normal; }
+  .voice__by i { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-style: normal; flex: none; }
   .voice__by small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
   .note { margin: 24px 0 0; font-size: 13px; color: var(--muted); }
 
@@ -525,7 +532,7 @@
     .gal__grid .shot { grid-column: span 1; grid-row: span 1; }
     .gal__grid .g1, .gal__grid .g2 { grid-column: span 2; }
     .gal__grid .g1 { grid-row: span 2; }
-    .voices__grid { grid-template-columns: 1fr; }
+    .voices__grid { grid-template-columns: 1fr 1fr; }
     .film__grid { grid-template-columns: 1fr; gap: 50px; }
     .film__stage { max-width: 520px; }
     .tool--hide-m { display: none; }
@@ -546,6 +553,7 @@
     .ft__top { grid-template-columns: 1fr; }
     .stats__grid { gap: 12px; } .stat { padding: 22px 18px 22px; } .stat__ic { width: 44px; height: 44px; margin-bottom: 18px; } .stat__lbl { font-size: 13px; }
     .partners img { height: 36px; }
+    .voices__grid { grid-template-columns: 1fr; }
     .reel--b { margin-top: 50px; }
     .reel__cap b { font-size: 12px; }
     .tool { width: 50px !important; height: 50px !important; }
@@ -813,14 +821,15 @@
   <div class="wrap">
     <div class="head">
       <div><span class="tag rv">Kundenstimmen</span><h2 class="rv d1">Das sagen unsere <em>Kunden.</em></h2></div>
-      <p class="lead rv d2">Vertrauen, das über Jahre gewachsen ist.</p>
+      <div class="rv d2"><div class="gscore"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><div><b>5,0</b></div><div><span class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><small>16 Bewertungen auf Google</small></div></div></div>
     </div>
     <div class="voices__grid">
-      <figure class="voice rv"><span class="voice__q" aria-hidden="true">“</span><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>A</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
-      <figure class="voice rv d1"><span class="voice__q" aria-hidden="true">“</span><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>B</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
-      <figure class="voice rv d2"><span class="voice__q" aria-hidden="true">“</span><blockquote>Hier steht später eine echte Bewertung eines Kunden – zum Beispiel aus den Google-Bewertungen übernommen.</blockquote><div class="voice__by"><i>C</i><div>Name des Kunden<small>Unternehmen · Branche</small></div></div></figure>
+      <figure class="voice rv"><div class="voice__top"><span class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote>„Tolle und höfliche Mitarbeiter, zuverlässig und ordentlich. Ist weiterzuempfehlen.“</blockquote><figcaption class="voice__by"><i>C</i><div>Carsten Schmidt<small>Google-Bewertung · vor 2 Jahren</small></div></figcaption></figure>
+      <figure class="voice rv d1"><div class="voice__top"><span class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote>„Wir sind seit Jahren zufriedene Kunden der Firma Pläster. Sehr freundlicher Umgang.“</blockquote><figcaption class="voice__by"><i>E</i><div>Edda<small>Google-Bewertung · vor 2 Jahren</small></div></figcaption></figure>
+      <figure class="voice rv d2"><div class="voice__top"><span class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote>„Wir bedanken uns für die super schnelle Bedienung und der sauberen Arbeit. Ich kann die Firma Pläster nur empfehlen.“</blockquote><figcaption class="voice__by"><i>D</i><div>Dr Phone<small>Google-Bewertung · vor 3 Jahren</small></div></figcaption></figure>
+      <figure class="voice rv d3"><div class="voice__top"><span class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></div><blockquote>„Sehr gute und saubere Arbeit!“</blockquote><figcaption class="voice__by"><i>P</i><div>Philipp Wimber<small>Google-Bewertung · vor 7 Jahren</small></div></figcaption></figure>
     </div>
-    <p class="note">Platzhalter: Bitte vor dem Livegang durch echte Kundenstimmen ersetzen.</p>
+    <p class="note">Echte Bewertungen von Google, wie sie auf plaester.de angezeigt werden.</p>
   </div>
 </section>
 
@@ -1182,12 +1191,18 @@
   const fm = $('#funnel'), fss = [...fm.querySelectorAll('.fs')], NS = fss.length, ferr = $('#ferr'), fback = $('#back'), fnext = $('#next');
   let cs = 0;
   const checked = st => st.querySelector('input[type=radio]:checked');
+  // steps that make no sense for some services are skipped
+  const SKIP = { geraete: ['objekt', 'intervall', 'flaeche'], tatort: ['intervall'], bauschluss: ['intervall'] };
+  const skipped = () => { const r = fm.querySelector('input[name=leistung]:checked'); return r ? (SKIP[r.value] || []) : []; };
+  const active = () => fss.map((x, i) => i).filter(i => !skipped().includes(fss[i].dataset.key));
+  const nextIdx = () => { const a = active(); return a.find(i => i > cs); };
+  const prevIdx = () => { const a = active(); return [...a].reverse().find(i => i < cs); };
   const showStep = focus => {
     fss.forEach((x, i) => x.hidden = i !== cs);
-    const pr = cs / NS;
+    const act = active(), pos = Math.max(0, act.indexOf(cs)), pr = pos / act.length;
     $('#rail').style.width = (pr * 100) + '%'; $('#spct').innerHTML = Math.round(pr * 100) + '&nbsp;%';
     $('#mach').style.left = Math.max(0, pr * ($('.track').clientWidth - 64)) + 'px';
-    $('#slabel').textContent = 'Schritt ' + (cs + 1) + ' von ' + NS; fback.hidden = cs === 0;
+    $('#slabel').textContent = 'Schritt ' + (pos + 1) + ' von ' + act.length; fback.hidden = cs === 0;
     fnext.querySelector('span').textContent = cs === NS - 1 ? 'Anfrage senden' : 'Weiter';
     ferr.hidden = true;
     if (focus) { const q = fss[cs].querySelector('.fq'); if (q) q.focus({ preventScroll: true }); const c = $('#fcard'), t = c.getBoundingClientRect().top; if (t < 0 || t > innerHeight * .5) c.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
@@ -1207,16 +1222,16 @@
     }
     return true;
   };
-  fm.addEventListener('change', e => { const t = e.target; if (t.type === 'radio') { ferr.hidden = true; const st = fss[cs]; if (st.contains(t) && cs < NS - 1) setTimeout(() => { if (fss[cs] === st && checked(st)) { cs++; showStep(true); } }, 350); } });
+  fm.addEventListener('change', e => { const t = e.target; if (t.type === 'radio') { ferr.hidden = true; const st = fss[cs]; if (st.contains(t) && cs < NS - 1) setTimeout(() => { if (fss[cs] === st && checked(st)) { cs = nextIdx(); showStep(true); } }, 350); } });
   fm.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
-  fback.addEventListener('click', () => { if (cs > 0) { cs--; showStep(true); } });
-  fm.addEventListener('submit', e => { e.preventDefault(); if (!valid()) return; if (cs < NS - 1) { cs++; showStep(true); } else send(); });
+  fback.addEventListener('click', () => { const pv = prevIdx(); if (pv !== undefined) { cs = pv; showStep(true); } });
+  fm.addEventListener('submit', e => { e.preventDefault(); if (!valid()) return; if (cs < NS - 1) { cs = nextIdx(); showStep(true); } else send(); });
   // pre-select a service from the services section
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { const r = fm.querySelector('input[name=leistung][value="' + a.dataset.pick + '"]'); if (r) { r.checked = true; cs = 1; showStep(false); } }));
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { const r = fm.querySelector('input[name=leistung][value="' + a.dataset.pick + '"]'); if (r) { r.checked = true; cs = nextIdx(); showStep(false); } }));
   const send = () => {
     const v = fm.elements; if (v.website.value.trim()) return;
     const d = {}; fss.forEach(x => { const r = checked(x); if (r) d[x.dataset.key] = r.dataset.text; });
-    const body = ['Name: ' + v.name.value.trim(), 'E-Mail: ' + v.email.value.trim(), 'Telefon: ' + (v.telefon.value.trim() || 'Nicht angegeben'), 'Leistung: ' + (d.leistung || '-'), 'Objekt: ' + (d.objekt || '-'), 'Intervall: ' + (d.intervall || '-'), 'Fläche: ' + (v.flaeche.value.trim() ? v.flaeche.value.trim() + ' m²' : '-'), 'Ort: ' + v.ort.value.trim(), '', 'Nachricht:', v.nachricht.value.trim()].join('\n');
+    const sk = skipped(); const body = ['Name: ' + v.name.value.trim(), 'E-Mail: ' + v.email.value.trim(), 'Telefon: ' + (v.telefon.value.trim() || 'Nicht angegeben'), 'Leistung: ' + (d.leistung || '-'), 'Objekt: ' + (sk.includes('objekt') ? 'entfällt' : d.objekt || '-'), 'Intervall: ' + (sk.includes('intervall') ? 'entfällt' : d.intervall || '-'), 'Fläche: ' + (!sk.includes('flaeche') && v.flaeche.value.trim() ? v.flaeche.value.trim() + ' m²' : '-'), 'Ort: ' + v.ort.value.trim(), '', 'Nachricht:', v.nachricht.value.trim()].join('\n');
     const first = v.name.value.trim().split(' ')[0]; if (first) $('#done-t').textContent = 'Vielen Dank, ' + first + '!';
     $('#fcard').classList.add('is-done'); const dn = $('#done'); dn.hidden = false; dn.focus({ preventScroll: true });
     location.href = 'mailto:info@plaester.de?subject=' + encodeURIComponent('Anfrage über die Website – ' + (d.leistung || 'Pläster Gebäudereinigung')) + '&body=' + encodeURIComponent(body);
