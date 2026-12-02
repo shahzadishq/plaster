@@ -113,6 +113,7 @@
   .svc__panel p { margin: 0 0 14px 62px; color: var(--muted); font-size: 15px; max-width: 460px; }
   .svc__panel a { margin: 0 0 26px 62px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
   .svc__panel a:hover { color: var(--blue); }
+  .svc__panel a svg { width: 16px; height: 16px; flex: none; }
   .svc__mimg { display: none; }
   .svc__item.is-active .svc__num { color: var(--blue); }
   .svc__item.is-active .svc__title { color: var(--blue); }
@@ -176,7 +177,7 @@
 
   /* ---------- process timeline ---------- */
   .timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 30px; }
-  .timeline__line { position: absolute; left: 28px; right: 28px; top: 28px; height: 2px; background: var(--line); }
+  .timeline__line { position: absolute; left: 28px; right: calc((100% - 90px) / 4 - 28px); top: 28px; height: 2px; background: var(--line); }
   .timeline__fill { position: absolute; inset: 0; background: var(--blue); transform-origin: left; transform: scaleX(0); }
   .tstep { position: relative; }
   .tstep__n { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; color: #9aa6b6; transition: background .4s, border-color .4s, color .4s; }
@@ -355,16 +356,16 @@
 
 <div class="partners"><div class="wrap">
   <p>Unsere Partner</p>
-  <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_6692f6cc59dba.png" alt="Partner-Logo" loading="lazy"></div>
+  <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_6692f6cc59dba.png" alt="buzil" loading="lazy"></div>
   <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_668d3f694db6f.png" alt="Handyklinik Greven &amp; Münster" loading="lazy"></div>
   <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_668d39c8749fd.png" alt="WIEDERNEU GmbH" loading="lazy"></div>
-  <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_668d3aad7dfbb_filter_668d3ac1592a3.png" alt="Partner-Logo" loading="lazy"></div>
+  <div class="partners__logo"><img src="https://files.cdn-files-a.com/uploads/9436126/400_668d3aad7dfbb_filter_668d3ac1592a3.png" alt="SK Bedachung" loading="lazy"></div>
 </div></div>
 
 <section class="sec" id="leistungen">
   <div class="wrap">
     <div class="sec__head">
-      <div class="reveal"><span class="eyebrow">Unsere Leistungen</span><h2>Sieben Leistungen. <em>Ein Anspruch.</em></h2></div>
+      <div class="reveal"><span class="eyebrow">Unsere Leistungen</span><h2>Sieben Leistungen. <em>Ein&nbsp;Anspruch.</em></h2></div>
       <p class="lead reveal d1">Jedes Gebäude ist anders. Deshalb stimmen wir Intervalle, Personal und Verfahren genau auf Ihr Objekt ab – vom Büro bis zum Reinraum.</p>
     </div>
     <div class="explorer">
