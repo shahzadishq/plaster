@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pläster Gebäudereinigung – Reinigung mit Verantwortung seit 1982</title>
+<meta name="description" content="Pläster Gebäudereinigung aus Emsdetten: Ihr Familienunternehmen für Unterhaltsreinigung, Glas- und Fassadenreinigung, Reinraum, Bauschluss, Photovoltaik und mehr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #019AEA;
+    --navy: #05397E;
+    --deep: #071c3a;
+    --yellow: #FFC400;
+    --ink: #101a2b;
+    --muted: #5d6879;
+    --line: #e2e7ee;
+    --max: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Montserrat", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.025em; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
+  .h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 800; margin-top: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none; transition: background .25s, color .25s, transform .25s; }
+  .btn svg { width: 18px; height: 18px; transition: transform .25s; }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn--yellow { background: var(--yellow); color: var(--deep); }
+  .btn--yellow:hover { background: #fff; }
+  .btn--line { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+  .btn--line:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+  .btn--navy { background: var(--navy); color: #fff; }
+  .btn--navy:hover { background: var(--blue); }
+  .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  /* ---------- header ---------- */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .35s, box-shadow .35s; }
+  header .wrap { display: flex; align-items: center; height: 92px; gap: 30px; transition: height .35s; }
+  header.is-solid { background: #fff; box-shadow: 0 10px 30px -22px rgba(7,28,58,.5); }
+  header.is-solid .wrap { height: 76px; }
+  .logo { background: #fff; padding: 8px 14px; border-radius: 10px; line-height: 0; }
+  .logo img { height: 44px; width: auto; }
+  header nav { margin-left: auto; display: flex; gap: 30px; }
+  header nav a { text-decoration: none; color: #fff; font-weight: 600; font-size: 14px; opacity: .9; transition: opacity .2s, color .2s; }
+  header nav a:hover { opacity: 1; color: var(--yellow); }
+  header.is-solid nav a { color: var(--ink); }
+  header.is-solid nav a:hover { color: var(--blue); }
+  .head-phone { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 700; font-size: 15px; }
+  .head-phone i { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--deep); display: grid; place-items: center; }
+  .head-phone i svg { width: 17px; height: 17px; }
+  header.is-solid .head-phone { color: var(--ink); }
+  .burger { display: none; margin-left: auto; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .burger span { display: block; width: 26px; height: 2px; background: #fff; margin: 6px 0; }
+  header.is-solid .burger span { background: var(--navy); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--deep); }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: rgba(7,28,58,.72); }
+  .hero::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--yellow); }
+  .hero .wrap { position: relative; width: 100%; padding-top: 150px; padding-bottom: 70px; }
+  .hero__kicker { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+  .hero__kicker::before { content: ""; width: 34px; height: 2px; background: var(--yellow); }
+  .hero h1 { font-size: clamp(44px, 7.2vw, 96px); font-weight: 900; margin: 20px 0 26px; max-width: 980px; }
+  .hero h1 span { color: var(--blue); }
+  .hero p { font-size: 18px; max-width: 600px; color: #d3dcea; margin: 0 0 36px; }
+  .hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero__facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 70px; border-top: 1px solid rgba(255,255,255,.18); }
+  .hero__facts div { padding: 24px 24px 0 0; }
+  .hero__facts div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.18); }
+  .hero__facts strong { display: block; font-size: 30px; font-weight: 800; }
+  .hero__facts span { font-size: 13px; color: #aebcd2; }
+
+  /* ---------- intro ---------- */
+  .intro { padding: 120px 0 100px; }
+  .intro .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+  .intro__quote { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.35; color: var(--deep); letter-spacing: -.01em; }
+  .intro__quote mark { background: none; color: var(--navy); box-shadow: inset 0 -.38em 0 rgba(255,196,0,.55); }
+  .intro p { color: var(--muted); margin: 0 0 16px; font-size: 16px; }
+  .intro__sign { display: flex; gap: 14px; align-items: center; margin-top: 26px; font-weight: 700; color: var(--deep); }
+  .intro__sign i { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+  .intro__sign small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
+
+  /* ---------- services list ---------- */
+  .services { background: var(--deep); color: #fff; padding: 110px 0; position: relative; }
+  .services__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
+  .services__head p { max-width: 420px; color: #aebcd2; margin: 0; }
+  .services .kicker { color: var(--yellow); }
+  .rows { border-top: 1px solid rgba(255,255,255,.15); }
+  .row { display: grid; grid-template-columns: 80px 1.1fr 1.4fr 150px; gap: 30px; align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,.15); text-decoration: none; color: #fff; position: relative; transition: padding .35s, background .35s; }
+  .row__num { font-size: 14px; font-weight: 700; color: #7f93b3; }
+  .row h3 { font-size: clamp(20px, 2.2vw, 28px); font-weight: 800; transition: color .3s; }
+  .row p { margin: 0; color: #aebcd2; font-size: 14px; }
+  .row__img { width: 150px; height: 96px; border-radius: 8px; overflow: hidden; }
+  .row__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.6); transition: filter .4s, transform .5s; }
+  .row:hover { background: rgba(255,255,255,.04); padding-left: 16px; padding-right: 16px; }
+  .row:hover h3 { color: var(--yellow); }
+  .row:hover .row__img img { filter: none; transform: scale(1.08); }
+  .row:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+
+  /* ---------- sectors ---------- */
+  .sectors { padding: 110px 0; }
+  .sectors__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); margin-top: 50px; }
+  .sector { background: #fff; padding: 34px 28px; transition: background .3s; }
+  .sector:hover { background: #f3f8fd; }
+  .sector i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--navy); color: #fff; margin-bottom: 22px; transition: background .3s; }
+  .sector:hover i { background: var(--blue); }
+  .sector i svg { width: 24px; height: 24px; }
+  .sector h3 { font-size: 18px; color: var(--deep); margin-bottom: 8px; }
+  .sector p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- feature split ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .split__media { position: relative; background: #dbe5f0; }
+  .split__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .split__body { background: var(--blue); color: #fff; padding: 90px 70px; display: flex; flex-direction: column; justify-content: center; }
+  .split__body .kicker { color: var(--deep); }
+  .split__body .h2 { color: #fff; }
+  .checks { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 14px; align-items: flex-start; font-weight: 600; }
+  .checks li::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC400' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat; margin-top: 1px; }
+  .checks span { display: block; font-weight: 400; color: #e3f4fd; font-size: 14px; }
+
+  /* ---------- partners ---------- */
+  .partners { padding: 70px 0; border-bottom: 1px solid var(--line); }
+  .partners .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .partners p { margin: 0; font-weight: 700; color: var(--deep); }
+  .partners img { height: 48px; width: auto; filter: grayscale(1); opacity: .6; transition: filter .3s, opacity .3s; }
+  .partners img:hover { filter: none; opacity: 1; }
+
+  /* ---------- contact ---------- */
+  .contact { padding: 110px 0; }
+  .contact__box { display: grid; grid-template-columns: 1fr 1.25fr; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(7,28,58,.6); }
+  .contact__info { background: var(--deep); color: #fff; padding: 56px 48px; }
+  .contact__info .kicker { color: var(--yellow); }
+  .contact__info .h2 { font-size: clamp(28px, 3vw, 38px); }
+  .contact__info p { color: #aebcd2; }
+  .contact__list { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 22px; }
+  .contact__list small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #7f93b3; }
+  .contact__list a, .contact__list span { color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .contact__list a:hover { color: var(--yellow); }
+  form { background: #fff; padding: 56px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border: 1px solid var(--line); border-left: 0; }
+  form h3 { grid-column: 1 / -1; font-size: 24px; color: var(--deep); margin-bottom: 4px; }
+  label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--deep); }
+  label.full { grid-column: 1 / -1; }
+  input, select, textarea { font: inherit; font-size: 15px; padding: 14px 0; border: 0; border-bottom: 1.5px solid #cdd6e2; background: transparent; color: var(--ink); border-radius: 0; transition: border-color .2s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+  textarea { min-height: 110px; resize: vertical; }
+  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips legend { font-size: 13px; font-weight: 700; color: var(--deep); margin-bottom: 8px; width: 100%; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid #cdd6e2; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .2s; }
+  .chip input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .form__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .form__foot small { color: var(--muted); font-size: 12px; max-width: 300px; }
+  form button { border: 0; cursor: pointer; font-family: inherit; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--deep); color: #8fa1bd; padding: 60px 0 28px; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+  .foot .logo { display: inline-block; margin-bottom: 14px; }
+  .foot nav { display: flex; gap: 26px; flex-wrap: wrap; }
+  .foot a { color: #c6d1e2; text-decoration: none; }
+  .foot a:hover { color: var(--yellow); }
+  .foot__bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 22px; font-size: 13px; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    header nav, .head-phone { display: none; }
+    .burger { display: block; }
+    header.is-open { background: #fff; }
+    header.is-open .burger span { background: var(--navy); }
+    header.is-open nav { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: 20px 32px 28px; gap: 18px; box-shadow: 0 20px 30px -20px rgba(0,0,0,.3); }
+    header.is-open nav a { color: var(--ink); }
+    .intro .wrap, .split, .contact__box { grid-template-columns: 1fr; }
+    .split__media { min-height: 340px; }
+    .split__body { padding: 60px 32px; }
+    .sectors__grid { grid-template-columns: 1fr 1fr; }
+    .row { grid-template-columns: 50px 1fr 120px; }
+    .row p { display: none; }
+    .row__img { width: 120px; height: 80px; }
+    form { border-left: 1px solid var(--line); border-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero__facts { grid-template-columns: 1fr 1fr; }
+    .hero__facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .services__head { flex-direction: column; align-items: flex-start; }
+    .sectors__grid { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr 96px; gap: 16px; }
+    .row__num { display: none; }
+    .row__img { width: 96px; height: 70px; }
+    form, .contact__info { padding: 36px 24px; }
+    form { grid-template-columns: 1fr; }
+    .intro, .services, .sectors, .contact { padding: 80px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .row, .row__img img { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Pläster Gebäudereinigung – Startseite"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_6786738646efc.png" alt="Pläster Gebäudereinigung – Qualität seit 1982"></a>
+    <nav>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#branchen">Für wen</a>
+      <a href="#qualitaet">Qualität</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="head-phone" href="tel:+4925729586810"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i>02572 958 6810</a>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <video src="https://cdn-media.f-static.net/uploads/9436126/normal_66919af399d5e.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="wrap">
+    <span class="hero__kicker">Pläster Gebäudereinigung · Emsdetten</span>
+    <h1>Reinigung mit Verantwortung. <span>Seit 1982.</span></h1>
+    <p>Wir halten Büros, Praxen, Fassaden und Reinräume sauber – mit festen Teams, modernen Maschinen und einem Ansprechpartner, der Ihr Objekt wirklich kennt.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--yellow" href="#kontakt">Angebot anfordern
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line" href="#leistungen">Unsere Leistungen</a>
+    </div>
+    <div class="hero__facts">
+      <div><strong>1982</strong><span>gegründet in Emsdetten</span></div>
+      <div><strong>130+</strong><span>erfahrene Fachkräfte</span></div>
+      <div><strong>7</strong><span>Leistungsbereiche</span></div>
+      <div><strong>1</strong><span>fester Ansprechpartner</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="intro__quote reveal">„Unser Ziel ist ganz einfach: <mark>Ihre Zufriedenheit</mark> – jeden Tag, in jedem Raum.“</div>
+    <div class="reveal">
+      <p>Was 1982 als kleiner Betrieb begann, ist heute ein mittelständisches Familienunternehmen mit über 130 Mitarbeiterinnen und Mitarbeitern. Unternehmen, Behörden und Privatkunden aus der Region – und weit darüber hinaus – vertrauen auf unsere Arbeit.</p>
+      <p>Dabei ist uns eines besonders wichtig: der persönliche Kontakt. Wir hören zu, sehen uns Ihr Objekt genau an und finden auch dort eine Lösung, wo andere nicht weiterwissen.</p>
+      <div class="intro__sign"><i>P</i><div>Ihr Pläster-Team<small>Gebäudereinigung in Emsdetten</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="leistungen">
+  <div class="wrap">
+    <div class="services__head reveal">
+      <div><span class="kicker">Leistungen</span><h2 class="h2">Was wir für Sie tun.</h2></div>
+      <p>Sieben Bereiche, ein Anspruch: gründliche Arbeit, auf die Sie sich verlassen können.</p>
+    </div>
+    <div class="rows">
+      <a class="row reveal" href="#kontakt"><span class="row__num">01</span><h3>Unterhaltsreinigung</h3><p>Regelmäßige Reinigung durch festes, geschultes Personal – für saubere Räume und den Werterhalt Ihrer Immobilie.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-668d321a2511e.jpg" alt="Unterhaltsreinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">02</span><h3>Glas- &amp; Fassadenreinigung</h3><p>Für den ersten Eindruck gibt es keine zweite Chance: streifenfreie Fenster und gepflegte Fassaden.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-668d32b8a7f04.jpg" alt="Glas- und Fassadenreinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">03</span><h3>Reinraum-Reinigung</h3><p>Spezialisierte Reinigung für Pharma, Biotechnologie und Elektronik nach höchsten Standards.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-66b794fb1040c.jpg" alt="Reinraum Reinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">04</span><h3>Bauschlussreinigung</h3><p>Nach Neubau, Umbau oder Sanierung – die Grundlage für eine saubere, schlüsselfertige Übergabe.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-668d35a18a8f5.jpg" alt="Bauschlussreinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">05</span><h3>Photovoltaik-Reinigung</h3><p>Mehr Ertrag und eine längere Lebensdauer durch die professionelle Reinigung Ihrer Solaranlage.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-668d35bbe044c.jpg" alt="Photovoltaik-Reinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">06</span><h3>Tatortreinigung</h3><p>Diskrete, einfühlsame Hilfe für Angehörige und Vermieter in einer besonders schweren Situation.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-668d361099537.jpg" alt="Tatortreinigung" loading="lazy"></span></a>
+      <a class="row reveal" href="#kontakt"><span class="row__num">07</span><h3>Gerätevermietung</h3><p>Modernste Profi-Ausrüstung ohne hohe Anschaffungskosten – für gewerbliche und private Einsätze.</p><span class="row__img"><img src="https://files.cdn-files-a.com/uploads/9436126/800_gi-66b795fe447d6.jpg" alt="Gerätevermietung" loading="lazy"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sectors" id="branchen">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Für wen wir arbeiten</span><h2 class="h2">Partner für Unternehmen,<br>Behörden und Privatkunden.</h2></div>
+    <div class="sectors__grid">
+      <div class="sector reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></i><h3>Unternehmen &amp; Büros</h3><p>Gepflegte Arbeitsplätze, die Mitarbeitende und Kunden gleichermaßen überzeugen.</p></div>
+      <div class="sector reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></svg></i><h3>Behörden &amp; Verwaltung</h3><p>Verlässliche Reinigung öffentlicher Gebäude – planbar und termintreu.</p></div>
+      <div class="sector reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 7v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5l4-7z"/><path d="M5 14h14"/></svg></i><h3>Industrie &amp; Reinraum</h3><p>Fachgerechte Reinigung für sensible Bereiche in Pharma, Biotech und Elektronik.</p></div>
+      <div class="sector reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></i><h3>Privat &amp; Hausverwaltung</h3><p>Von der Fensterreinigung bis zur Photovoltaik-Anlage auf dem eigenen Dach.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="qualitaet">
+  <div class="split__media"><video src="https://cdn-media.f-static.net/uploads/9436126/normal_669198d5de7f1.mp4" autoplay muted loop playsinline aria-hidden="true"></video></div>
+  <div class="split__body reveal">
+    <span class="kicker">Unser Qualitätsversprechen</span>
+    <h2 class="h2">Qualität, Sauberkeit und Ordnung – garantiert.</h2>
+    <ul class="checks">
+      <li><div>Moderne Maschinen<span>Effiziente Technik für gründliche und schnelle Ergebnisse.</span></div></li>
+      <li><div>Umweltschonende Mittel<span>Reinigungs- und Desinfektionsmittel, die Mensch und Umwelt schonen.</span></div></li>
+      <li><div>Gut ausgebildete Fachkräfte<span>Erfahrene Teams, die wissen, worauf es ankommt.</span></div></li>
+      <li><div>Individuelle Angebote<span>Genau auf Ihr Objekt und Ihren Bedarf abgestimmt.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="partners"><div class="wrap">
+  <p>Diese Partner vertrauen uns:</p>
+  <img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_6692f6cc59dba.png" alt="Partner-Logo">
+  <img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_668d3f694db6f.png" alt="Handyklinik Greven &amp; Münster">
+  <img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_668d39c8749fd.png" alt="WIEDERNEU GmbH">
+  <img src="https://files.cdn-files-a.com/uploads/9436126/400_668d3aad7dfbb_filter_668d3ac1592a3.png" alt="Partner-Logo">
+</div></div>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact__box reveal">
+      <div class="contact__info">
+        <span class="kicker">Kontakt</span>
+        <h2 class="h2">Erzählen Sie uns von Ihrem Objekt.</h2>
+        <p>Wir melden uns persönlich bei Ihnen und erstellen ein unverbindliches Angebot.</p>
+        <ul class="contact__list">
+          <li><small>Telefon</small><a href="tel:+4925729586810">02572 958 6810</a><br><a href="tel:+491758498342">0175 849 8342</a></li>
+          <li><small>E-Mail</small><a href="mailto:info@plaester.de">info@plaester.de</a></li>
+          <li><small>Adresse</small><span>Wilmersstraße 16<br>48282 Emsdetten</span></li>
+          <li><small>Erreichbar</small><span>Mo–Fr, 10:00–17:00 Uhr</span></li>
+        </ul>
+      </div>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Vielen Dank – wir melden uns!';">
+        <h3>Ihre Anfrage</h3>
+        <fieldset class="chips"><legend>Welche Leistung interessiert Sie?</legend>
+          <label class="chip"><input type="checkbox" name="l" checked><span>Unterhaltsreinigung</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Glas &amp; Fassade</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Reinraum</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Bauschluss</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Photovoltaik</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Tatortreinigung</span></label>
+          <label class="chip"><input type="checkbox" name="l"><span>Gerätevermietung</span></label>
+        </fieldset>
+        <label>Name<input type="text" autocomplete="name" required></label>
+        <label>Firma (optional)<input type="text" autocomplete="organization"></label>
+        <label>E-Mail<input type="email" autocomplete="email" required></label>
+        <label>Telefon<input type="tel" autocomplete="tel"></label>
+        <label class="full">Nachricht<textarea placeholder="Objektart, Größe, gewünschter Start …"></textarea></label>
+        <div class="form__foot">
+          <small>Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer Datenschutzerklärung zu.</small>
+          <button class="btn btn--navy" type="submit">Anfrage senden
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top"><img src="https://files.cdn-files-a.com/uploads/9436126/400_filter_nobg_6786738646efc.png" alt="Pläster Gebäudereinigung"></a><div>Wilmersstraße 16 · 48282 Emsdetten<br><a href="mailto:info@plaester.de">info@plaester.de</a> · <a href="tel:+4925729586810">02572 958 6810</a></div></div>
+      <nav><a href="#leistungen">Leistungen</a><a href="#branchen">Für wen</a><a href="#qualitaet">Qualität</a><a href="#kontakt">Kontakt</a></nav>
+    </div>
+    <div class="foot__bottom"><span>© 2026 Pläster Gebäudereinigung UG · Qualität seit 1982</span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var h = document.getElementById('head');
+  function onScroll() { h.classList.toggle('is-solid', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var b = h.querySelector('.burger');
+  b.addEventListener('click', function () { var o = h.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
+  h.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { h.classList.remove('is-open'); }); });
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (i) { i.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .1 });
+  items.forEach(function (i) { io.observe(i); });
+})();
+</script>
+</body>
+</html>
