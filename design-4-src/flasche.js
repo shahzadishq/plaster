@@ -59,7 +59,7 @@ function pose(t) {
 }
 let aktiv = 0
 function ziel() {
-  const ref = H * .58, d = H * .3; let i = 0
+  const ref = H * .42, d = H * .22; let i = 0
   const oben = teile.map(t => t.el.getBoundingClientRect().top)
   for (let k = 1; k < teile.length; k++) if (oben[k] < ref + d) i = k
   const t = i ? glatt((ref + d - oben[i]) / (2 * d)) : 1
