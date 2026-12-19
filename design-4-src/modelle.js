@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-const NAVY = 0x071a45, GELB = 0xffcf14, BLAU = 0x0a93e6
+const NAVY = 0x071a45, GELB = 0xf4f9fd, BLAU = 0x0a9ee4
 const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .32, clearcoat: .7, clearcoatRoughness: .2, ...o })
 const m = (g, ma) => new THREE.Mesh(g, ma)
 
@@ -18,10 +18,10 @@ function etikett(logo, erneuern) {
   const x = c.getContext('2d')
   const male = () => {
     x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 820)
-    x.fillStyle = '#ffcf14'; x.beginPath(); x.moveTo(0, 640); x.bezierCurveTo(260, 540, 620, 730, 1024, 580); x.lineTo(1024, 820); x.lineTo(0, 820); x.fill()
+    x.fillStyle = '#7fd3fa'; x.beginPath(); x.moveTo(0, 640); x.bezierCurveTo(260, 540, 620, 730, 1024, 580); x.lineTo(1024, 820); x.lineTo(0, 820); x.fill()
     x.fillStyle = '#071a45'; x.beginPath(); x.moveTo(0, 700); x.bezierCurveTo(280, 600, 640, 780, 1024, 650); x.lineTo(1024, 820); x.lineTo(0, 820); x.fill()
     const stern = (a, b, r, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(a, b - r); x.quadraticCurveTo(a, b, a + r, b); x.quadraticCurveTo(a, b, a, b + r); x.quadraticCurveTo(a, b, a - r, b); x.quadraticCurveTo(a, b, a, b - r); x.fill() }
-    stern(250, 130, 70, '#0a93e6'); stern(350, 76, 34, '#ffcf14'); stern(770, 520, 44, '#0a93e6')
+    stern(250, 130, 70, '#0a93e6'); stern(350, 76, 34, '#7fd3fa'); stern(770, 520, 44, '#0a93e6')
     if (logo.naturalWidth) { const w = 700, h = w * logo.naturalHeight / logo.naturalWidth; x.drawImage(logo, 162, 345 - h / 2, w, h) }
     t.needsUpdate = true; erneuern()
   }
@@ -64,7 +64,7 @@ export function abzieher() {
   const gu = m(new THREE.BoxGeometry(204, 13, 3.4), mat(0x10182c, { roughness: .6, clearcoat: .1 })); gu.position.y = 10; g.add(gu)
   const kl = m(new RoundedBoxGeometry(44, 22, 22, 4, 6), mat(NAVY)); kl.position.y = -9; g.add(kl)
   const pr = [[0, -18], [10, -18], [10, -34], [8, -42], [11, -56], [12, -90], [10, -118], [11.5, -138], [9, -148], [0, -150]].map(a => new THREE.Vector2(a[0], a[1]))
-  g.add(m(new THREE.LatheGeometry(pr.reverse(), 40), mat(GELB)))
+  g.add(m(new THREE.LatheGeometry(pr.reverse(), 40), mat(BLAU)))
   for (const y of [-62, -71, -80, -89, -98]) { const r = m(new THREE.TorusGeometry(11.9, 1.9, 10, 40).rotateX(Math.PI / 2), mat(NAVY)); r.position.y = y; g.add(r) }
   return g
 }
