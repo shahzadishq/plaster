@@ -305,19 +305,22 @@ input[type=range]{width:100%;height:30px;accent-color:var(--baby);cursor:pointer
  const amRand=d=>(d>0&&halt>=N-1)||(d<0&&halt<=0);
  function schritt(d){const k=klemm(halt+d);if(k===halt)return false;geheZu(k,true);schnapp=Date.now()+1500;scrollTo({top:stopY(k),behavior:'instant'});return true}
  function ausrichten(){if(laeuft)return;const k=klemm(Math.round(roh()));if(k!==halt||pz!==k){halt=k;pz=k;vel=0;kinoBild(pz)}const y=stopY(k);if(Math.abs(scrollY-y)>2){schnapp=Date.now()+300;scrollTo({top:y,behavior:'instant'})}}
- const SCHWELLE=320;
- let letzteRad=0,gestSchritt=false,akk=0,gRicht=0;
+ const SCHWELLE=300;
+ let letzteRad=0,gestSchritt=false,akk=0,gRicht=0,spitze=0;
  addEventListener('wheel',e=>{if(ruhig||e.ctrlKey||!fest()||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
   const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1),d=Math.sign(dy);if(!d)return;
   const jetzt=performance.now();let neu=jetzt-letzteRad>260;letzteRad=jetzt;if(d!==gRicht){neu=true;gRicht=d}
   if(neu){gestSchritt=false;akk=0}
-  if(!gestSchritt){if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}gestSchritt=schritt(d);akk=0;e.preventDefault();return}
-  e.preventDefault();akk+=Math.abs(dy);if(akk>=SCHWELLE){akk-=SCHWELLE;schritt(d)}},{passive:false});
- let ty=null,tStep=0;
+  if(!gestSchritt){if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}gestSchritt=schritt(d);akk=0;spitze=Math.abs(dy);e.preventDefault();return}
+  e.preventDefault();const a=Math.abs(dy);
+  if(Math.abs(halt-pz)>.12){spitze=Math.max(spitze,a);akk=0;return}
+  if(a<spitze*.6){akk=0;return}
+  akk+=a;if(akk>=SCHWELLE){akk=0;spitze=a;schritt(d)}},{passive:false});
+ let ty=null,tStep=0,tBasis=0;
  addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tStep=0},{passive:true});
  addEventListener('touchmove',e=>{if(ruhig||ty===null||!fest())return;const dy=ty-e.touches[0].clientY,d=Math.sign(dy);
-  if(tStep===0){if(Math.abs(dy)<12)return;if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}if(schritt(d))tStep=1;e.preventDefault();return}
-  e.preventDefault();if(Math.abs(dy)>=12+tStep*200){if(schritt(d))tStep++;else tStep++}},{passive:false});
+  if(tStep===0){if(Math.abs(dy)<12)return;if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}if(schritt(d))tStep=1;tBasis=dy;e.preventDefault();return}
+  e.preventDefault();if(Math.abs(halt-pz)>.12){tBasis=dy;return}if(Math.abs(dy-tBasis)>=260){tBasis=dy;schritt(d)}},{passive:false});
  addEventListener('touchend',()=>{ty=null},{passive:true});
  function einrasten(){if(Date.now()<schnapp||laeuft)return;const p=roh();if(p<-.02||p>N-1+.02)return;const k=klemm(Math.round(p));if(k!==halt||pz!==k)geheZu(k)}
  function kinoZiel(){if(Date.now()<schnapp)return;const p=roh();if(p<=0){if(halt!==0||pz!==0)geheZu(0)}else if(p>=N-1){if(halt!==N-1||pz!==N-1)geheZu(N-1)}
