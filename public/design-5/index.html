@@ -147,10 +147,23 @@ h2{font-size:clamp(30px,3.6vw,50px)}h3{font-size:21px;line-height:1.2}
 .weg li:last-child{background:var(--baby);color:#e8f7ff}.weg li:last-child h3{color:#fff}.weg li:last-child .kr{background:#fff}
 .weg .kr b{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/26px var(--head);text-align:center}
 .weg p{margin-top:8px;font-size:16px}
+.weg li{transition:translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.weg li.da{translate:0 -6px;box-shadow:0 18px 40px rgba(7,26,69,.12)}
+.weg .kr b{transition:scale .45s cubic-bezier(.3,1.6,.5,1),background .3s}
+.weg li.da .kr b{scale:1.18;background:var(--baby)}.weg li:last-child.da .kr b{background:var(--navy)}
+.weg .kr b:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--baby);opacity:0;scale:.8}
+.weg li.da .kr b:after{animation:ring 1s ease-out}
+@keyframes ring{0%{opacity:.9;scale:.8}100%{opacity:0;scale:2.2}}
+.linie{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.linie .u{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;opacity:.9}
+.linie .o{fill:none;stroke:var(--baby);stroke-width:3;stroke-linecap:round}
+.linie .sp{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 22;opacity:.8}
+.linie circle.k{fill:var(--baby);stroke:#fff;stroke-width:3}
+.linie circle.h{fill:var(--baby);opacity:.25}
 </style>
 <section class="sek ablauf" id="ablauf"><div class="wrap">
  <h2>Von der Anfrage bis zur Reinigung</h2>
- <ol class="weg">
+ <ol class="weg" id="weg">
   <li><div class="kr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><b>1</b></div><h3>Anfrage</h3><p>Sie schildern uns Ihr Objekt: am Telefon, per E-Mail oder über das Formular.</p></li>
   <li><div class="kr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg><b>2</b></div><h3>Abstimmung</h3><p>Wir klären Flächen, Intervalle und Anforderungen, bei Bedarf direkt vor Ort.</p></li>
   <li><div class="kr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><b>3</b></div><h3>Angebot</h3><p>Sie erhalten ein individuelles Angebot, zugeschnitten auf Ihren Bedarf.</p></li>
@@ -353,6 +366,32 @@ input[type=range]{width:100%;height:30px;accent-color:var(--baby);cursor:pointer
  const da=new Set(),co=new IntersectionObserver(es=>{es.forEach(e=>da[e.isIntersecting?'add':'delete'](e.target));$('call').classList.toggle('weg',da.size>0)});[document.querySelector('.hero .ctas'),$('anfrage')].forEach(x=>co.observe(x));
  if(!ruhig){const zo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;zo.unobserve(e.target);const el=e.target,n=+el.dataset.zahl,a=performance.now();requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,t-a)/1200);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)})}),{threshold:.6});all('[data-zahl]').forEach(x=>zo.observe(x))}
 }
+</script>
+<script>
+(()=>{const ol=document.getElementById('weg');if(!ol)return;const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','linie');svg.setAttribute('aria-hidden','true');
+svg.innerHTML='<path class="u"/><path class="o"/><circle class="h" r="14"/><circle class="k" r="7"/>';ol.appendChild(svg);
+const [u,o]=svg.querySelectorAll('path');let quer=true;const sp=null,hal=svg.querySelector('.h'),kn=svg.querySelector('.k'),li=[...ol.children].filter(e=>e.tagName==='LI');
+let L=1,marks=[],pz=0,pt=0,laeuft=false,vorh=0;
+function bauen(){const R=ol.getBoundingClientRect(),b=li.map(e=>{const r=e.querySelector('.kr b').getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]});
+ quer=b.every(q=>Math.abs(q[1]-b[0][1])<20);svg.style.display=quer?'':'none';const h=li[0].offsetHeight,w=li[0].offsetWidth;const P=[];
+ if(quer){P.push([-R.left*0+(-24),b[0][1]+h*.85]);}else{P.push([b[0][0]-30,b[0][1]-60])}
+ b.forEach((q,i)=>{P.push(q);if(i<b.length-1){const n=b[i+1];P.push(Math.abs(n[1]-q[1])<20?[(q[0]+n[0])/2,q[1]+h*.82]:[Math.min(R.width-10,(q[0]+n[0])/2+w*.55),(q[1]+n[1])/2])}});
+ const z=b[b.length-1];P.push(quer?[R.width+40,z[1]+h*.85]:[z[0]+w*.4,z[1]+h*.7]);
+ let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+  d+=`C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
+ [u,o].forEach(p=>p.setAttribute('d',d));L=o.getTotalLength();
+ marks=b.map(q=>{let best=0,bd=1e9;for(let t=0;t<=L;t+=4){const pt=o.getPointAtLength(t),dd=(pt.x-q[0])**2+(pt.y-q[1])**2;if(dd<bd){bd=dd;best=t}}return best/L});
+ [u,o].forEach(p=>{p.style.strokeDasharray=L+' '+L});zeichne(pz)}
+function zeichne(p){const off=L*(1-p);u.style.strokeDashoffset=off;o.style.strokeDashoffset=off;const t=o.getPointAtLength(Math.max(0,Math.min(L,L*p)));
+ [kn,hal].forEach(c=>{c.setAttribute('cx',t.x);c.setAttribute('cy',t.y)});const vis=p>.01&&p<.995?1:0;kn.style.opacity=vis;hal.style.opacity=vis*.25;
+ if(quer)li.forEach((e,i)=>e.classList.toggle('da',p>=marks[i]-.005))}
+function ziel(){const r=ol.getBoundingClientRect(),vh=innerHeight;if(!quer)li.forEach(e=>e.classList.toggle('da',e.getBoundingClientRect().top<vh*.72));pt=Math.min(1,Math.max(0,(vh*.88-r.top)/(vh*.5)));if(ruhig)pt=pt>0?1:0;
+ if(!laeuft){laeuft=true;vorh=performance.now();requestAnimationFrame(lauf)}}
+function lauf(j){const dt=Math.min(.05,(j-vorh)/1000);vorh=j;pz+=(pt-pz)*(1-Math.exp(-dt*5));if(Math.abs(pt-pz)<.0005)pz=pt;zeichne(pz);
+ if(pz!==pt)requestAnimationFrame(lauf);else laeuft=false}
+addEventListener('scroll',ziel,{passive:true});addEventListener('resize',bauen);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{bauen();ziel()});bauen();ziel()})();
 </script>
 </body>
 </html>
