@@ -286,7 +286,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--baby);cursor:pointer
  const sz=all('.szene'),tx=all('.tx'),bk=all('#balken button');
  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
  let akt=0,pz=0,halt=0,tw=null,laeuft=false,schnapp=0,ruheT=0,neig=0;
- const DAUER=2200;
+ const DAUER=1500;
  const roh=()=>{const r=kino.getBoundingClientRect(),L=kino.offsetHeight-innerHeight;return -r.top/L*(N-1)};
  const stopY=k=>kino.offsetTop+(kino.offsetHeight-innerHeight)*k/(N-1);
  function geheZu(k){k=Math.max(0,Math.min(N-1,k));if(k===halt&&tw)return;halt=k;tw={a:pz,b:k,t0:performance.now(),d:ruhig?1:DAUER*Math.min(1.6,Math.max(.6,Math.abs(k-pz)))};if(!laeuft){laeuft=true;requestAnimationFrame(kinoLauf)}}
