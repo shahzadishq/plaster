@@ -286,37 +286,41 @@ input[type=range]{width:100%;height:30px;accent-color:var(--baby);cursor:pointer
  $('balken').innerHTML=S.map((s,i)=>`<button type="button" aria-label="${s.t}"><i></i></button>`).join('');
  const sz=all('.szene'),tx=all('.tx'),bk=all('#balken button');
  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
- let akt=0,pz=0,halt=0,tw=null,laeuft=false,schnapp=0,ruheT=0,neig=0;
- const DAUER=1500;
+ let akt=0,pz=0,halt=0,vel=0,tw=null,laeuft=false,vorh=0,schnapp=0,ruheT=0,neig=0;
+ const ST=.4,VMAX=1.3;
+ const klemm=k=>Math.max(0,Math.min(N-1,k));
  const roh=()=>{const r=kino.getBoundingClientRect(),L=kino.offsetHeight-innerHeight;return -r.top/L*(N-1)};
  const stopY=k=>kino.offsetTop+(kino.offsetHeight-innerHeight)*k/(N-1);
- function geheZu(k){k=Math.max(0,Math.min(N-1,k));if(k===halt&&tw)return;halt=k;if(Math.abs(k-pz)>1.01){const r=kino.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){pz=k;tw=null;kinoBild(pz);return}pz=k-Math.sign(k-pz)}tw={a:pz,b:k,t0:performance.now(),d:ruhig?1:DAUER*Math.min(1.6,Math.max(.6,Math.abs(k-pz)))};if(!laeuft){laeuft=true;requestAnimationFrame(kinoLauf)}}
- function kinoLauf(jetzt){if(!tw){laeuft=false;return}const q=Math.min(1,(jetzt-tw.t0)/tw.d),e=q<.5?4*q*q*q:1-(-2*q+2)**3/2,alt=pz;pz=tw.a+(tw.b-tw.a)*e;
-  neig=ruhig?0:Math.max(-4,Math.min(4,(pz-alt)*90));kinoBild(pz);if(q<1)requestAnimationFrame(kinoLauf);else{tw=null;laeuft=false;neig=0;kinoBild(pz)}}
- const klemm=k=>Math.max(0,Math.min(N-1,k));
+ function geheZu(k,kette){k=klemm(k);halt=k;
+  if(!kette&&Math.abs(k-pz)>1.01){const r=kino.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||ruhig){pz=k;vel=0;kinoBild(pz);return}pz=k-Math.sign(k-pz);vel=0}
+  if(ruhig){pz=k;kinoBild(pz);return}
+  if(!laeuft){laeuft=true;tw={d:1300};vorh=performance.now();requestAnimationFrame(kinoLauf)}}
+ function kinoLauf(jetzt){const dt=Math.max(.001,Math.min(.05,(jetzt-vorh)/1000));vorh=jetzt;
+  const om=2/ST,x=om*dt,ex=1/(1+x+.48*x*x+.235*x*x*x);let ch=pz-halt;const mx=VMAX*ST;ch=Math.max(-mx,Math.min(mx,ch));
+  const tmp=(vel+om*ch)*dt;vel=(vel-om*tmp)*ex;let out=pz-ch+(ch+tmp)*ex;if((halt-pz>0)===(out>halt)){out=halt;vel=0}pz=out;
+  neig=Math.max(-4,Math.min(4,vel*3.2));
+  if(Math.abs(halt-pz)<.0008&&Math.abs(vel)<.02){pz=halt;vel=0;neig=0;laeuft=false;tw=null;kinoBild(pz);return}
+  kinoBild(pz);requestAnimationFrame(kinoLauf)}
  const fest=()=>{const r=kino.getBoundingClientRect();return r.top<=2&&r.bottom>=innerHeight-2};
- const imLauf=()=>!!tw;
- let letzteRad=0,gestSchritt=false,frei=false;
- function schritt(d){const k=klemm(halt+d);if(k===halt)return false;geheZu(k);schnapp=Date.now()+tw.d+200;scrollTo({top:stopY(k),behavior:'instant'});return true}
- function ausrichten(){if(imLauf())return;halt=klemm(Math.round(roh()));if(pz!==halt)geheZu(halt);const y=stopY(halt);if(Math.abs(scrollY-y)>2){schnapp=Date.now()+300;scrollTo({top:y,behavior:'instant'})}}
- function weiter(d,neu){
-  if(neu)gestSchritt=false;
-  const amRand=!imLauf()&&((d>0&&halt>=N-1)||(d<0&&halt<=0));
-  if(amRand&&(neu||!gestSchritt))return false;
-  if(!imLauf()&&!gestSchritt){ausrichten();if((d>0&&halt>=N-1)||(d<0&&halt<=0))return false;gestSchritt=schritt(d)}
-  return true}
+ const amRand=d=>(d>0&&halt>=N-1)||(d<0&&halt<=0);
+ function schritt(d){const k=klemm(halt+d);if(k===halt)return false;geheZu(k,true);schnapp=Date.now()+1500;scrollTo({top:stopY(k),behavior:'instant'});return true}
+ function ausrichten(){if(laeuft)return;const k=klemm(Math.round(roh()));if(k!==halt||pz!==k){halt=k;pz=k;vel=0;kinoBild(pz)}const y=stopY(k);if(Math.abs(scrollY-y)>2){schnapp=Date.now()+300;scrollTo({top:y,behavior:'instant'})}}
+ const SCHWELLE=320;
+ let letzteRad=0,gestSchritt=false,akk=0,gRicht=0;
  addEventListener('wheel',e=>{if(ruhig||e.ctrlKey||!fest()||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
-  const jetzt=performance.now(),neu=jetzt-letzteRad>260;letzteRad=jetzt;
-  if(weiter(Math.sign(e.deltaY),neu))e.preventDefault()},{passive:false});
- let ty=null,tStep=false;
- addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tStep=false},{passive:true});
- addEventListener('touchmove',e=>{if(ruhig||ty===null||!fest())return;const dy=ty-e.touches[0].clientY;
-  if(tStep||imLauf()){e.preventDefault();return}
-  if(Math.abs(dy)<12)return;const d=Math.sign(dy);
-  if(weiter(d,true)){e.preventDefault();tStep=true}},{passive:false});
+  const dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1),d=Math.sign(dy);if(!d)return;
+  const jetzt=performance.now();let neu=jetzt-letzteRad>260;letzteRad=jetzt;if(d!==gRicht){neu=true;gRicht=d}
+  if(neu){gestSchritt=false;akk=0}
+  if(!gestSchritt){if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}gestSchritt=schritt(d);akk=0;e.preventDefault();return}
+  e.preventDefault();akk+=Math.abs(dy);if(akk>=SCHWELLE){akk-=SCHWELLE;schritt(d)}},{passive:false});
+ let ty=null,tStep=0;
+ addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tStep=0},{passive:true});
+ addEventListener('touchmove',e=>{if(ruhig||ty===null||!fest())return;const dy=ty-e.touches[0].clientY,d=Math.sign(dy);
+  if(tStep===0){if(Math.abs(dy)<12)return;if(!laeuft)ausrichten();if(amRand(d)){if(laeuft)e.preventDefault();return}if(schritt(d))tStep=1;e.preventDefault();return}
+  e.preventDefault();if(Math.abs(dy)>=12+tStep*200){if(schritt(d))tStep++;else tStep++}},{passive:false});
  addEventListener('touchend',()=>{ty=null},{passive:true});
- function einrasten(){if(Date.now()<schnapp||imLauf())return;const p=roh();if(p<-.02||p>N-1+.02)return;const k=klemm(Math.round(p));if(k!==halt||pz!==k)geheZu(k)}
- function kinoZiel(){if(Date.now()<schnapp)return;const p=roh();if(p<=0){if(halt!==0||pz!==0)geheZu(0)}else if(p>=N-1){if(halt!==N-1)geheZu(N-1)}
+ function einrasten(){if(Date.now()<schnapp||laeuft)return;const p=roh();if(p<-.02||p>N-1+.02)return;const k=klemm(Math.round(p));if(k!==halt||pz!==k)geheZu(k)}
+ function kinoZiel(){if(Date.now()<schnapp)return;const p=roh();if(p<=0){if(halt!==0||pz!==0)geheZu(0)}else if(p>=N-1){if(halt!==N-1||pz!==N-1)geheZu(N-1)}
   clearTimeout(ruheT);ruheT=setTimeout(einrasten,160)}
  function kinoBild(p){
   const i=Math.min(N-1,Math.floor(p)),t=p-i,w=Math.min(1,Math.max(0,(t-.04)/.92));
@@ -325,7 +329,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--baby);cursor:pointer
   const n=i+(w>.5?1:0);if(n!==akt){tx[akt].classList.remove('an');tx[n].classList.add('an');akt=n}
   bk.forEach((b,k)=>b.querySelector('i').style.setProperty('--f',k<=i?'100%':k===i+1?(w*100)+'%':'0%'));
  }
- bk.forEach((b,k)=>b.onclick=()=>{geheZu(k);schnapp=Date.now()+(tw?tw.d:0)+200;scrollTo({top:stopY(k),behavior:'instant'})});
+ bk.forEach((b,k)=>b.onclick=()=>{geheZu(k);schnapp=Date.now()+1500;scrollTo({top:stopY(k),behavior:'instant'})});
  /* Hero beim Scrollen */
  const leute=$('leute'),kopf=$('kopf'),kbtn=$('kbtn');
  function heroBild(){const y=scrollY,h=innerHeight;
