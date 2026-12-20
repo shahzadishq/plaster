@@ -45,8 +45,8 @@ background:linear-gradient(98deg,#0573b4 0%,#0a8fd8 40%,#0a9ee4 70%,#3fbdf6 100%
 .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;mix-blend-mode:soft-light;opacity:.62;-webkit-mask:linear-gradient(90deg,transparent 12%,#000 55%);mask:linear-gradient(90deg,transparent 12%,#000 55%)}
 .hero .disc{position:absolute;right:7%;bottom:-19%;width:min(46vw,98vh,780px);aspect-ratio:1;border-radius:50%;background:#fff}
 .hero .ring{position:absolute;right:calc(7% - 44px);bottom:calc(-19% - 44px);width:calc(min(46vw,98vh,780px) + 88px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.4)}
-.top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-right:20px}
-.logo{position:relative;background:#fff;padding:8px 34px 18px 20px;border-radius:0 0 34px 0;display:block}
+.top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-right:calc(max(0px,(var(--hw,calc(100vw - 28px)) - 1412px) / 2) + var(--gut) - 14px)}
+.logo{position:relative;background:#fff;padding:8px 34px 18px calc(max(0px,(var(--hw,calc(100vw - 28px)) - 1412px) / 2) + var(--gut) - 14px);border-radius:0 0 34px 0;display:block}
 .logo img{width:clamp(150px,13.5vw,206px);height:auto}
 .logo:before,.logo:after{content:"";position:absolute;width:34px;height:34px;background:radial-gradient(circle at 100% 100%,transparent 33.5px,#fff 34px)}
 .logo:before{left:100%;top:0}.logo:after{left:0;top:100%}
@@ -55,7 +55,7 @@ background:linear-gradient(98deg,#0573b4 0%,#0a8fd8 40%,#0a9ee4 70%,#3fbdf6 100%
 .nav a:hover{background:rgba(255,255,255,.16)}
 .top .right{display:flex;align-items:center;gap:20px}
 .top .tel{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;white-space:nowrap}
-.hero .in{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px var(--gut) 110px;max-width:1440px;width:100%;margin:0 auto}
+.hero .in{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px calc(var(--gut) - 14px) 110px;max-width:1412px;width:100%;margin:0 auto}
 h1{color:#fff;font-size:clamp(46px,min(6.9vw,12.6vh),118px);line-height:.95;letter-spacing:-.03em;font-weight:800;text-wrap:initial}
 h1 span{display:block;white-space:nowrap}
 .hero p{max-width:460px;margin:clamp(16px,3vh,28px) 0 clamp(20px,3.6vh,34px);font-size:19px;line-height:1.5}
@@ -272,8 +272,8 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer
  :root{--r:28px}
  body{font-size:16.5px;padding-bottom:78px}
  .hero{margin:8px 8px 0;min-height:0}
- .top{padding-right:12px}
- .logo{padding:6px 24px 12px 14px;border-radius:0 0 28px 0}
+ .top{padding-right:22px}
+ .logo{padding:6px 24px 12px 22px;border-radius:0 0 28px 0}
  .hero .in{padding:38px 22px 0;display:block}
  h1{font-size:clamp(46px,14.4vw,78px)}
  .hero p{font-size:17.5px}
@@ -456,5 +456,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer
   }
 })();
 </script>
+<script>{const h=document.getElementById('start'),f=()=>h.style.setProperty('--hw',h.clientWidth+'px');f();addEventListener('resize',f)}</script>
 </body>
 </html>
