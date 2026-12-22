@@ -8,6 +8,10 @@ const $ = s => document.querySelector(s), lauf = matchMedia('(prefers-reduced-mo
 const glatt = t => (t = Math.min(1, Math.max(0, t)), t * t * (3 - 2 * t)), mix = (a, b, t) => a + (b - a) * t
 const leinwand = $('#b3')
 let W, H, dirty = true, gelb = 0
+// Handy/Touch: nach dem Vorspann ruhige Bilder statt der mitlaufenden 3D-Szene (kein Ruckeln beim Scrollen)
+const handy = matchMedia('(max-width: 900px), (hover: none)').matches
+let still = false, stillUhr = 0
+function statisch(an) { clearTimeout(stillUhr); still = an; document.documentElement.classList.toggle('statisch', an); if (!an) dirty = true }
 
 const r = new THREE.WebGLRenderer({ canvas: leinwand, antialias: true, alpha: true, powerPreference: 'high-performance' })
 r.toneMapping = THREE.NeutralToneMapping
@@ -78,6 +82,7 @@ function starte() { if (!lauf || !D || D.aus || scrollY > 60) return ende(true);
 function ende(sofort) {
   intro = null; document.documentElement.classList.remove('putzt'); document.documentElement.classList.add('blank')
   if (D) D.weg(sofort); dispatchEvent(new Event('blank'))
+  if (handy) { clearTimeout(stillUhr); stillUhr = setTimeout(() => { if (!intro) statisch(true) }, sofort ? 0 : 1300) }
 }
 const BAHN = .74, DREH = .2, START = 1.15
 function wische(dt) {
@@ -109,6 +114,7 @@ function setze(o, x, y, s, rz, ry, rx = .07) { o.position.set(x - W / 2, H / 2 -
 let zeit = 0, vorher = 0, letzterY = -1
 function bild(jetzt) {
   requestAnimationFrame(bild)
+  if (still) { vorher = jetzt; return }
   const dt = Math.min(.05, (jetzt - vorher) / 1000 || .016); vorher = jetzt; zeit += dt
   let z, k = 1 - Math.exp(-dt * 13), a
   if (intro) { if (scrollY > 60) ende(); const q = intro && wische(dt); if (q) { z = q.f; a = q.a; k = 1 } }
@@ -139,7 +145,7 @@ function bild(jetzt) {
   letzterY = scrollY; dirty = false; r.render(szene, kam)
 }
 addEventListener('resize', groesse); groesse()
-window.putzen = () => { if (intro) return; scrollTo({ top: 0, behavior: 'instant' }); document.documentElement.classList.remove('blank'); D.aus = 0; D.neu(); starte() }
+window.putzen = () => { if (intro) return; statisch(false); scrollTo({ top: 0, behavior: 'instant' }); document.documentElement.classList.remove('blank'); D.aus = 0; D.neu(); starte() }
 $('#ueber').addEventListener('click', () => ende())
 window.flascheDa = true
 r.compile(szene, kam); r.render(szene, kam); starte(); requestAnimationFrame(bild)
