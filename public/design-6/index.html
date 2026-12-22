@@ -95,34 +95,26 @@ h2{font-size:clamp(36px,5vw,64px)}
 .kh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:24px 48px;align-items:end;margin-bottom:clamp(34px,4vw,56px)}
 .kh p{max-width:440px;font-size:18px}
 
-/* Leistungen: große Namen, Bilder wechseln mit (Idee aus CleaningFlow/Cleanflow) */
+/* Leistungen als Tickets: Abschnitt abreißen = Angebot anfragen */
 .kin{background:var(--navy);border-radius:clamp(26px,3vw,40px);margin:0 clamp(8px,1.2vw,16px);padding:clamp(70px,8vw,120px) 0;position:relative;color:#c9d6ec}
 .kin .kk{text-align:center;max-width:620px;margin:0 auto clamp(40px,5vw,70px)}
 .kin .kk h2{color:#fff}.kin .kk p{margin-top:16px;font-size:18px}
-.kb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}
-.kb .bl{position:sticky;top:130px;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:#13285a}
-.kb .bl.r{top:220px;aspect-ratio:4/5;margin-top:120px}
-.kb .bl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.08;transition:opacity .6s,scale 1.4s var(--out)}
-.kb .bl img.an{opacity:1;scale:1}
-.kb .bl.l{rotate:-3deg}.kb .bl.r{rotate:3deg}
-.namen{list-style:none;padding:0;text-align:center}
-.namen a{display:block;padding:clamp(10px,1.4vw,18px) 0;text-decoration:none;font:800 clamp(30px,4.2vw,62px)/1 var(--head);letter-spacing:-.04em;color:rgba(255,255,255,.2);transition:color .45s}
-.namen a .d{display:block;max-height:0;overflow:hidden;opacity:0;font:400 17px/1.5 Onest,sans-serif;letter-spacing:0;color:#c9d6ec;max-width:440px;margin:0 auto;transition:max-height .5s var(--out),opacity .4s,margin .5s var(--out)}
-.namen a .d b{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:#7fd3fa;font-weight:650}
-.namen a.an{color:#fff}.namen a.an .d{max-height:160px;opacity:1;margin-top:14px}
-.namen a:hover{color:#fff}
-.namen a:focus-visible{outline-offset:6px;border-radius:12px}
-/* Bühne bleibt stehen: jede Scroll-Bewegung zeigt genau eine Leistung (nur mit JS und genug Höhe) */
-.kspur.pin .kb{position:sticky;top:var(--kt);height:var(--sh);align-items:center;align-content:center}
-.kspur.pin .kb .bl{position:relative;top:auto;max-height:calc(var(--sh) - 60px)}
-.kspur.pin .kb .bl.r{margin-top:0;top:auto}
-.kspur.pin .namen a{font-size:clamp(26px,3.3vw,48px);padding:clamp(6px,.9vw,10px) 0;transition:color .35s}
-.kspur.pin .namen a .d{max-height:0;margin:0 auto}
-.kspur.pin .namen a.an .d{max-height:130px;margin-top:10px}
-.kzahl{display:none}
-.kspur.pin .kzahl{display:flex;justify-content:center;gap:8px;margin-top:clamp(10px,1.6vw,22px)}
-.kzahl i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .4s var(--out),background .3s}
-.kzahl i.an{width:26px;background:#7fd3fa}
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tkt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.35))}
+.tkt .h{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border-radius:22px 0 0 22px;padding:16px;-webkit-mask:radial-gradient(circle 12px at 100% 0,#0000 98%,#000) top right/100% 51% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) bottom right/100% 51% no-repeat;mask:radial-gradient(circle 12px at 100% 0,#0000 98%,#000) top right/100% 51% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) bottom right/100% 51% no-repeat}
+.tkt .h img,.tkt .h .tt{width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.tkt .h .tt{display:grid;place-items:center;background:var(--navy);color:#7fd3fa}.tkt .h .tt .ic{width:36px;height:36px}
+.tkt .h small{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--baby)}
+.tkt h3{font-size:clamp(19px,1.7vw,23px);margin:4px 0 6px}
+.tkt p{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.tkt .s{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--baby);color:#fff;border-radius:0 22px 22px 0;border-left:2px dashed rgba(255,255,255,.7);text-decoration:none;font-weight:700;transform-origin:0 0;transition:rotate .35s var(--out),translate .35s var(--out),background .2s;-webkit-mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 12px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat;mask:radial-gradient(circle 12px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 12px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat}
+.tkt .s span{writing-mode:vertical-rl;rotate:180deg;font:800 16px var(--head);letter-spacing:.02em}
+.tkt .s em{font-style:normal;font-size:12px;opacity:.85}
+.tkt:hover .s,.tkt .s:focus-visible{rotate:6deg;translate:4px 2px;background:var(--baby-d)}
+.tkt .s.ab{rotate:28deg;translate:30px 60px;opacity:0;transition:rotate .6s ease-in,translate .6s ease-in,opacity .6s}
+.tkt.t .s{background:#13285a;border-left-color:rgba(127,211,250,.6)}
+@media (max-width:860px){.tk{grid-template-columns:1fr}}
+@media (max-width:480px){.tkt{grid-template-columns:minmax(0,1fr) 70px}.tkt .h{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px}.tkt .h img,.tkt .h .tt{width:76px}.tkt p{display:none}.tkt h3{font-size:17px;hyphens:auto;overflow-wrap:anywhere}.tkt .h small{font-size:11px;letter-spacing:.03em}}
 
 /* Über uns als Bento-Raster (Idee aus Cleano) */
 .uk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 60px;align-items:end;margin-bottom:clamp(30px,4vw,50px)}
@@ -263,8 +255,6 @@ form .btn{width:100%}
  .hg,.kh,.ueb,.bw,.fr,.ag,.al,.geb{grid-template-columns:1fr}.al .l{position:static}.check{grid-template-columns:repeat(2,minmax(0,1fr))}.schnell{left:auto;right:16px}
  .fakten{grid-template-columns:1fr 1fr}.fakten div:nth-child(3){border-left:0}.fakten div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
  .ab{grid-template-columns:1fr 1fr}
- .kb{grid-template-columns:1fr}.kb .bl.r{display:none}.kb .bl.l{position:sticky;top:76px;z-index:2;aspect-ratio:16/10;rotate:none;max-width:560px;width:100%;justify-self:center}.namen a.an .d{max-height:200px}
- .kspur.pin .kb{align-content:center;gap:16px}.kspur.pin .kb .bl.l{position:relative;top:auto;aspect-ratio:auto;height:min(28vh,230px)}.kspur.pin .namen a{font-size:clamp(22px,6.6vw,32px);padding:5px 0}.kspur.pin .namen a.an .d{max-height:150px;margin-top:8px}.kspur.pin .namen a .d{font-size:15.5px}
  .uk{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d c" "e e";grid-auto-rows:minmax(190px,auto)}
  .fuss .wrap{grid-template-columns:1fr 1fr}
 }
@@ -276,7 +266,7 @@ form .btn{width:100%}
  .schnell{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin-top:-30px}.hero{padding-bottom:80px}.check{grid-template-columns:1fr}.fakten div{padding:20px}.ablauf{margin:0 8px}.zeit li{padding-left:70px}.partner{gap:18px 26px}
  .griff button{width:54px;height:54px}
  .ab{grid-template-columns:1fr}.ab li:before{margin-bottom:20px;font-size:54px}
- .kin{margin:0 8px}.namen a{font-size:clamp(28px,8.6vw,40px)}.kb .bl.l{top:70px}
+ .kin{margin:0 8px}
  .bento .e{grid-template-columns:1fr}
  .zug figure{width:290px}
  .felder{grid-template-columns:1fr}
@@ -322,8 +312,8 @@ form .btn{width:100%}
 <div class="partner"><small>Partner und Lieferanten, denen wir vertrauen</small><span>buzil</span><span class="p2">Handyklinik Greven &amp; Münster</span><span class="p3">WIEDERNEU</span><span class="p4">SK Bedachung</span></div></div>
 
 <section class="sek" id="leistungen"><div class="kin"><div class="wrap">
- <div class="kk"><h2>Sieben Leistungen aus einer Hand</h2><p>Vom täglichen Büro bis zum Reinraum. Scrollen Sie weiter: Jede Bewegung zeigt die nächste Leistung.</p></div>
- <div class="kspur" id="kspur"><div class="kb"><div class="bl l" aria-hidden="true"><img src="img/fassade.webp" alt="" class=an loading="lazy"><img src="img/s-unterhalt.webp" alt="" loading="lazy"><img src="img/pv.webp" alt="" loading="lazy"><img src="img/reinraum.webp" alt="" loading="lazy"><img src="img/s-bau.webp" alt="" loading="lazy"><img src="img/geraet.webp" alt="" loading="lazy"><img src="img/himmel.webp" alt="" loading="lazy"></div><ul class="namen" id="namen"><li><a href="#anfrage" data-l="Glas &amp; Fassade" data-i="0" class=an>Glas &amp; Fassade<span class="d">Streifenfreier Glanz für Fenster und Fassaden, mit Hebebühne auch in großer Höhe.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Unterhaltsreinigung" data-i="1">Unterhaltsreinigung<span class="d">Regelmäßige Reinigung von Büros, Praxen und Verwaltungsgebäuden.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Photovoltaik" data-i="2">Photovoltaik<span class="d">Saubere Module liefern mehr Ertrag. Schonend und gründlich gereinigt.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Reinraum" data-i="3">Reinraum<span class="d">Für Pharma, Biotechnologie und Elektronik, fachgerecht nach Ihren Vorgaben.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Bauschluss" data-i="4">Bauschluss<span class="d">Nach Neubau, Umbau oder Sanierung: bereit für die schlüsselfertige Übergabe.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Gerätevermietung" data-i="5">Gerätevermietung<span class="d">Moderne Reinigungsmaschinen ohne hohe Anschaffungskosten.<br><b>Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li><a href="#anfrage" data-l="Tatortreinigung" data-i="6">Tatortreinigung<span class="d">Diskret, einfühlsam und fachgerecht, wenn Angehörige Hilfe brauchen.<br><b>Diskret anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></b></span></a></li><li class="kzahl" id="kzahl" aria-hidden="true"><i class="an"></i><i></i><i></i><i></i><i></i><i></i><i></i></li></ul><div class="bl r" aria-hidden="true"><img src="img/glas-sauber.webp" alt="" class=an loading="lazy"><img src="img/spender.webp" alt="" loading="lazy"><img src="img/haus.webp" alt="" loading="lazy"><img src="img/boden.webp" alt="" loading="lazy"><img src="img/wasser.webp" alt="" loading="lazy"><img src="img/zwei.webp" alt="" loading="lazy"><img src="img/team.webp" alt="" loading="lazy"></div></div></div>
+ <div class="kk"><h2>Ihr Ticket zur sauberen Fläche</h2><p>Sieben Leistungen aus einer Hand. Reißen Sie den Abschnitt ab, und wir melden uns mit einem Angebot.</p></div>
+ <div class="tk" id="tk"><div class="tkt"><div class="h"><img src="img/fassade.webp" alt="" loading="lazy"><div><small>Nr. 01 · GLAS &amp; FASSADE</small><h3>Glas- und Fassadenreinigung</h3><p>Streifenfreier Glanz für Fenster und Fassaden, mit Hebebühne auch in großer Höhe.</p></div></div><a class="s" href="#anfrage" data-l="Glas &amp; Fassade" aria-label="Glas- und Fassadenreinigung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt"><div class="h"><img src="img/s-unterhalt.webp" alt="" loading="lazy"><div><small>Nr. 02 · UNTERHALT</small><h3>Unterhaltsreinigung</h3><p>Regelmäßige Reinigung von Büros, Praxen und Verwaltungsgebäuden.</p></div></div><a class="s" href="#anfrage" data-l="Unterhaltsreinigung" aria-label="Unterhaltsreinigung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt"><div class="h"><img src="img/pv.webp" alt="" loading="lazy"><div><small>Nr. 03 · PHOTOVOLTAIK</small><h3>Photovoltaik-Reinigung</h3><p>Saubere Module liefern mehr Ertrag. Schonend und gründlich gereinigt.</p></div></div><a class="s" href="#anfrage" data-l="Photovoltaik" aria-label="Photovoltaik-Reinigung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt"><div class="h"><img src="img/reinraum.webp" alt="" loading="lazy"><div><small>Nr. 04 · REINRAUM</small><h3>Reinraum-Reinigung</h3><p>Für Pharma, Biotechnologie und Elektronik, fachgerecht nach Ihren Vorgaben.</p></div></div><a class="s" href="#anfrage" data-l="Reinraum" aria-label="Reinraum-Reinigung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt"><div class="h"><img src="img/s-bau.webp" alt="" loading="lazy"><div><small>Nr. 05 · BAUSCHLUSS</small><h3>Bauschlussreinigung</h3><p>Nach Neubau, Umbau oder Sanierung: bereit für die schlüsselfertige Übergabe.</p></div></div><a class="s" href="#anfrage" data-l="Bauschluss" aria-label="Bauschlussreinigung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt"><div class="h"><img src="img/geraet.webp" alt="" loading="lazy"><div><small>Nr. 06 · GERÄTE</small><h3>Gerätevermietung</h3><p>Moderne Reinigungsmaschinen ohne hohe Anschaffungskosten, für Profis und Privatleute.</p></div></div><a class="s" href="#anfrage" data-l="Gerätevermietung" aria-label="Gerätevermietung: Angebot anfragen"><span>Angebot</span><em>abreißen</em></a></div><div class="tkt t"><div class="h"><span class="tt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg></span><div><small>Nr. 07 · TATORT</small><h3>Tatortreinigung</h3><p>Ein Todesfall ist für Angehörige eine besonders belastende Situation. Wir helfen diskret, einfühlsam und fachgerecht.</p></div></div><a class="s" href="#anfrage" data-l="Tatortreinigung" aria-label="Tatortreinigung: Diskret anfragen"><span>Diskret</span><em>abreißen</em></a></div></div>
 </div></div></section>
 
 <section class="sek" id="umfang" style="padding-top:0"><div class="wrap">
@@ -440,34 +430,8 @@ form .btn{width:100%}
  /* Video */
  var vid=$('vid'),vb=$('vb'),stop=ruhig;function zg(){vb.classList.toggle('off',vid.paused);vb.setAttribute('aria-label',vid.paused?'Video abspielen':'Video anhalten')}
  vid.onplay=vid.onpause=zg;vb.onclick=function(){stop=!vid.paused;vid.paused?vid.play():vid.pause()};
- /* Leistungen: Bühne bleibt stehen, eine Scroll-Bewegung = genau eine Leistung, ohne Festhalten */
- var na=all('#namen a'),bl=all('.kb .bl.l img'),br=all('.kb .bl.r img'),kp=all('#kzahl i'),ak=0,N=na.length,ksp=$('kspur'),kst=1,ksh=0,kpin=false,kbusy=-9e3,kziel=0,kwt=0,kwa=0,kraf=false,kidle=0,ktouch=-9e3,kprev=null,ty=null,tdir=0,tblock=false;
- function setz(i){if(i===ak)return;ak=i;na.forEach(function(a,k){a.classList.toggle('an',k===i)});bl.forEach(function(m,k){m.classList.toggle('an',k===i)});br.forEach(function(m,k){m.classList.toggle('an',k===i)});kp.forEach(function(m,k){m.classList.toggle('an',k===i)})}
- function kanf(){return ksp.getBoundingClientRect().top+scrollY-(innerHeight-ksh)}
- function kpos(){return scrollY-kanf()}
- function kend(){return (N-1)*kst}
- function klage(){if(!kpin)return;setz(Math.max(0,Math.min(N-1,Math.round(kpos()/kst))))}
- function kmass(){var hh=document.querySelector('.kopf .in').offsetHeight;kpin=innerHeight>=540;ksp.classList.toggle('pin',kpin);if(!kpin){ksp.style.height='';return}
-  ksh=innerHeight-hh;kst=Math.max(240,Math.round(innerHeight*.5));ksp.style.setProperty('--kt',hh+'px');ksp.style.setProperty('--sh',ksh+'px');ksp.style.height=(ksh+(N-1)*kst)+'px';klage()}
- function kgeh(z,sofort){kziel=Math.max(0,Math.min(N-1,z));kbusy=performance.now();setz(kziel);window.scrollTo({top:Math.round(kanf()+kziel*kst),behavior:(ruhig||sofort)?'instant':'smooth'})}
- function kbasis(){return performance.now()-kbusy<900?kziel:ak}
- addEventListener('wheel',function(e){
-  if(!kpin||e.ctrlKey)return;var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);if(!d||Math.abs(d)<Math.abs(e.deltaX))return;
-  var dir=d>0?1:-1,p=kpos(),end=kend(),now=performance.now(),a=Math.abs(d),neu=now-kwt>220||(a>kwa*1.8+6&&now-kbusy>380);kwt=now;kwa=a;
-  if(p<-2){if(dir>0&&p+d>-2){e.preventDefault();if(now-kbusy>500)kgeh(0)}return}
-  if(p>end+2){if(dir<0&&p+d<end+2){e.preventDefault();if(now-kbusy>500)kgeh(N-1)}return}
-  if(now-kbusy<450||!neu){e.preventDefault();return}
-  var b=kbasis();if((dir>0&&b>=N-1)||(dir<0&&b<=0))return;
-  e.preventDefault();kgeh(b+dir)},{passive:false});
- addEventListener('touchstart',function(e){ty=e.touches.length===1?e.touches[0].clientY:null;tblock=false;tdir=0},{passive:true});
- addEventListener('touchmove',function(e){if(!kpin||ty===null)return;var dy=ty-e.touches[0].clientY;if(Math.abs(dy)<6)return;var dir=dy>0?1:-1,p=kpos(),b=kbasis();
-  if(p<-2||p>kend()+2)return;if(!tblock&&((dir>0&&b>=N-1)||(dir<0&&b<=0))&&performance.now()-kbusy>450)return;tblock=true;tdir=dir;e.preventDefault()},{passive:false});
- addEventListener('touchend',function(){ktouch=performance.now();if(tblock&&tdir&&performance.now()-kbusy>450){var b=kbasis();if(!((tdir>0&&b>=N-1)||(tdir<0&&b<=0)))kgeh(b+tdir)}ty=null;tblock=false},{passive:true});
- addEventListener('scroll',function(){if(kraf)return;kraf=true;requestAnimationFrame(function(){kraf=false;if(!kpin)return;var p=kpos(),end=kend(),now=performance.now();
-  if(kprev!==null&&now-ktouch<1500&&now-kbusy>700){if(kprev<-2&&p>2&&p<=end)return kgeh(0,true);if(kprev>end+2&&p<end-2&&p>=0)return kgeh(N-1,true)}
-  kprev=p;if(now-kbusy>700)klage();clearTimeout(kidle);kidle=setTimeout(function(){var q=kpos();if(ty===null&&performance.now()-kbusy>700&&q>2&&q<kend()-2&&Math.abs(q-Math.round(q/kst)*kst)>3)kgeh(Math.round(q/kst))},160)})},{passive:true});
- na.forEach(function(a,i){a.addEventListener('click',function(e){if(kpin&&i!==ak){e.preventDefault();e.stopImmediatePropagation();kgeh(i)}},true);a.addEventListener('focus',function(){if(!kpin)setz(i)})});
- var krt=0;addEventListener('resize',function(){clearTimeout(krt);krt=setTimeout(kmass,150)});kmass();addEventListener('load',kmass);
+ /* Leistungen: Ticket-Abschnitt reißt ab, dann zum Formular */
+ all('#tk .s').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(ruhig){$('anfrage').scrollIntoView();return}a.classList.add('ab');setTimeout(function(){$('anfrage').scrollIntoView({behavior:'smooth'})},450);setTimeout(function(){a.classList.remove('ab')},1600)})});
  if(!('IntersectionObserver' in window))return;
  new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!stop)vid.play().catch(function(){})}else vid.pause()},{threshold:.35}).observe(vid);
  var da=new Set(),cb=new IntersectionObserver(function(es){es.forEach(function(e){da[e.isIntersecting?'add':'delete'](e.target)});$('call').classList.toggle('weg',da.size>0)});[document.querySelector('.hero .ctas'),$('anfrage')].forEach(function(x){cb.observe(x)});
