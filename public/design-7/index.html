@@ -80,40 +80,49 @@ h2{font-size:clamp(34px,5.2vw,72px)}
 .kh{display:flex;justify-content:space-between;align-items:end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,60px)}
 .kh h2{max-width:13ch}.kh p{max-width:420px;font-size:18px}
 
-/* Leistungen als Umschalter */
-.wahl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
-.tabs{display:grid;gap:10px}
-.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:16px;align-items:center;padding:10px 14px 10px 10px;border-radius:20px;background:var(--ice);transition:background .3s,box-shadow .3s}
-.tabs button img{width:64px;height:64px;border-radius:14px;object-fit:cover}
-.tabs .tt{display:grid;gap:2px}.tabs b{font:800 19px/1.15 var(--head);font-stretch:108%;color:var(--navy)}.tabs small{font-size:14px}
-.tabs .pf{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--navy);transition:background .3s,color .3s,rotate .4s var(--out)}
-.tabs button:hover{background:#d8eefb}
-.tabs button[aria-selected=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--baby),0 14px 30px rgba(10,158,228,.14)}
-.tabs button[aria-selected=true] .pf{background:var(--baby);color:#fff;rotate:-45deg}
-.tabs button:focus-visible{outline:3px solid var(--baby);outline-offset:2px}
-.tafel{position:sticky;top:110px;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:14px;overflow:hidden}
-.tafel .bild{position:relative;height:clamp(240px,26vw,360px);border-radius:20px;overflow:hidden;background:var(--ice)}
-.tafel .bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.06;transition:opacity .5s,scale 1.2s var(--out)}
-.tafel .bild img.an{opacity:1;scale:1}
-.tafel .inh{padding:24px 14px 12px}
-.tafel h3{font-size:clamp(28px,3vw,42px);font-stretch:112%;margin-bottom:12px}
-.tafel p{font-size:17.5px;max-width:560px}
-.tafel ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:20px 0 24px}
-.tafel li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;color:var(--navy);font-weight:550}.tafel li .ic{color:var(--baby);margin-top:3px;width:17px;height:17px}
-.tafel .inh.wechsel{animation:auf .5s var(--out)}
+/* Leistungen als Karussell mit hohen Bildkarten (Idee aus Zeneat und Wipey) */
+.kar .kopfz{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,48px)}
+.kar .kopfz h2{max-width:13ch}.kar .kopfz p{max-width:400px;font-size:18px;margin-top:16px}
+.pfeile{display:flex;gap:10px}
+.pfeile button{width:56px;height:56px;border-radius:16px;border:0;background:var(--ice);color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.pfeile button:hover{background:var(--navy);color:#fff}.pfeile button:disabled{opacity:.35;cursor:default;background:var(--ice);color:var(--navy)}
+.pfeile .ic{width:22px;height:22px}
+.bahn{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 max(var(--gut),calc((100vw - 1320px) / 2 + var(--gut))) 10px;scroll-padding-inline:max(var(--gut),calc((100vw - 1320px) / 2 + var(--gut)));scrollbar-width:none;cursor:grab}
+.bahn::-webkit-scrollbar{display:none}
+.bahn.zieht{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.lk{position:relative;flex:none;width:clamp(270px,29vw,400px);height:clamp(420px,40vw,560px);border-radius:30px;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:#fff;background:var(--navy);isolation:isolate}
+.lk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1.2s var(--out);pointer-events:none}
+.lk:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,26,69,0) 35%,rgba(7,26,69,.55) 60%,rgba(7,26,69,.95));transition:opacity .4s}
+.lk .nr{position:absolute;left:22px;top:22px;font-weight:700;font-size:14.5px;background:rgba(255,255,255,.92);color:var(--navy);padding:7px 12px;border-radius:99px}
+.lk .unten{position:absolute;left:24px;right:24px;bottom:24px}
+.lk h3{hyphens:manual;overflow-wrap:break-word;color:#fff;font-size:clamp(26px,2.4vw,34px);font-stretch:110%;margin-bottom:0;transition:margin .45s var(--out)}
+.lk p{font-size:16px;color:#dbe7f7;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--out),opacity .4s,margin .45s var(--out)}
+.lk .mehr{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--navy);background:#fff;border-radius:12px;padding:10px 14px;opacity:0;translate:0 10px;transition:opacity .35s,translate .45s var(--out)}
+.lk:hover img,.lk:focus-visible img{scale:1.06}
+.lk:hover p,.lk:focus-visible p{max-height:120px;opacity:1;margin-top:10px}
+.lk:hover .mehr,.lk:focus-visible .mehr{opacity:1;translate:0 0}
+.lk.t{background:var(--baby)}.lk.t:after{background:none}.lk.t .unten{top:24px;display:flex;flex-direction:column;justify-content:flex-end}.lk.t>.ic{position:absolute;right:24px;top:24px;width:44px;height:44px;color:#fff}.lk.t p{max-height:none;opacity:1;margin-top:10px;color:#eaf6ff}.lk.t .mehr{opacity:1;translate:none;align-self:flex-start}
+.fortschritt{height:4px;border-radius:2px;background:var(--ice);margin-top:26px;overflow:hidden}.fortschritt i{display:block;height:100%;width:30%;background:var(--baby);border-radius:2px;transition:width .2s,margin .2s}
+@media (hover:none){.lk p{max-height:none;opacity:1;margin-top:8px}.lk .mehr{opacity:1;translate:none}}
 
-/* Warum Pläster: Karten stapeln sich */
-.stapel{display:grid;gap:22px}
-.karte{position:sticky;top:calc(100px + var(--i) * 16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(60vh,460px);border-radius:32px;overflow:hidden;background:var(--ice);box-shadow:0 -10px 40px rgba(7,26,69,.06)}
-.karte .t{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.karte .nr{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--baby);margin-bottom:28px}
-.karte .nr span{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center}
-.karte .nr .ic{width:24px;height:24px}
-.karte h3{font-size:clamp(30px,3.6vw,52px);margin:0 0 16px;font-stretch:112%}
-.karte p{font-size:18px;max-width:430px}
-.karte .bi{position:relative;overflow:hidden}.karte .bi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.karte.n{background:var(--navy)}.karte.n h3{color:#fff}.karte.n p{color:#c9d6ec}.karte.n .nr span{background:rgba(255,255,255,.1)}.karte.n .nr{color:#7fd3fa}
-.karte.bb{background:var(--baby)}.karte.bb h3,.karte.bb .nr{color:#fff}.karte.bb p{color:#eaf6ff}.karte.bb .nr span{background:rgba(255,255,255,.2)}
+/* Über uns: Satz färbt sich beim Scrollen, darunter Reiter (Ideen aus Zeneat, Cleanovax und Cleani) */
+.satz{font:800 clamp(30px,3.9vw,58px)/1.12 var(--head);font-stretch:108%;letter-spacing:-.02em;color:var(--navy);max-width:1100px}
+.satz .w{color:#c7d5e4;transition:color .3s}.satz .w.an{color:var(--navy)}.satz .w.b.an{color:var(--baby)}
+.werte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:clamp(44px,5vw,70px);align-items:stretch}
+.werte .foto{position:relative;border-radius:30px;overflow:hidden;min-height:420px}
+.werte .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.werte .foto .pk{position:absolute;right:18px;bottom:18px;background:#fff;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px rgba(7,26,69,.2)}
+.werte .foto .pk b{font:850 34px/1 var(--head);font-stretch:118%;color:var(--navy)}.werte .foto .pk span{font-size:14px;line-height:1.3}
+.reiter{display:flex;gap:6px;background:var(--ice);border-radius:18px;padding:6px;margin-bottom:26px}
+.reiter button{flex:1;border:0;background:transparent;border-radius:13px;padding:13px 10px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;transition:background .25s,box-shadow .25s}
+.reiter button[aria-selected=true]{background:#fff;box-shadow:0 4px 14px rgba(7,26,69,.1)}
+.rt h3{font-size:clamp(26px,2.6vw,36px);font-stretch:110%;margin-bottom:14px}
+.rt p{font-size:18px}
+.rt ul{list-style:none;padding:0;display:grid;gap:12px;margin-top:22px}
+.rt li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--navy)}.rt li .ic{color:var(--baby);margin-top:3px}
+.rt.neu{animation:auf .5s var(--out)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.mini div{background:var(--ice);border-radius:18px;padding:18px}.mini b{display:block;font:850 30px/1 var(--head);font-stretch:118%;color:var(--navy)}.mini span{font-size:14px}
 
 /* Welche Reinigung passt? */
 .tab{border-radius:28px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:#fff}
@@ -225,9 +234,8 @@ form .btn{width:100%}
 @media (max-width:1180px){.offen{display:none}}
 @media (max-width:1000px){
  .kopf nav{display:none}.menu{display:block}.kopf .btn{margin-left:auto}
- .ub,.al,.fr,.kg,.hgr,.wahl{grid-template-columns:1fr}.al .l{position:static}.vk{justify-self:center;width:min(100%,360px);margin-top:10px}.tafel{position:static;order:-1}
+ .ub,.al,.fr,.kg,.hgr{grid-template-columns:1fr}.al .l{position:static}.vk{justify-self:center;width:min(100%,360px);margin-top:10px}.werte{grid-template-columns:1fr}.werte .foto{min-height:320px}
  .tab .z{grid-template-columns:1fr 1fr;row-gap:6px}.tab .z:first-child{display:none}.tab .z>span:first-child{grid-column:1/-1}
- .karte{grid-template-columns:1fr;min-height:0;top:calc(90px + var(--i) * 12px)}.karte .bi{height:220px;order:-1}
  .zahlen{grid-template-columns:1fr 1fr}.zahlen div:nth-child(n+3){padding-top:20px}
  .bewg{grid-template-columns:1fr 1fr}.bewg .gr{grid-row:auto;grid-column:1/-1}
  .fuss .wrap{grid-template-columns:1fr 1fr}
@@ -238,8 +246,7 @@ form .btn{width:100%}
  .hero{padding-top:110px}.hero h1{font-size:clamp(40px,13.4vw,64px);font-stretch:112%}
  .hu .ctas{width:100%;flex-direction:column}.hu .btn{width:100%;white-space:nowrap}
  .ribbon figure{width:220px}.ribbon .kz{width:200px;padding:20px}
- .karte .bi{height:170px}.karte{border-radius:24px}.karte .t{padding:24px}.karte p{font-size:16.5px}.karte .nr{margin-bottom:14px}
- .tabs button{grid-template-columns:52px minmax(0,1fr) 34px;gap:12px}.tabs button img{width:52px;height:52px}.tabs b{font-size:17px}.tafel ul{grid-template-columns:1fr}
+ .pfeile button{width:48px;height:48px}.reiter button{font-size:14px;padding:11px 6px}
  .badge.b1{left:-8px}.badge.b2{right:-8px}.badge.b3{left:-8px}.badge{padding:10px 12px;font-size:13px}.badge b{font-size:22px}
  .tab .z{grid-template-columns:1fr;padding:18px}.tab .btn{width:100%}
  .wer{grid-template-columns:1fr}
@@ -282,26 +289,24 @@ form .btn{width:100%}
  </div></div>
 </section>
 
-<section class="sek" id="leistungen"><div class="wrap">
- <div class="kh"><h2>Sieben Leistungen, ein Partner</h2><p>Vom täglichen Büro bis zum Reinraum: Wir planen Intervalle, Personal und Verfahren gemeinsam mit Ihnen.</p></div>
- <div class="wahl">
-  <div class="tabs" role="tablist" aria-label="Leistungen"><button type="button" role="tab" id="t0" aria-selected="true" aria-controls="tafel" data-i="0"><img src="img/fassade.webp" alt="" loading="lazy"><span class="tt"><b>Glas- und Fassadenreinigung</b><small>Einmalig oder im Intervall</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t1" aria-selected="false" aria-controls="tafel" data-i="1"><img src="img/s-unterhalt.webp" alt="" loading="lazy"><span class="tt"><b>Unterhaltsreinigung</b><small>Täglich bis monatlich</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t2" aria-selected="false" aria-controls="tafel" data-i="2"><img src="img/pv.webp" alt="" loading="lazy"><span class="tt"><b>Photovoltaik-Reinigung</b><small>Ein- bis zweimal im Jahr</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t3" aria-selected="false" aria-controls="tafel" data-i="3"><img src="img/reinraum.webp" alt="" loading="lazy"><span class="tt"><b>Reinraum-Reinigung</b><small>Nach Ihren Vorgaben</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t4" aria-selected="false" aria-controls="tafel" data-i="4"><img src="img/s-bau.webp" alt="" loading="lazy"><span class="tt"><b>Bauschlussreinigung</b><small>Zum Projektende</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t5" aria-selected="false" aria-controls="tafel" data-i="5"><img src="img/geraet.webp" alt="" loading="lazy"><span class="tt"><b>Gerätevermietung</b><small>Tageweise oder länger</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button><button type="button" role="tab" id="t6" aria-selected="false" aria-controls="tafel" data-i="6"><img src="img/haus.webp" alt="" loading="lazy"><span class="tt"><b>Tatortreinigung</b><small>Nach Absprache</small></span><span class="pf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></button></div>
-  <div class="tafel" id="tafel" role="tabpanel" aria-labelledby="t0"><div class="bild"><img src="img/fassade.webp" alt="" class=an loading="lazy"><img src="img/s-unterhalt.webp" alt="" loading="lazy"><img src="img/pv.webp" alt="" loading="lazy"><img src="img/reinraum.webp" alt="" loading="lazy"><img src="img/s-bau.webp" alt="" loading="lazy"><img src="img/geraet.webp" alt="" loading="lazy"><img src="img/haus.webp" alt="" loading="lazy"></div>
-   <div class="inh" id="inh"><h3>Glas- und Fassadenreinigung</h3><p>Fenster und Fassaden sind die Visitenkarte Ihres Gebäudes. Streifenfreier Glanz, mit Hebebühne auch in großer Höhe.</p><ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Fenster innen und außen</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Rahmen und Falze</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Glasfassaden mit Hebebühne</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Wintergärten und Lichtkuppeln</li></ul><a class="btn b" href="#kontakt" id="tcta" data-l="Glas &amp; Fassade">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div></div>
- </div>
-</div></section>
+<section class="sek kar" id="leistungen"><div class="wrap kopfz"><div><h2>Sieben Leistungen, ein Partner</h2><p>Wischen oder blättern Sie durch unsere Leistungen. Jede Karte führt direkt zur passenden Anfrage.</p></div>
+ <div class="pfeile"><button type="button" id="zur" aria-label="Vorherige Leistungen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><button type="button" id="vor" aria-label="Nächste Leistungen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+ <div class="bahn" id="bahn"><a class="lk" href="#kontakt" data-l="Glas &amp; Fassade"><img src="img/fassade.webp" alt="" loading="lazy" draggable="false"><span class="nr">01 / 07</span><span class="unten"><h3>Glas- und Fassaden&shy;reinigung</h3><p>Streifenfreier Glanz für Fenster und Fassaden, mit Hebebühne auch in großer Höhe.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk" href="#kontakt" data-l="Unterhaltsreinigung"><img src="img/s-unterhalt.webp" alt="" loading="lazy" draggable="false"><span class="nr">02 / 07</span><span class="unten"><h3>Unterhalts&shy;reinigung</h3><p>Regelmäßige Reinigung von Büros, Praxen und Verwaltungsgebäuden.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk" href="#kontakt" data-l="Photovoltaik"><img src="img/pv.webp" alt="" loading="lazy" draggable="false"><span class="nr">03 / 07</span><span class="unten"><h3>Photovoltaik-Reinigung</h3><p>Saubere Module liefern mehr Ertrag. Schonend und gründlich gereinigt.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk" href="#kontakt" data-l="Reinraum"><img src="img/reinraum.webp" alt="" loading="lazy" draggable="false"><span class="nr">04 / 07</span><span class="unten"><h3>Reinraum-Reinigung</h3><p>Für Pharma, Biotechnologie und Elektronik, fachgerecht nach Ihren Vorgaben.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk" href="#kontakt" data-l="Bauschluss"><img src="img/s-bau.webp" alt="" loading="lazy" draggable="false"><span class="nr">05 / 07</span><span class="unten"><h3>Bauschluss&shy;reinigung</h3><p>Nach Neubau, Umbau oder Sanierung: bereit für die schlüsselfertige Übergabe.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk" href="#kontakt" data-l="Gerätevermietung"><img src="img/geraet.webp" alt="" loading="lazy" draggable="false"><span class="nr">06 / 07</span><span class="unten"><h3>Geräte&shy;vermietung</h3><p>Moderne Reinigungsmaschinen ohne hohe Anschaffungskosten, für Profis und Privatleute.</p><span class="mehr">Angebot anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a><a class="lk t" href="#kontakt" data-l="Tatortreinigung"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg><span class="nr">07 / 07</span><span class="unten"><h3>Tatort&shy;reinigung</h3><p>Ein Todesfall ist für Angehörige eine besonders belastende Situation. Wir helfen diskret, einfühlsam und fachgerecht.</p><span class="mehr">Diskret anfragen <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></span></span></a></div>
+ <div class="wrap"><div class="fortschritt" aria-hidden="true"><i id="fs"></i></div></div>
+</section>
 
 <section class="sek" style="padding-top:0"><div class="wrap">
  <dl class="zahlen"><div><dd>1982</dd><dt>gegründet in Emsdetten</dt></div><div><dd><span data-zahl="130">130</span>+</dd><dt>Fachkräfte im Einsatz</dt></div><div><dd><span data-zahl="7">7</span></dd><dt>Leistungen aus einer Hand</dt></div><div><dd>5,0</dd><dt>Sterne bei Google</dt></div></dl>
 </div></section>
 
 <section class="sek" id="warum" style="padding-top:0"><div class="wrap">
- <div class="kh"><h2>Warum Kunden bei uns bleiben</h2><p>Viele unserer Kunden sind seit Jahren dabei. Das sind die Gründe, die sie uns am häufigsten nennen.</p></div>
- <div class="stapel">
-  <article class="karte" style="--i:0"><div class="t"><div class="nr"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></span>Familienbetrieb</div><h3>Seit 1982 in Familienhand</h3><p>Gewachsen auf über 130 Fachkräfte und trotzdem persönlich geblieben. Entscheidungen treffen wir hier in Emsdetten.</p></div><div class="bi"><img src="img/team.webp" alt="Das Pläster-Team am Firmenwagen" loading="lazy" style="object-position:55% 50%"></div></article>
-  <article class="karte n" style="--i:1"><div class="t"><div class="nr"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></svg></span>Ansprechpartner</div><h3>Ein fester Kontakt für alles</h3><p>Sie haben eine Person, die Ihr Objekt kennt. Fragen und Wünsche landen direkt beim richtigen Team.</p></div><div class="bi"><img src="img/zwei.webp" alt="Zwei Pläster-Mitarbeiter mit Reinigungsgeräten" loading="lazy" style="object-position:50% 20%"></div></article>
-  <article class="karte bb" style="--i:2"><div class="t"><div class="nr"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg></span>Umwelt</div><h3>Umweltschonende Mittel</h3><p>Wir setzen moderne Maschinen sowie umweltschonende Reinigungs- und Desinfektionsmittel ein.</p></div><div class="bi"><img src="img/boden.webp" alt="Pläster-Mitarbeiter bei der Bodenreinigung" loading="lazy" style="object-position:50% 30%"></div></article>
-  <article class="karte" style="--i:3"><div class="t"><div class="nr"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg></span>Qualität</div><h3>5,0 Sterne bei Google</h3><p>16 Bewertungen, alle mit fünf Sternen. Kunden loben vor allem Zuverlässigkeit, Freundlichkeit und saubere Arbeit.</p></div><div class="bi"><img src="img/glas-sauber.webp" alt="Pläster-Mitarbeiter zieht ein Fenster ab" loading="lazy"></div></article>
+ <p class="satz" id="satz"><span class="w">Seit</span> <span class="w b">1982</span> <span class="w">machen</span> <span class="w">wir</span> <span class="w">Gebäude</span> <span class="w">im</span> <span class="w">Münsterland</span> <span class="w">sauber.</span> <span class="w">Aus</span> <span class="w">einem</span> <span class="w">kleinen</span> <span class="w">Familienbetrieb</span> <span class="w">in</span> <span class="w">Emsdetten</span> <span class="w">sind</span> <span class="w b">über</span> <span class="w b">130</span> <span class="w b">Fachkräfte</span> <span class="w">geworden,</span> <span class="w">und</span> <span class="w">trotzdem</span> <span class="w">kennen</span> <span class="w">wir</span> <span class="w">unsere</span> <span class="w">Kunden</span> <span class="w b">beim</span> <span class="w b">Namen.</span></p>
+ <div class="werte">
+  <div class="foto"><img src="img/team.webp" alt="Das Pläster-Team im Gespräch am Firmenwagen" loading="lazy" style="object-position:55% 50%"><div class="pk"><b>1982</b><span>gegründet<br>in Emsdetten</span></div></div>
+  <div>
+   <div class="reiter" role="tablist" aria-label="Über Pläster"><button type="button" role="tab" aria-selected="true" data-r="0">Unsere Mission</button><button type="button" role="tab" aria-selected="false" data-r="1">Unsere Werte</button><button type="button" role="tab" aria-selected="false" data-r="2">Unser Versprechen</button></div>
+   <div class="rt" id="rt" role="tabpanel"><h3>Sauberkeit, auf die man sich verlässt</h3><p>Wir sorgen dafür, dass Büros, Praxen und Gebäude jeden Tag so aussehen, wie unsere Kunden es erwarten. Ohne Umwege und mit einem Team, das sein Handwerk versteht.</p><ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Geschultes Personal mit fester Einsatzplanung</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Moderne Maschinen für jede Fläche</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Erreichbar Montag bis Freitag, 10 bis 17 Uhr</li></ul></div>
+  </div>
  </div>
 </div></section>
 
@@ -392,22 +397,34 @@ form .btn{width:100%}
  all('[data-l]').forEach(function(a){a.addEventListener('click',function(){all('[name=l]').forEach(function(r){r.checked=r.value===a.dataset.l});neu()})});
  /* Hero-Video */
  var hv=$('hv');if(ruhig){hv.removeAttribute('autoplay');hv.pause()}
- /* Leistungen umschalten */
- var L=[["Glas & Fassade", "Glas- und Fassadenreinigung", "fassade.webp", "Fenster und Fassaden sind die Visitenkarte Ihres Gebäudes. Streifenfreier Glanz, mit Hebebühne auch in großer Höhe.", ["Fenster innen und außen", "Rahmen und Falze", "Glasfassaden mit Hebebühne", "Wintergärten und Lichtkuppeln"], "Einmalig oder im Intervall"], ["Unterhaltsreinigung", "Unterhaltsreinigung", "s-unterhalt.webp", "Regelmäßige Reinigung von Büros, Praxen und Verwaltungsgebäuden, für gepflegte Räume und den Werterhalt Ihrer Immobilie.", ["Arbeitsplätze und Büros", "Sanitärbereiche", "Teeküchen", "Böden, Flure und Treppen"], "Täglich bis monatlich"], ["Photovoltaik", "Photovoltaik-Reinigung", "pv.webp", "Saubere Module liefern mehr Ertrag. Wir reinigen Ihre Anlage schonend und gründlich.", ["Schonende Reinigung der Module", "Für Dach- und Freiflächen", "Ohne aggressive Mittel", "Sichtprüfung inklusive"], "Ein- bis zweimal im Jahr"], ["Reinraum", "Reinraum-Reinigung", "reinraum.webp", "Spezialisierte Reinigung für Pharma, Biotechnologie und Elektronik, fachgerecht nach Ihren Vorgaben.", ["Nach Ihren Hygienevorgaben", "Geschultes Fachpersonal", "Dokumentation der Reinigung", "Für Pharma und Elektronik"], "Nach Ihren Vorgaben"], ["Bauschluss", "Bauschlussreinigung", "s-bau.webp", "Nach Neubau, Umbau oder Sanierung: die Grundlage für eine saubere, schlüsselfertige Übergabe.", ["Grob- und Feinreinigung", "Fenster und Rahmen", "Böden und Sanitär", "Termingerecht zur Übergabe"], "Zum Projektende"], ["Gerätevermietung", "Gerätevermietung", "geraet.webp", "Moderne Reinigungsmaschinen ohne hohe Anschaffungskosten, für Profis und Privatleute.", ["Scheuersaugmaschinen", "Kurz- und Langzeitmiete", "Einweisung auf Wunsch", "Für Profis und Privat"], "Tageweise oder länger"], ["Tatortreinigung", "Tatortreinigung", "haus.webp", "Ein Todesfall ist für Angehörige eine besonders belastende Situation. Wir helfen diskret, einfühlsam und fachgerecht.", ["Diskret und einfühlsam", "Fachgerechte Desinfektion", "Entsorgung nach Vorschrift", "Schnell erreichbar"], "Nach Absprache"]],tb=all('.tabs button'),bi=all('.tafel .bild img'),inh=$('inh');
- function esc(t){return t.replace(/&/g,'&amp;')}
- function wahl(i,fokus){tb.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});bi.forEach(function(m,k){m.classList.toggle('an',k===i)});$('tafel').setAttribute('aria-labelledby','t'+i);
-  var x=L[i];inh.querySelector('h3').textContent=x[1];inh.querySelector('p').textContent=x[3];inh.querySelector('ul').innerHTML=x[4].map(function(t){return '<li>'+chk+esc(t)+'</li>'}).join('');var c=$('tcta');c.dataset.l=x[0];c.firstChild.textContent=x[0]==='Tatortreinigung'?'Diskret anfragen ':x[0]==='Gerätevermietung'?'Geräte anfragen ':'Angebot anfragen ';
-  inh.classList.remove('wechsel');void inh.offsetWidth;if(!ruhig)inh.classList.add('wechsel');if(fokus)tb[i].focus();
-  if(innerWidth<=1000&&fokus!==false){var r=$('tafel').getBoundingClientRect();if(r.top<70)scrollBy({top:r.top-90,behavior:ruhig?'auto':'smooth'})}}
- var chk=inh.querySelector('li .ic').outerHTML;
- tb.forEach(function(b,i){b.addEventListener('click',function(){wahl(i)});b.addEventListener('keydown',function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();wahl((i+d+tb.length)%tb.length,true)}})});
+ /* Leistungen: Karussell mit Pfeilen, Ziehen und Fortschritt */
+ var bahn=$('bahn'),fs=$('fs'),kz=$('zur'),kv=$('vor');
+ function schritt(){var k=bahn.querySelector('.lk');return k.offsetWidth+18}
+ function stand(){var m=bahn.scrollWidth-bahn.clientWidth,q=m>0?bahn.scrollLeft/m:0,w=Math.max(18,bahn.clientWidth/bahn.scrollWidth*100);fs.style.width=w+'%';fs.style.marginLeft=(q*(100-w))+'%';kz.disabled=bahn.scrollLeft<4;kv.disabled=bahn.scrollLeft>m-4}
+ kz.onclick=function(){bahn.scrollBy({left:-schritt()*(innerWidth>900?2:1)})};kv.onclick=function(){bahn.scrollBy({left:schritt()*(innerWidth>900?2:1)})};
+ bahn.addEventListener('scroll',stand,{passive:true});addEventListener('resize',stand);stand();
+ var zx=null,zl=0,bewegt=false;
+ bahn.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;zx=e.clientX;zl=bahn.scrollLeft;bewegt=false});
+ addEventListener('pointermove',function(e){if(zx===null)return;var d=e.clientX-zx;if(Math.abs(d)>5){bewegt=true;bahn.classList.add('zieht')}if(bewegt)bahn.scrollLeft=zl-d});
+ addEventListener('pointerup',function(){if(zx===null)return;zx=null;if(bewegt){var i=Math.round(bahn.scrollLeft/schritt());bahn.classList.remove('zieht');bahn.scrollTo({left:i*schritt()})}});
+ bahn.addEventListener('click',function(e){if(bewegt){e.preventDefault();e.stopPropagation();bewegt=false}},true);
+ /* Über uns: Satz färbt sich Wort für Wort beim Scrollen */
+ var ws=all('#satz .w'),stz=$('satz'),wl=false;
+ function faerbe(){wl=false;var r=stz.getBoundingClientRect(),q=ruhig?1:Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35))),n=Math.round(q*ws.length);ws.forEach(function(w,i){w.classList.toggle('an',i<n)})}
+ addEventListener('scroll',function(){if(!wl){wl=true;requestAnimationFrame(faerbe)}},{passive:true});faerbe();
+ /* Reiter */
+ var RT=[['Sauberkeit, auf die man sich verlässt','Wir sorgen dafür, dass Büros, Praxen und Gebäude jeden Tag so aussehen, wie unsere Kunden es erwarten. Ohne Umwege und mit einem Team, das sein Handwerk versteht.',['Geschultes Personal mit fester Einsatzplanung','Moderne Maschinen für jede Fläche','Erreichbar Montag bis Freitag, 10 bis 17 Uhr']],
+  ['Familie, Verlässlichkeit, Respekt','Pläster ist seit 1982 ein Familienbetrieb. Wir behandeln jedes Objekt so sorgfältig wie unser eigenes und gehen respektvoll mit Ihren Räumen um.',['Persönlicher Kontakt statt Callcenter','Umweltschonende Reinigungs- und Desinfektionsmittel','Diskretion, gerade in sensiblen Bereichen']],
+  ['Ein Ansprechpartner, ein klares Angebot','Sie bekommen ein individuelles Angebot, abgestimmt auf Ihr Objekt, und eine feste Ansprechperson, die Ihr Gebäude kennt.',['Unverbindliche Beratung, bei Bedarf vor Ort','Individuelles Angebot statt Pauschale','Schnelle Reaktion, wenn etwas ansteht']]];
+ var rb=all('.reiter button'),rt=$('rt'),ck=rt.querySelector('li .ic').outerHTML;
+ rb.forEach(function(b,i){b.addEventListener('click',function(){rb.forEach(function(x,k){x.setAttribute('aria-selected',k===i)});var x=RT[i];rt.querySelector('h3').textContent=x[0];rt.querySelector('p').textContent=x[1];rt.querySelector('ul').innerHTML=x[2].map(function(t){return '<li>'+ck+t+'</li>'}).join('');rt.classList.remove('neu');void rt.offsetWidth;if(!ruhig)rt.classList.add('neu')})});
  if(!('IntersectionObserver' in window))return;
  if(!ruhig)new IntersectionObserver(function(e){if(e[0].isIntersecting)hv.play().catch(function(){});else hv.pause()},{threshold:.2}).observe(hv);
  var da=new Set(),cb=new IntersectionObserver(function(es){es.forEach(function(e){da[e.isIntersecting?'add':'delete'](e.target)});$('call').classList.toggle('weg',da.size>0)});[document.querySelector('.hu .ctas'),$('kontakt')].forEach(function(x){cb.observe(x)});
  var zio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;zio.unobserve(e.target);var el=e.target,z=+el.dataset.zahl,a=performance.now();if(ruhig)return;requestAnimationFrame(function f(n){var k=Math.min(1,(n-a)/1300);el.textContent=Math.round(z*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})})},{threshold:.6});all('[data-zahl]').forEach(function(x){zio.observe(x)});
  if(ruhig)return;
  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;sio.unobserve(e.target);e.target.classList.add('da');setTimeout(function(){e.target.classList.remove('fx','da')},2000)})},{rootMargin:'0px 0px -8% 0px',threshold:.1});
- all('.kh h2,.kh p,.zahlen div,.tabs button,.tafel,.tab .z,.al .l,.schritte li,.bewg figure,.fr details,.fr .l>*,.kontakt .l,.anf').forEach(function(x){if(x.getBoundingClientRect().top<innerHeight)return;var i=[].indexOf.call(x.parentNode.children,x);x.classList.add('fx');if(x.matches('.zahlen div,.schritte li,.bewg figure,.fr details,.tabs button,.tab .z'))x.style.setProperty('--d',(i%4)*.08+'s');sio.observe(x)});
+ all('.kh h2,.kh p,.kar .kopfz,.zahlen div,.werte .foto,.werte>div,.tab .z,.al .l,.schritte li,.bewg figure,.fr details,.fr .l>*,.kontakt .l,.anf').forEach(function(x){if(x.getBoundingClientRect().top<innerHeight)return;var i=[].indexOf.call(x.parentNode.children,x);x.classList.add('fx');if(x.matches('.zahlen div,.schritte li,.bewg figure,.fr details,.tab .z'))x.style.setProperty('--d',(i%4)*.08+'s');sio.observe(x)});
 })();
 </script>
 </body>
