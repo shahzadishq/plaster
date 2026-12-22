@@ -45,7 +45,7 @@ transition:background-color .25s,scale .35s var(--out)}
 
 /* Einstieg: Fensterfront wird zum ganzen Bild */
 .start{height:190vh;position:relative}.worte h1 span{display:block;color:var(--blue-d)}
-.buehne{position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));min-height:560px;overflow:hidden;background:linear-gradient(#fff,var(--glass) 85%);--p:0;--l:calc(47% * (1 - var(--p)))}
+.buehne{position:sticky;top:var(--kopf);height:calc(100vh - var(--kopf));min-height:560px;overflow:hidden;background:#e9f6fd;--p:0;--l:calc(47% * (1 - var(--p)))}
 .worte{position:absolute;inset:0 auto 0 0;width:47%;padding:0 clamp(24px,3.4vw,56px) clamp(30px,6vh,68px) var(--gut);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,2.6vh,30px)}
 .worte h1{font-size:clamp(36px,min(4.9vw,9.4vh),92px);line-height:1.03;letter-spacing:-.04em}
 .worte p{max-width:36ch;font-size:clamp(17px,1.3vw,21px);line-height:1.55}
@@ -53,7 +53,7 @@ transition:background-color .25s,scale .35s var(--out)}
 .glas{position:absolute;inset:0 0 0 var(--l);overflow:hidden;background:var(--glass)}
 .glas img{position:absolute;right:0;top:0;width:100vw;max-width:none;height:100%;object-fit:cover;object-position:50% 42%;transform-origin:62% 50%;transform:translateX(calc(7% * (1 - var(--p)))) scale(calc(1.02 - .02 * var(--p)))}
 .glas u{position:absolute;overflow:hidden;z-index:1;text-decoration:none}
-.glas u::before{content:"";position:absolute;inset:calc(7px * (1 - var(--p)));border-radius:calc(26px * (1 - var(--p)));box-shadow:0 0 0 60px var(--rahm,#f2fafe)}
+.glas u::before{content:"";position:absolute;inset:calc(7px * (1 - var(--p)));border-radius:calc(26px * (1 - var(--p)));box-shadow:0 0 0 60px #e9f6fd}
 .glas .jahr{position:absolute;left:0;bottom:0;width:21%;height:29%;background:var(--logo);color:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(12px,1.6vw,26px) clamp(12px,1.4vw,24px);overflow:hidden;white-space:nowrap;line-height:1;transform-origin:0 100%;clip-path:inset(0 calc(var(--p) * 140%) 0 0)}
 .glas .jahr b{font-weight:700;font-size:clamp(28px,2.95vw,56px);letter-spacing:-.05em;color:#fff}
 canvas.film{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
