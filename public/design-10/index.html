@@ -123,7 +123,7 @@ h2{font-size:clamp(38px,4.9vw,80px)}h3{font-size:clamp(23px,1.8vw,29px);line-hei
 
 /* Ziehen und sehen */
 .zieh{background:var(--navy);color:#cfe0ee;padding:calc(var(--sp) + 60px) 0 calc(var(--sp) + 20px)}
-.zieh::before{content:"";position:absolute;inset:40px 0 0;background:url(img/blasen.svg);opacity:.2}
+.zieh::before{content:"";position:absolute;inset:40px 0 0;-webkit-mask:linear-gradient(transparent,#000 160px);mask:linear-gradient(transparent,#000 160px);background:url(img/blasen.svg);opacity:.2}
 .zieh h2{color:#fff}
 .zieh .g{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,7.7fr);gap:44px clamp(30px,5vw,90px);align-items:center}
 .zieh .gr{margin:24px 0 34px}
