@@ -1,7 +1,7 @@
 # Schneidet die Mitarbeiter aus den Originalfotos frei. Modell: isnet-general-use.onnx (Pfad als Argument)
 import cv2,numpy as np,onnxruntime as ort,glob,os,sys
 from PIL import Image
-O=os.path.dirname(os.path.abspath(__file__));A=sorted(glob.glob(O+'/../public/assets/*_n.jpg'));Z=O+'/../public/design-13/img/'
+O=os.path.dirname(os.path.abspath(__file__));A=sorted(glob.glob(O+'/../public/assets/*_n.jpg'));Z=O+'/../public/design-12/img/'
 s=ort.InferenceSession(sys.argv[1])
 def mask(im):
     h,w=im.shape[:2];x=cv2.resize(im[:,:,::-1],(1024,1024)).astype('f4')/255-.5
