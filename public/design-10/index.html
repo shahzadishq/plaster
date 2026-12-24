@@ -35,7 +35,7 @@ h2{font-size:clamp(38px,4.9vw,80px)}h3{font-size:clamp(23px,1.8vw,29px);line-hei
 .spuren::before{content:"";position:absolute;inset:0;background:url(img/spuren.svg) 50% 0/820px;opacity:.11;pointer-events:none}
 .schaum{position:absolute;left:0;right:0;bottom:-1px;height:130px;pointer-events:none;z-index:4;color:#fff}
 .schaum::before,.schaum::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(img/schaum-vorn.svg) repeat-x 0 100%/1200px 130px;mask:url(img/schaum-vorn.svg) repeat-x 0 100%/1200px 130px}
-.schaum::before{background:var(--hell);-webkit-mask:url(img/schaum-hinten.svg) repeat-x 0 100%/1500px 130px;mask:url(img/schaum-hinten.svg) repeat-x 0 100%/1500px 130px}
+.schaum::before{background:var(--hell);bottom:6px;-webkit-mask:url(img/schaum-hinten.svg) repeat-x 0 100%/1500px 130px;mask:url(img/schaum-hinten.svg) repeat-x 0 100%/1500px 130px}
 .schaum.oben{bottom:auto;top:-1px;transform:scaleY(-1)}
 .welle{position:absolute;left:0;right:0;height:clamp(50px,9vw,150px);bottom:-1px;background:#fff;-webkit-mask:url(img/welle.svg) 0 0/100% 100%;mask:url(img/welle.svg) 0 0/100% 100%;pointer-events:none;z-index:2}
 .welle.oben{bottom:auto;top:-1px;transform:rotate(180deg)}
