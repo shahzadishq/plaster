@@ -8,7 +8,7 @@ S=[('Unterhaltsreinigung','Büros, Treppenhäuser und Sanitärräume, regelmäß
 ('Bauschluss','Nach Neubau, Umbau oder Sanierung: Staub raus, Schlüssel übergeben.','hof','60% 10%','hard-hat'),
 ('Gerätevermietung','Professionelle Maschinen zum Mieten, für Betriebe und Privatleute.','geraet','72% 50%','key-round'),
 ('Tatortreinigung','In einer schweren Situation kommen wir diskret und arbeiten fachgerecht.','himmel','50% 60%','shield-check')]
-k=''.join(f'<li><div class="ra"><img src="img/{b}.webp" alt="" loading="lazy" style="object-position:{p}"></div><h3>{t}</h3><p>{x}</p><a href="#anfrage" data-l="{i}" aria-label="{t} anfragen">{"Diskret anfragen" if i==6 else "Anfragen"}</a></li>' for i,(t,x,b,p,c) in enumerate(S))
+k=''.join(f'<li{" class=an" if i==0 else ""}><button type="button" aria-expanded="{"true" if i==0 else "false"}" aria-controls="t{i}">@@{c};{t}@@chevron-right;</button><div class="tf" id="t{i}"><img src="img/{b}.webp" alt="" loading="lazy" style="object-position:{p}"><div><p>{x}</p><a class="btn" href="#anfrage" data-l="{i}" aria-label="{t} anfragen">{"Diskret anfragen" if i==6 else "Anfragen"}</a></div></div></li>' for i,(t,x,b,p,c) in enumerate(S))
 o=''.join(f'<option>{t}</option>' for t,*_ in S)+'<option>Etwas anderes</option>'
 s=open(O+'/vorlage.html').read().replace('@@KARTEN;',k).replace('@@OPT;',o).replace('@@S5;','@@star;'*5)
 def ic(m):
