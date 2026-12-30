@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-const NAVY = 0x071a45, GELB = 0xf4f9fd, BLAU = 0x0a9cdd
+const NAVY = 0x071a45, GELB = 0xf4f9fd, BLAU = 0x069ee1
 const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .32, clearcoat: .7, clearcoatRoughness: .2, ...o })
 const m = (g, ma) => new THREE.Mesh(g, ma)
 
@@ -16,7 +16,7 @@ function form(pfad, tiefe, fase, ma) {
 function etikett(logo, erneuern) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 820
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
-  const x = c.getContext('2d'); let stand = { titel: '', zeilen: [], farbe: '#0a9cdd' }
+  const x = c.getContext('2d'); let stand = { titel: '', zeilen: [], farbe: '#069ee1' }
   const passt = (txt, px, max, gew) => { do { x.font = `${gew} ${px}px Bricolage, sans-serif`; px -= 3 } while (x.measureText(txt).width > max && px > 30) }
   const male = () => {
     const mit = !!stand.titel
@@ -24,7 +24,7 @@ function etikett(logo, erneuern) {
     x.fillStyle = stand.farbe; x.globalAlpha = .45; x.beginPath(); x.moveTo(0, 690); x.bezierCurveTo(260, 610, 620, 760, 1024, 640); x.lineTo(1024, 820); x.lineTo(0, 820); x.fill(); x.globalAlpha = 1
     x.fillStyle = '#071a45'; x.beginPath(); x.moveTo(0, 742); x.bezierCurveTo(280, 660, 640, 810, 1024, 700); x.lineTo(1024, 820); x.lineTo(0, 820); x.fill()
     const stern = (a, b, r, f) => { x.fillStyle = f; x.beginPath(); x.moveTo(a, b - r); x.quadraticCurveTo(a, b, a + r, b); x.quadraticCurveTo(a, b, a, b + r); x.quadraticCurveTo(a, b, a - r, b); x.quadraticCurveTo(a, b, a, b - r); x.fill() }
-    if (!mit) { stern(250, 130, 70, '#0a9cdd'); stern(350, 76, 34, '#7fd3fa'); stern(790, 560, 44, '#0a9cdd') }
+    if (!mit) { stern(250, 130, 70, '#069ee1'); stern(350, 76, 34, '#7fd3fa'); stern(790, 560, 44, '#069ee1') }
     if (logo.naturalWidth) { const viel = (stand.zeilen || []).length, w = mit ? viel ? 400 : 500 : 700, h = w * logo.naturalHeight / logo.naturalWidth; x.drawImage(logo, 512 - w / 2, (mit ? viel ? 96 : 150 : 345) - h / 2, w, h) }
     if (mit) {
       x.textAlign = 'center'; x.fillStyle = '#071a45'

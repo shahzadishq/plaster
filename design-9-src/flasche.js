@@ -50,8 +50,8 @@ function groesse() {
 }
 function pose(o, c) { const q = o.spot.getBoundingClientRect(); return { x: q.left + q.width / 2 - c.left, y: q.top + q.height / 2 - c.top, s: q.height / 330, rz: o.rz, ry: o.ry, da: q.height > 0 } }
 let aktiv = -1, dreh = 0, drehZiel = 0, wechsel = 0
-const farbe = new THREE.Color(0x0a9cdd), farbZiel = new THREE.Color(0x0a9cdd)
-const LEER = { titel: '', zeilen: [], farbe: '#0a9cdd', haut: '#0a9cdd' }
+const farbe = new THREE.Color(0x069ee1), farbZiel = new THREE.Color(0x069ee1)
+const LEER = { titel: '', zeilen: [], farbe: '#069ee1', haut: '#069ee1' }
 let gezeigt = ''
 function schild(sofort) { // Etikett während der Drehung tauschen
   const s = (window.flStand || {})[orte[Math.max(0, aktiv)].id] || LEER, k = JSON.stringify(s); if (k === gezeigt) return; gezeigt = k
