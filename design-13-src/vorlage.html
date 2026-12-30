@@ -21,7 +21,7 @@ p{text-wrap:pretty}svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;st
 .kopf{position:sticky;top:0;z-index:20;background:var(--eis);transition:background .2s,box-shadow .2s}.kopf.fest{background:#fff;box-shadow:0 4px 24px rgba(11,42,92,.1)}
 .kopf .w{display:flex;align-items:center;gap:34px;min-height:92px}.logo img{width:170px}.kopf nav{display:flex;gap:30px;margin-left:auto;font-weight:800;color:var(--n)}.kopf nav a{padding:10px 0;box-shadow:inset 0 0 0 var(--b);transition:box-shadow .2s}.kopf nav a:hover{box-shadow:inset 0 -3px 0 var(--b)}#mb{display:none}.nurm{display:none}
 .hero{background:var(--eis);overflow:clip}.hero .w{display:grid;grid-template-columns:1.12fr .88fr;gap:32px;align-items:end;min-height:620px}
-.hero .tx{align-self:center;padding:40px 0 64px}.hero h1{font-size:clamp(40px,4.4vw,63px);line-height:1.16;letter-spacing:-.028em}.hero h1 span{display:inline-block;background:var(--b);color:#fff;border-radius:99px;padding:0 .42em .05em;margin-left:-.06em}
+.hero .tx{align-self:center;padding:40px 0 64px}.hero h1{font-size:clamp(40px,4.4vw,63px);line-height:1.16;letter-spacing:-.028em}.hero h1 .ort{display:inline-block;background:var(--b);color:#fff;border-radius:99px;padding:0 .42em .05em;margin-left:-.06em}
 .hero p{font-size:20px;max-width:33em;margin:24px 0 32px}.kn{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .film{display:inline-flex;align-items:center;gap:14px;background:none;border:0;padding:0;cursor:pointer;font-weight:800;font-size:18px;color:var(--n)}.film i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px var(--ring);color:var(--b);transition:background .2s,color .2s;margin:8px}.film i svg{fill:currentColor;width:22px;height:22px}.film:hover i{background:var(--b);color:#fff}
 .zahl{display:flex;gap:56px;margin-top:46px}.zahl b{display:block;font-size:42px;font-weight:900;color:var(--n);line-height:1;letter-spacing:-.02em}.zahl span{font-weight:700}
@@ -76,6 +76,9 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px
 .anf .w{padding:0;width:100%}#form{border-radius:0;padding:52px 18px 56px}.stu button{font-size:13.5px}.stu small{display:none}.kach{grid-template-columns:1fr 1fr}.pill label{padding:0 15px;min-height:50px}.ab .vor{min-width:0;flex:1}.ab .btn{padding:0 20px}.fertig .ab{flex-direction:column-reverse}.fertig .ab .vor{margin:0;width:100%;flex:none}.fertig dl{padding:8px 16px}.fertig dl div{grid-template-columns:88px 1fr}
 .fuhr .bild>img{height:320px;border-radius:18px 18px 18px 120px}.weg li{padding:0 0 30px 92px}.weg b{position:absolute;left:0;top:0;margin:8px;width:56px;height:56px}.weg li:not(:last-child)::before{left:34px;right:auto;top:80px;bottom:-4px;border-top:0;border-left:4px dotted var(--ring)}.weg h3{padding-top:10px}details p{padding-right:0}.frag .mi img{height:240px;border-radius:18px 18px 150px 18px}
 .call{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;inset:auto 0 0;background:var(--n);padding:10px 12px;z-index:30;transition:translate .25s}.call .btn{min-height:54px;padding:0 20px}.call .btn:first-child{background:#fff;color:var(--n)}.call.aus{translate:0 110%;visibility:hidden}}
+.wart{opacity:0}.rein{animation:rein .7s cubic-bezier(.2,.75,.25,1) backwards}.wo{display:inline-block}.wo.rein{animation-name:wort}
+@keyframes rein{from{opacity:0;translate:0 26px}}@keyframes wort{from{opacity:0;translate:0 .55em;rotate:3deg}}
+@media print{.wart{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head>
 <body>
@@ -85,7 +88,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px
 <nav id="nav" aria-label="Hauptmenü"><a href="#ueber">Über uns</a><a href="#leistungen">Leistungen</a><a href="#fuhrpark">Fuhrpark</a><a href="#kunden">Bewertungen</a><a href="#fragen">Fragen</a></nav>
 <a class="btn na" href="#anfrage">Angebot anfordern</a><button id="mb" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav">{{i:menu}}</button></div></header>
 <main id="inhalt">
-<section class="hero"><div class="w"><div class="tx"><h1>Ihre Gebäudereinigung aus <span>Emsdetten</span></h1><p>Büros, Praxen, Fassaden und Solaranlagen: Wir halten sauber, was Ihnen wichtig ist. Als Familienbetrieb und mit einem Team, das man kennt.</p>
+<section class="hero"><div class="w"><div class="tx"><h1>Ihre Gebäudereinigung aus <span class="ort">Emsdetten</span></h1><p>Büros, Praxen, Fassaden und Solaranlagen: Wir halten sauber, was Ihnen wichtig ist. Als Familienbetrieb und mit einem Team, das man kennt.</p>
 <div class="kn"><a class="btn" href="#anfrage">Angebot anfordern</a><button class="film" type="button" id="fb"><i>{{i:play}}</i>Bei der Arbeit zusehen</button></div>
 <ul class="zahl"><li><b>1982</b><span>gegründet</span></li><li><b>130+</b><span>Fachkräfte</span></li><li><b>7</b><span>Leistungen</span></li></ul></div>
 <div class="fig"><div class="di"></div><img src="img/mitarbeiter.webp" width="499" height="925" alt="Lächelnder Mitarbeiter von Pläster mit blauen Handschuhen und Wischer" fetchpriority="high"><div class="goo"><b>5,0</b><div><div class="st" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</div>16 Bewertungen bei Google</div></div></div></div></section>
@@ -128,7 +131,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px
 <section class="sek fuhr" id="fuhrpark"><div class="w"><div class="bild"><div class="tafel"><h2>Mit eigenem Fuhrpark für Sie unterwegs</h2><p>Unsere Wagen starten in der Wilmersstraße. Maschinen und Mittel bringen wir mit, für die Höhe auch eine Hebebühne.</p></div><img src="img/betrieb.webp" width="2048" height="1393" loading="lazy" alt="Drei Firmenwagen vor dem Betriebsgebäude von Pläster in Emsdetten"></div></div></section>
 <section class="sek weg" aria-label="So läuft es ab"><div class="w"><ol><li><b>1</b><h3>Sie melden sich</h3><p>Rufen Sie an oder schreiben Sie uns, worum es geht.</p></li><li><b>2</b><h3>Sie bekommen ein Angebot</h3><p>Es passt zu Ihrem Gebäude, bei Bedarf kommen wir vorher vorbei.</p></li><li><b>3</b><h3>Wir legen los</h3><p>Unser Team macht sauber, und wir bleiben für Sie erreichbar.</p></li></ol></div></section>
 
-<section class="sek kund" id="kunden"><div class="w"><div class="rund"><b>5,0</b><div class="st" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</div>aus 16 Bewertungen<br>bei Google</div>
+<section class="sek kund" id="kunden"><div class="w"><div class="rund"><b>5,0</b><div class="st" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</div><span>aus 16 Bewertungen<br>bei Google</span></div>
 <div><h2>Das sagen unsere Kunden</h2><div class="stim"><figure><blockquote>„Wir bedanken uns für die super schnelle Bedienung und der sauberen Arbeit. Ich kann die Firma Pläster nur empfehlen.“</blockquote><figcaption>Dr Phone</figcaption></figure><figure><blockquote>„Tolle und höfliche Mitarbeiter, zuverlässig und ordentlich. Ist weiterzuempfehlen.“</blockquote><figcaption>Carsten Schmidt</figcaption></figure><figure><blockquote>„Wir sind seit Jahren zufriedene Kunden der Firma Pläster. Sehr freundlicher Umgang.“</blockquote><figcaption>Edda</figcaption></figure><figure><blockquote>„Sehr gute und saubere Arbeit!“</blockquote><figcaption>Philipp Wimber</figcaption></figure></div></div></div></section>
 
 <section class="sek frag" id="fragen"><div class="w"><div class="mi"><h2>Gut zu wissen, bevor Sie anfragen</h2><img src="img/wasser.webp" loading="lazy" alt="Mitarbeiter von Pläster füllt einen Eimer mit Reinigungslösung" style="object-position:50% 22%"></div><div>
@@ -150,6 +153,14 @@ $('mb').onclick=function(){menu(!K.classList.contains('menu'))};all('#nav a').fo
 function lies(){C.classList.toggle('aus',scrollY<innerHeight*.6||A.getBoundingClientRect().top<innerHeight*.7&&A.getBoundingClientRect().bottom>80);K.classList.toggle('fest',scrollY>60)}addEventListener('scroll',lies,{passive:true});lies();
 /* Auswahl wandert mit ins Formular */
 all('.kar a[data-l]').forEach(function(a){a.addEventListener('click',function(){vorwahl(+a.dataset.l);geh(1)})});
+/* Texte erscheinen beim Scrollen, Ueberschriften Wort fuer Wort */
+if('IntersectionObserver' in window&&!ruhig){
+ all('h1,h2').forEach(function(h){[].slice.call(h.childNodes).forEach(function(n){if(n.nodeType!==3){n.classList.add('wo');return}
+  var f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(function(s){if(!s.trim()){f.append(s);return}var w=document.createElement('span');w.className='wo';w.textContent=s;f.append(w)});n.replaceWith(f)})});
+ var T=all('.wo,.hero .tx>p,.hero .kn>*,.zahl li,.goo,.drei h3,.drei p,.ueber h2+p,.hak li,.jahr,.anr>*,.ko p,.kar h3,.kar p,.kar .rat .btn,#form>h2+p,#stu button,.tafel p,.weg h3,.weg p,.rund>*,.stim blockquote,.stim figcaption,summary,details[open] p,.fuss h3,.fuss li,.ze,.u'),
+ zeig=function(E,o){var i=0;E.forEach(function(e){if(!e.isIntersecting)return;var x=e.target;o.unobserve(x);x.style.animationDelay=Math.min(i++*55,700)+'ms';x.classList.remove('wart');x.classList.add('rein');x.addEventListener('animationend',function(){x.classList.remove('rein');x.style.animationDelay=''},{once:true})})},
+ O=new IntersectionObserver(zeig,{rootMargin:'0px 0px -60px'}),F=new IntersectionObserver(zeig);
+ T.forEach(function(x){x.classList.add('wart');(x.closest('.fuss')?F:O).observe(x)})}
 /* Video im Dialog */
 $('fb').onclick=function(){$('dlg').showModal();$('vid').play()};$('dz').onclick=function(){$('dlg').close()};$('dlg').onclose=function(){$('vid').pause()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 /* Anfrage in vier Schritten */
